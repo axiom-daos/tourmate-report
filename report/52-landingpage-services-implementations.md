@@ -974,9 +974,9 @@ A fin de facilitar la evaluación de los entregables y garantizar el acceso dire
 
 | Componente | Entorno / Plataforma | URL de Producción | Repositorio GitHub | Estado |
 | :--- | :--- | :--- | :--- | :---: |
-| **Landing Page** | GitHub Pages / Hosting | https://axiom-daos.github.io/tourmate-landing/ | [axiom-daos/tourmate-landing](https://github.com/axiom-daos/tourmate-landing) | *Desplegado* |
-| **Frontend Web Application** | Firebase Hosting / Cloud | https://tourmate-e66ff.web.app/home | [axiom-daos/tourmate-web-application](https://github.com/axiom-daos/tourmate-web-application) | *Desplegado* |
-| **Backend RESTful API & Swagger UI** | Render Cloud Services | https://tourmate-platform.onrender.com/swagger-ui/index.html# | [axiom-daos/tourmate-platform](https://github.com/axiom-daos/tourmate-platform) | *Desplegado* |
+| **Landing Page** | GitHub Pages / Hosting | https://axiom-daos.github.io/tourmate-landing/ | [axiom-daos/tourmate-landing](https://github.com/axiom-daos/tourmate-landing) — https://github.com/axiom-daos/tourmate-landing | *Desplegado* |
+| **Frontend Web Application** | Firebase Hosting / Cloud | https://tourmate-e66ff.web.app/home | [axiom-daos/tourmate-web-application](https://github.com/axiom-daos/tourmate-web-application) — https://github.com/axiom-daos/tourmate-web-application | *Desplegado* |
+| **Backend RESTful API & Swagger UI** | Render Cloud Services | https://tourmate-platform.onrender.com/swagger-ui/index.html# | [axiom-daos/tourmate-platform](https://github.com/axiom-daos/tourmate-platform) — https://github.com/axiom-daos/tourmate-platform | *Desplegado* |
 
 ##### Credenciales de Acceso para Evaluación (Cuentas Demo)
 
