@@ -1,127 +1,249 @@
-# 4.4. Web Applications UX/UI Design
+## 4.4. Web Applications UX/UI Design
 
+El diseño de la aplicación web de TourMate está orientado principalmente a la gestión de tours, la supervisión de expediciones y la atención de incidentes por parte de las agencias y operadores turísticos.
 
+La interfaz considera los lineamientos establecidos en la guía de estilos y la arquitectura de información, priorizando la facilidad de navegación, la organización de los contenidos y el acceso a las funcionalidades principales.
 
-# 4.4. Web Applications UX/UI Design
+Se propone una navegación lateral que facilita el acceso a los diferentes módulos, manteniendo una distribución consistente de formularios, tablas, indicadores y componentes visuales.
 
-## 4.4.1. Web Applications Wireframes
+### 4.4.1. Web Applications Wireframes
 
-Los siguientes *low-fi wireframes* definen la arquitectura funcional, jerarquía de información, distribución espacial y puntos de interacción de cada vista de la aplicación web de TourMate antes de aplicar la capa visual de alta fidelidad:
+Los wireframes de baja fidelidad (Low-Fi) permiten definir la arquitectura funcional, jerarquía de información, distribución espacial y puntos de interacción de cada pantalla antes de incorporar los elementos visuales de alta fidelidad.
 
-- **Wireframe 1 — Inicio de Sesión (Authentication Portal):** Pantalla de acceso centrada con campos de correo electrónico y contraseña, selector de recordatorio de sesión, enlace de recuperación de acceso, botón primario de ingreso (*Login*) y acceso secundario para registro de nuevas agencias.
+Su elaboración permite establecer la ubicación de los componentes y organizar las acciones que realizan los usuarios dentro de la aplicación web.
+
+**Wireframe 1 - Inicio de sesión**
+
+Presenta un formulario centralizado con campos de correo electrónico y contraseña, opción de recordar sesión, enlace de recuperación de acceso, botón principal de ingreso y acceso secundario para el registro de nuevas agencias.
+
 ![wirefrane 1.png](../assets/images/wirefrane%201.png)
 
-- **Wireframe 2 — Centro de Monitoreo en Vivo (Mapa Topográfico y Telemetría):** Vista operativa principal compuesta por barra lateral de navegación, barra superior de estado de expedición, mapa topográfico interactivo central con trazado de ruta, balizas BLE y vectores de alerta por desvío, acompañado de un panel derecho con tarjetas biométricas en vivo por turista.
+**Wireframe 2 - Centro de monitoreo en vivo**
+
+Presenta una navegación lateral, una barra superior con el estado de la expedición y un área central destinada al mapa topográfico, trazado de ruta y checkpoints BLE. El panel derecho permite consultar los indicadores biométricos y el estado de los participantes.
+
 ![wireframe 2.png](../assets/images/wireframe%202.png)
 
-- **Wireframe 3 — Administración y Catálogo de Tours:** Vista tabular administrativa con barra de búsqueda, filtros por dificultad y estado, botón de creación de nuevo tour y tabla paginada que detalla identificador, región, nivel de dificultad, número de puntos BLE, guía asignado y acciones rápidas (ver, editar, duplicar).
+**Wireframe 3 - Administración y catálogo de tours**
+
+Organiza los tours mediante una tabla administrativa que incluye campos de búsqueda, filtros por dificultad y estado, información del recorrido, guía asignado y acciones para consultar, editar o duplicar tours.
+
 ![wireframe 3.png](../assets/images/wireframe%203.png)
 
-- **Wireframe 4 — Creación de Tour: Paso 2 (Trazado de Ruta y Checkpoints BLE):** Flujo guiado con mapa interactivo de trazado de ruta y perfil altimétrico de elevación, integrado a un panel lateral de configuración de ruta, región, dificultad y gestión de balizas BLE físicas (UUID, altitud y modo de sincronización).
+**Wireframe 4 - Creación y configuración de rutas**
+
+Presenta un área central destinada al trazado del recorrido, un panel lateral para configurar checkpoints y balizas BLE, y una sección inferior para representar el perfil de elevación de la ruta.
+
 ![wireframe 4.png](../assets/images/wireframe%204.png)
 
-- **Wireframe 5 — Centro de Respuesta ante Alertas e Incidentes:** Módulo de atención dividida por pestañas (*Abiertos* e *Historial Resueltos*) con listado priorizado de incidentes en la columna izquierda y panel de detalle clínico-operativo a la derecha, lista de verificación de protocolo, reporte de acciones y botones de evacuación o cierre.
+**Wireframe 5 - Centro de respuesta ante alertas e incidentes**
+
+Distribuye los incidentes abiertos y resueltos mediante pestañas y un listado lateral. El área principal permite consultar los detalles del incidente, revisar el protocolo de atención, registrar observaciones y gestionar su resolución.
+
 ![wireframe 5.png](../assets/images/wireframe%205.png)
 
-- **Wireframe 6 — Auditoría Operativa y Reportes de Expedición:** Panel analítico con selectores de rango de fechas, tour y guía; tres tarjetas de indicadores clave (tours ejecutados, efectividad de *checkpoints* e incidentes registrados); gráfico comparativo de tiempos proyectados frente a reales; y controles de exportación en CSV y PDF.
+**Wireframe 6 - Auditoría operativa y reportes de expedición**
+
+Organiza los indicadores operativos mediante tarjetas, filtros por fechas, tour y guía, gráficos comparativos de tiempos proyectados y reales, y opciones de exportación en PDF y CSV.
+
 ![wireframe6.png](../assets/images/wireframe6.png)
 
-- **Wireframe 7 — Registro de Nueva Agencia Operadora (B2B):** Formulario corporativo centrado que recopila razón social, RUC (11 dígitos), región operativa, teléfono, correo institucional, contraseña con indicador de fortaleza, declaración jurada DIRCETUR/MINCETUR y acción de creación de cuenta.
+**Wireframe 7 - Registro de nueva agencia operadora**
+
+Presenta un formulario corporativo para registrar la razón social, RUC, región operativa, teléfono, correo institucional y credenciales de acceso. También contempla la declaración de autorización correspondiente y la acción de creación de cuenta.
+
 ![wireframe 7.png](../assets/images/wireframe%207.png)
 
-- **Wireframe 8 — Recuperación de Contraseña:** Vista simplificada de recuperación de acceso mediante validación de correo corporativo, botón de envío de enlace seguro, mensaje de confirmación y retorno directo al inicio de sesión.
+**Wireframe 8 - Recuperación de contraseña**
+
+Presenta un formulario simplificado para solicitar la recuperación de credenciales mediante el correo electrónico registrado, un mensaje de confirmación y una opción de retorno al inicio de sesión.
+
 ![wireframe 8.png](../assets/images/wireframe%208.png)
 
-- **Wireframe 9 — Detalle Integral del Tour:** Ficha técnica completa de la ruta seleccionada con acciones de duplicación y edición, cuatro tarjetas métricas (región, dificultad, distancia y elevación máxima), listado de *checkpoints* BLE configurados y resumen de logística de personal y capacidad de participantes.
+**Wireframe 9 - Detalle integral del tour**
+
+Organiza la información general del recorrido mediante tarjetas que representan la región, dificultad, distancia y elevación. Incluye un listado de checkpoints BLE, información del personal asignado y capacidad de participantes.
+
 ![wireframe 9.png](../assets/images/wireframe%209.png)
 
-- **Wireframe 10 — Gestión de Expedición y Asignación de Nómina:** Interfaz de doble panel para vincular turistas inscritos disponibles (panel izquierdo con búsqueda y estado de pago) con la nómina oficial de la expedición (panel derecho con selector de guía líder VHF, emparejamiento con dispositivos wearables y bloqueo de nómina).
+**Wireframe 10 - Gestión de expedición y asignación de participantes**
+
+Utiliza dos paneles para diferenciar a los turistas disponibles de los participantes asignados a una expedición. También contempla la selección del guía responsable y la vinculación de dispositivos wearables.
+
 ![wireframe 10.png](../assets/images/wireframe%2010.png)
 
-- **Wireframe 11 — Detalle Biométrico Individual del Turista:** Vista clínica focalizada por participante que muestra identificador wearable/UHF, tres tarjetas de métricas en vivo (frecuencia cardíaca, saturación SpO2 y nivel de batería), barra de última sincronización BLE, gráfico histórico de ritmo cardíaco e indicadores complementarios de altitud y recuperación.
+**Wireframe 11 - Monitoreo biométrico individual**
+
+Presenta indicadores de frecuencia cardíaca, saturación de oxígeno (SpO2), nivel de batería y última sincronización del dispositivo. Incluye gráficos históricos para facilitar la consulta del estado individual del participante.
+
 ![wireframe 11.png](../assets/images/wireframe%2011.png)
 
-- **Wireframe 12 — Registro Manual de Paso Grupal en Checkpoint (Modo Offline):** Formulario de contingencia para operación sin conectividad con selector de punto de control, registro horario por GPS satelital, lista de asistencia y estado físico de los participantes, notas de campo, indicador de búfer local y confirmación de paso.
+**Wireframe 12 - Registro manual de checkpoints**
+
+Presenta un formulario de contingencia para registrar el paso por un punto de control, la hora del registro, asistencia y estado de los participantes, observaciones del guía e información de sincronización offline.
+
 ![wireframe 12.png](../assets/images/wireframe%2012.png)
 
-- **Wireframe 13 — Apertura de Expediente de Incidente en Campo:** Vista rápida de reporte de emergencias con selección de expedición y participante afectado, tipo y prioridad del incidente, telemetría adjunta desde el último nodo BLE, protocolo sugerido y botones para guardar borrador o publicar alerta inmediata.
+**Wireframe 13 - Registro de incidentes**
+
+Presenta un formulario para seleccionar la expedición, participante afectado, tipo de incidente y nivel de prioridad. Contempla información de telemetría, protocolos sugeridos y acciones para guardar o publicar el reporte.
+
 ![wireframe 13.png](../assets/images/wireframe%2013.png)
 
-- **Wireframe 14 — Inventario de Equipos IoT (Wearables y Balizas BLE):** Consola administrativa con pestañas para relojes wearables y balizas de punto de control, tarjetas de resumen operativo (operativos, mantenimiento y batería baja), tabla de estado y asignación de dispositivos, y acceso para registrar nuevo hardware.
+**Wireframe 14 - Inventario de dispositivos IoT**
+
+Distribuye los indicadores generales y el inventario de dispositivos mediante tarjetas informativas, pestañas para wearables y balizas BLE, y una tabla que presenta su estado, disponibilidad y asignación.
+
 ![wireframe 14.png](../assets/images/wireframe%2014.png)
 
-- **Wireframe 15 — Ajustes de Agencia y Reglas de Monitoreo Preventivo:** Panel de configuración dividido en dos bloques: datos corporativos y canal radial VHF de la agencia (izquierda), y umbrales parametrizables de alerta temprana para frecuencia cardíaca, SpO2, desvío de ruta y tiempo máximo sin sincronización BLE (derecha).
+**Wireframe 15 - Configuración de agencia y monitoreo preventivo**
+
+Organiza la información corporativa de la agencia y las preferencias de monitoreo mediante dos paneles independientes. Contempla parámetros de alerta relacionados con frecuencia cardíaca, saturación de oxígeno, desvíos de ruta y sincronización BLE.
+
 ![wireframe 15.png](../assets/images/wireframe%2015.png)
 
+### 4.4.2. Web Applications Wireflow Diagrams
 
+Los wireflow diagrams representan la secuencia de pantallas y acciones necesarias para completar los principales objetivos operativos de los usuarios, relacionando la estructura de los wireframes con los flujos de navegación.
 
-## 4.4.2. Web Applications Wireflow Diagrams
+**User Goal:** Crear una ruta comercial con puntos de control BLE preconfigurados, verificar el inventario de hardware IoT y conformar el grupo de turistas asignando dispositivos y un guía líder antes de la salida a campo.
 
-User Goal: Crear una ruta comercial con puntos de control BLE preconfigurados, verificar el inventario de hardware IoT y conformar el grupo de turistas asignando dispositivos y un guía líder antes de la salida a campo.
 ![wireflow 1.png](../assets/images/wireflow%201.png)
 
-User Goal: Supervisar la posición y constantes vitales de los participantes en rutas de baja conectividad, detectar desvíos o anomalías biométricas de manera oportuna y ejecutar el protocolo de emergencia hasta el cierre formal del incidente.
+**User Goal:** Supervisar la posición y constantes vitales de los participantes en rutas de baja conectividad, detectar desvíos o anomalías biométricas de manera oportuna y ejecutar el protocolo de emergencia hasta el cierre formal del incidente.
+
 ![wireflow 2.png](../assets/images/wireflow%202.png)
 
-User Goal: Finalizar administrativamente un tour completado, auditar los tiempos reales frente a los proyectados y generar informes técnicos en PDF y CSV para clientes y auditorías de seguridad.
+**User Goal:** Finalizar administrativamente un tour completado, auditar los tiempos reales frente a los proyectados y generar informes técnicos en PDF y CSV para clientes y auditorías de seguridad.
+
 ![wireflow 3.png](../assets/images/wireflow%203.png)
 
-## 4.4.3. Web Applications Mock-ups
+### 4.4.3. Web Applications Mock-ups
 
-Los *high-fi mock-ups* materializan la identidad visual de TourMate definida en la sección 4.1 (*Branding*, paleta cromática basada en verde bosque `#29433A`, superficies claras `#F8F7F2`/`#FFFFFF` y semántica de alertas en rojo/ámbar/esmeralda, junto con tipografía legible) aplicada sobre la estructura funcional validada en los *wireframes*. Cada pantalla implementa principios de diseño inclusivo, contraste accesible, arquitectura de información clara y adaptabilidad *responsive* en web:
+Los mockups de alta fidelidad (High-Fi) trasladan las decisiones estructurales de los wireframes a una propuesta visual detallada, incorporando la identidad de TourMate definida en la sección 4.1.
 
-- **Mock-up 1 — Inicio de Sesión:** Portal de autenticación de alta fidelidad con jerarquía visual limpia, tarjeta centrada de acceso para agencias y guías, enlaces secundarios de recuperación de clave y registro B2B.
+La propuesta aplica los siguientes criterios de diseño:
+
+- **Paleta cromática:** verde bosque (#29433A), fondos claros (#F8F7F2 y #FFFFFF), y colores semánticos como rojo, ámbar y verde para representar alertas y estados operativos.
+
+- **Jerarquía visual:** utilización de títulos, tarjetas, indicadores, gráficos, botones y etiquetas de estado para destacar la información relevante.
+
+- **Consistencia:** utilización de componentes reutilizables, navegación lateral, formularios organizados y acciones visualmente diferenciadas.
+
+- **Diseño inclusivo:** consideración de textos legibles, contraste entre elementos y controles claramente identificables.
+
+- **Diseño responsive:** adaptación prevista de los componentes y contenidos a diferentes tamaños de pantalla.
+
+Los siguientes mockups representan la propuesta de interfaz para los principales procesos de la aplicación web.
+
+**Mock-up 1 - Inicio de sesión**
+
+Presenta una interfaz de autenticación con una tarjeta centralizada, campos de correo electrónico y contraseña, botón principal de ingreso y enlaces secundarios de recuperación de acceso y registro de agencias.
+
 ![mock-up 1.png](../assets/images/mock-up%201.png)
 
-- **Mock-up 2 — Centro de Monitoreo en Vivo (Mapa Topográfico y Telemetría):** Interfaz operativa con mapa topográfico interactivo, trazado georreferenciado de ruta (*Mollepata* – *Soraypampa*), visualización de balizas BLE, vector de alerta por desvío (`120 m`) y tarjetas laterales con frecuencia cardíaca, SpO2 y batería en tiempo real.
+**Mock-up 2 - Centro de monitoreo en vivo**
+
+Presenta un mapa topográfico con el trazado de la ruta, checkpoints y balizas BLE. Las tarjetas laterales muestran indicadores biométricos, batería y estado de los participantes. Las alertas se destacan visualmente para facilitar su identificación.
+
 ![mock-up 2.png](../assets/images/mock-up%202.png)
 
-- **Mock-up 3 — Administración y Catálogo de Tours:** Tabla interactiva estilizada con insignias semánticas por dificultad (*Difícil*, *Moderado*) y estado (*Activo*, *Borrador*, *En Revisión*), filtros combinados y controles rápidos de gestión de catálogo.
+**Mock-up 3 - Administración y catálogo de tours**
+
+Presenta una tabla administrativa con información de los tours, filtros de búsqueda, etiquetas semánticas de dificultad y estado, y acciones para crear, consultar, editar o duplicar recorridos.
+
 ![mock-up 3.png](../assets/images/mock-up%203.png)
 
-- **Mock-up 4 — Creación de Tour: Paso 2 (Trazado de Ruta y Checkpoints BLE):** Asistente de creación con editor cartográfico de puntos de control, gráfico altimétrico de elevación acumulado y panel derecho de asignación de balizas físicas BLE (UUID, altitud en msnm y sincronización).
+**Mock-up 4 - Creación y configuración de rutas**
+
+Presenta un asistente de creación de tours con un editor cartográfico, perfil altimétrico de elevación y un panel lateral para configurar checkpoints y asignar balizas físicas BLE.
+
 ![mock-up 4.png](../assets/images/mock-up%204.png)
 
-- **Mock-up 5 — Centro de Respuesta ante Alertas e Incidentes:** Consola de emergencia con tarjetas priorizadas por severidad (`CRÍTICO`), ficha médica/biométrica del turista afectado, lista de verificación guiada de tres pasos y acciones directas de evacuación o cierre documentado.
+**Mock-up 5 - Centro de respuesta ante alertas e incidentes**
+
+Presenta tarjetas de incidentes diferenciadas según su severidad, información del participante afectado y una lista de verificación del protocolo de atención. Los botones principales representan las acciones de evacuación y cierre del incidente.
+
 ![mock-up 5.png](../assets/images/mock-up%205.png)
 
-- **Mock-up 6 — Auditoría Operativa y Reportes de Expedición:** Tablero post-expedición con tarjetas KPI de cumplimiento (`98.2 %` efectividad de *checkpoints*), gráfico comparativo de tiempo real vs. proyectado por tramo y botones de descarga formal en CSV y PDF.
+**Mock-up 6 - Auditoría operativa y reportes de expedición**
+
+Presenta un tablero con indicadores clave de desempeño, gráficos comparativos de tiempos reales y proyectados, filtros de consulta y opciones de exportación de reportes en PDF y CSV.
+
 ![mock-up 6.png](../assets/images/mock-up%206.png)
 
-- **Mock-up 7 — Registro de Nueva Agencia Operadora (B2B):** Formulario de alta empresarial con validación de formato RUC (11 dígitos), medidor visual de fortaleza de contraseña, selección de región operativa y aceptación explícita de autorización DIRCETUR/MINCETUR.
+**Mock-up 7 - Registro de nueva agencia operadora**
+
+Presenta un formulario organizado para ingresar datos empresariales, información de contacto, región operativa y credenciales. Incluye elementos visuales para representar la validación del RUC y la fortaleza de la contraseña.
+
 ![mock-up 7.png](../assets/images/mock-up%207.png)
 
-- **Mock-up 8 — Recuperación de Contraseña:** Pantalla de restablecimiento de credenciales con indicador visual de correo verificado (`VERIFICADO`), confirmación inmediata de envío del enlace de recuperación y retorno seguro al login.
+**Mock-up 8 - Recuperación de contraseña**
+
+Presenta un formulario de recuperación mediante correo electrónico, indicadores visuales de verificación, mensajes de confirmación y una opción para regresar al inicio de sesión.
+
 ![mock-up 8.png](../assets/images/mock-up%208.png)
 
-- **Mock-up 9 — Detalle Integral del Tour:** Vista consolidada de la expedición (*Salkantay Trek 5 Días / 4 Noches*) con tarjetas métricas clave, listado secuencial de los 8 puntos de control BLE configurados y resumen de logística asignada.
+**Mock-up 9 - Detalle integral del tour**
+
+Presenta la información técnica del recorrido mediante tarjetas de dificultad, distancia, región y elevación. Incluye un listado secuencial de checkpoints BLE y un resumen de los recursos logísticos y personal asignado.
+
 ![mock-up 9.png](../assets/images/mock-up%209.png)
 
-- **Mock-up 10 — Gestión de Expedición y Asignación de Nómina:** Tablero maestro-detalle para conformar expediciones mediante asignación directa de turistas pagados al grupo oficial, selección de guía líder con canal VHF y emparejamiento nominal de dispositivos wearables (`W-01`..`W-03`).
+**Mock-up 10 - Gestión de expedición y asignación de participantes**
+
+Presenta una interfaz de doble panel que diferencia a los turistas disponibles de la nómina oficial de la expedición. También incorpora la selección del guía líder y la vinculación de dispositivos wearables con los participantes.
+
 ![mock-up 10.png](../assets/images/mock-up%2010.png)
 
-- **Mock-up 11 — Detalle Biométrico Individual del Turista:** Ficha clínica detallada del participante con tarjetas destacadas de signos vitales (`78 bpm`, `97 % SpO2`, `88 %` batería), historial gráfico de frecuencia cardíaca de las últimas 4 horas y registro de última sincronización BLE.
+**Mock-up 11 - Monitoreo biométrico individual**
+
+Presenta tarjetas destacadas de frecuencia cardíaca, saturación de oxígeno y nivel de batería, junto con gráficos históricos y registros de última sincronización BLE para facilitar la supervisión individual del participante.
+
 ![mock-up 11.png](../assets/images/mock-up%2011.png)
 
-- **Mock-up 12 — Registro Manual de Paso Grupal en Checkpoint (Modo Offline):** Vista de contingencia diseñada para operación en campo sin red celular, con confirmación de asistencia grupal, marca horaria satelital GPS e indicador de respaldo en memoria local previo a la sincronización.
+**Mock-up 12 - Registro manual de paso por checkpoint**
+
+Presenta una interfaz de contingencia que contempla el registro de asistencia grupal, selección del punto de control, información horaria y observaciones del guía. Incluye indicadores de almacenamiento local y sincronización posterior.
+
 ![mock-up 12.png](../assets/images/mock-up%2012.png)
 
-- **Mock-up 13 — Apertura de Expediente de Incidente en Campo:** Formulario ágil para reportar incidencias durante la ruta asociando expedición, turista, wearable, severidad y protocolo de contingencia sugerido (`PCO-EMERG-04`), con opción de borrador o publicación inmediata.
+**Mock-up 13 - Apertura de expediente de incidente**
+
+Presenta un formulario para registrar incidentes, asociar la expedición y participante afectado, establecer su severidad, describir la situación y consultar el protocolo de atención correspondiente. Incluye opciones para guardar un borrador o publicar el reporte.
+
 ![mock-up 13.png](../assets/images/mock-up%2013.png)
 
-- **Mock-up 14 — Inventario de Equipos IoT (Wearables y Balizas BLE):** Consola de gestión de activos físicos con estado de carga, modelo, último ping de sincronización, turista o punto asignado e indicadores preventivos de mantenimiento o batería baja.
+**Mock-up 14 - Inventario de dispositivos IoT**
+
+Presenta una consola administrativa para consultar wearables y balizas BLE, mostrando información sobre su modelo, estado de carga, sincronización, disponibilidad, asignación y necesidades de mantenimiento.
+
 ![mock-up 14.png](../assets/images/mock-up%2014.png)
 
-- **Mock-up 15 — Ajustes de Agencia y Reglas de Monitoreo Preventivo:** Módulo de configuración operativa donde el dueño de agencia actualiza sus datos institucionales/VHF y personaliza los umbrales de alerta temprana (taquicardia, hipoxia, desvío geográfico y latencia BLE).
+**Mock-up 15 - Configuración de agencia y monitoreo preventivo**
+
+Presenta los datos corporativos de la agencia y las opciones de configuración de parámetros de monitoreo preventivo, incluyendo umbrales de frecuencia cardíaca, saturación de oxígeno, desvíos geográficos y tiempos de sincronización BLE.
+
 ![mock-up 15.png](../assets/images/mock-up%2015.png)
 
-## 4.4.4. Web Applications User Flow Diagrams
+La consistencia visual se mantiene mediante componentes reutilizables, formularios organizados, navegación lateral y botones diferenciados. Las etiquetas de estado y los indicadores visuales permiten interpretar la información y reconocer las acciones prioritarias.
 
-User Goal: Crear una ruta comercial con puntos de control BLE preconfigurados, verificar el inventario de hardware IoT y conformar el grupo de turistas asignando dispositivos y un guía líder antes de la salida a campo.
+Las funcionalidades descritas corresponden a la propuesta de diseño de la interfaz. Su implementación efectiva y el cumplimiento de los criterios de accesibilidad deberán verificarse durante el desarrollo y las pruebas de la aplicación.
+
+### 4.4.4. Web Applications User Flow Diagrams
+
+Los user flow diagrams representan las acciones, decisiones y recorridos que realizan los usuarios para alcanzar sus objetivos dentro de la aplicación web.
+
+Estos diagramas permiten comprender las posibles rutas de interacción, las decisiones que debe realizar el usuario y la secuencia de acciones necesaria para completar los principales procesos del negocio.
+
+**User Goal:** Crear una ruta comercial con puntos de control BLE preconfigurados, verificar el inventario de hardware IoT y conformar el grupo de turistas asignando dispositivos y un guía líder antes de la salida a campo.
+
 ![User Flow Diagrams 1.png](../assets/images/User%20Flow%20Diagrams%201.png)
 
-User Goal: Supervisar la posición y constantes vitales de los participantes en rutas de baja conectividad, detectar desvíos o anomalías biométricas de manera oportuna y ejecutar el protocolo de emergencia hasta el cierre formal del incidente.
+**User Goal:** Supervisar la posición y constantes vitales de los participantes en rutas de baja conectividad, detectar desvíos o anomalías biométricas de manera oportuna y ejecutar el protocolo de emergencia hasta el cierre formal del incidente.
+
 ![User Flow Diagrams 2.png](../assets/images/User%20Flow%20Diagrams%202.png)
 
-User Goal: Finalizar administrativamente un tour completado, auditar los tiempos reales frente a los proyectados y generar informes técnicos en PDF y CSV para clientes y auditorías de seguridad.
+**User Goal:** Finalizar administrativamente un tour completado, auditar los tiempos reales frente a los proyectados y generar informes técnicos en PDF y CSV para clientes y auditorías de seguridad.
+
 ![User Flow Diagrams 3.png](../assets/images/User%20Flow%20Diagrams%203.png)

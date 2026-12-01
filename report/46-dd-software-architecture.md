@@ -2,143 +2,248 @@
 
 ### 4.6.1. Design-Level EventStorming
 
-En esta sección se presenta el Design-Level EventStorming del proyecto Tourmate, el cúal se desarrollo en 4 pasos, los cúales se van a explicar a continuación:
+En esta sección se presenta el Design-Level EventStorming del proyecto TourMate, el cual se desarrolló en cuatro pasos:
 
-* Para empezar, identificamos todos los Domain Events de Tourmate. En esta etapa analizamos cada funcionalidad obtenida durante el análisis del negocio y registramos todos los eventos importantes que modifican el estado del sistema, como el registro de usuarios, la creación de tours, el inicio de recorridos, el reporte de incidentes o la generación de reportes:
+* Para empezar, identificamos todos los Domain Events de TourMate. En esta etapa analizamos cada funcionalidad obtenida durante el análisis del negocio y registramos los eventos importantes que modifican el estado del sistema, como el registro de usuarios, la creación de tours, el inicio de recorridos, el reporte de incidentes o la generación de reportes.
 
 ![Event Storming](../assets/images/Design-Level-EventStorming-1.png)
 
-* Luego, procedimos a organizar los Domain Events, eliminando los eventos repetidos, agrupamos aquellos que pertenecían al mismo flujo de negocio y ordenamos la secuencia lógica de cada proceso. Este refinamiento permitió obtener una visión más clara de los distintos procesos que forman parte de Tourmate antes de incorporar elementos adicionales del modelo:
+* Luego, procedimos a organizar los Domain Events, eliminando los eventos repetidos, agrupando aquellos que pertenecían al mismo flujo de negocio y ordenando la secuencia lógica de cada proceso. Este refinamiento permitió obtener una visión más clara de los distintos procesos que forman parte de TourMate.
 
 ![Event Storming](../assets/images/Design-Level-EventStorming-2.png)
 
-
-* Después de esto, comenzamos a construir cada flujo funcional. Para cada Domain Event identificamos el comando que lo desencadena, representado por notas azules. Además, agregamos los actores responsables de ejecutar cada comando mediante notas amarillas, cada Read Model para la toma de decisiones de los actores antes de realizar un comando y las políticas representadas en color morado, las cuales automatizan determinadas acciones cuando ocurre un evento. De esta manera logramos modelar el comportamiento completo de cada proceso de negocio:
+* Después, comenzamos a construir cada flujo funcional. Para cada Domain Event identificamos el comando que lo desencadena, representado por notas azules. Además, agregamos los actores responsables mediante notas amarillas, los Read Models para la toma de decisiones y las políticas representadas en color morado, las cuales automatizan determinadas acciones cuando ocurre un evento.
 
 ![Event Storming](../assets/images/Design-Level-EventStorming-3.png)
 
-* Finalmente, integramos todos los flujos individuales en los respectivos Bounded Context del dominio:
+* Finalmente, integramos todos los flujos individuales en los respectivos Bounded Contexts del dominio.
 
 ![Event Storming](../assets/images/Design-Level-EventStorming-4.png)
 
 Enlace para acceder al tablero de Miro:
+
 https://miro.com/app/board/uXjVHrbqRdA=/?share_link_id=127054225300
 
 ### 4.6.2. Software Architecture Context Level Diagram
 
-El diagrama de contexto (C4 Nivel 1) delimita el ecosistema completo de **TourMate** como sistema de software central y su interacción con los tres actores principales (**Tour Agency**, **Tour Guide** y **Tourist**), así como con los tres sistemas externos críticos mediante protocolos HTTP/JSON: **OpenWeatherMap** (consulta de pronóstico y condiciones climáticas en ruta), **IoT System** (ingesta de telemetría biométrica y ubicación proveniente de wearables/balizas BLE) y **Stripe** (procesamiento de pagos recurrentes de suscripciones B2B).
+El diagrama de contexto corresponde al primer nivel del modelo C4 y representa a TourMate como un sistema de software central, identificando sus principales actores y sistemas externos.
+
+Los actores principales son:
+
+- **Tour Agency:** administra los tours, participantes, expediciones y suscripciones.
+- **Tour Guide:** supervisa la ejecución de las expediciones, registra checkpoints y reporta incidentes.
+- **Tourist:** consulta información sobre los tours, participa en expediciones y registra valoraciones sobre sus experiencias.
+
+Asimismo, el diseño contempla la interacción con sistemas externos como OpenWeatherMap para información meteorológica, IoT System para datos de telemetría y Stripe para el procesamiento de pagos.
+
+Estas integraciones representan funcionalidades previstas dentro de la arquitectura de la solución.
 
 ![Context Level Diagram](../assets/images/context-level-diagram.png)
 
 ### 4.6.3. Software Architecture Container Level Diagrams
 
-El diagrama de contenedores (C4 Nivel 2) descompone el sistema TourMate en unidades desplegables independientes, diseñadas bajo un enfoque **Domain-Driven Design (DDD)** mediante arquitectura de **Monolito Modular** en el backend:
+El diagrama de contenedores corresponde al segundo nivel del modelo C4 y representa las principales unidades de software que conforman la arquitectura de TourMate, identificando sus responsabilidades, tecnologías y mecanismos de comunicación.
 
-- **Landing Page (Static Web — GitHub Pages):** Sitio informativo público desarrollado con HTML5, CSS3 y JavaScript ES6+ orientado a la captación y redirección de agencias y viajeros hacia la plataforma.
-- **Web Application (Angular SPA — Firebase Hosting):** Aplicación web interactiva construida con Angular 20 y TypeScript, organizada internamente por módulos funcionales alineados a los *Bounded Contexts* del dominio (gestión de rutas, monitoreo en vivo, seguridad/incidentes, reseñas, IAM y suscripciones), comunicándose vía HTTPS/REST con tokens JWT.
-- **Backend API (Spring Boot Modular Monolith — Render/Docker):** Contenedor principal en Java 27 + Spring Boot 4 que encapsula los **6 Bounded Contexts autónomos** (*Identity and Access Management*, *Tour Management*, *Tour Monitoring*, *Safety and Incident Management*, *Feedback and Tour Reviews* y *Subscriptions and Payment Management*) junto con un **Shared Kernel** transversal. Cada contexto delimitado mantiene fronteras estrictas de paquete y modelo: ninguna entidad de un contexto referencia directamente objetos de otro, sino únicamente identificadores tipados (`AgencyId`, `UserId`, `TourId`, `TourScheduleId`, `PlanId`), **Anti-Corruption Layers (ACLs)** para consultas síncronas y **Domain Events** para propagación asíncrona.
-- **Relational Database (PostgreSQL 18):** Motor relacional gestionado donde cada Bounded Context administra sus propias tablas de persistencia sin acoplamiento de claves foráneas de dominio a nivel de objetos JPA, enlazando entidades entre contextos únicamente por IDs inmutables.
-- **Sistemas Externos:** Integración desacoplada a través de adaptadores de infraestructura hacia Stripe (pasarela de pagos), OpenWeatherMap (datos meteorológicos) e IoT System (telemetría BLE/wearables).
+La arquitectura del backend sigue un enfoque de Monolito Modular basado en Domain-Driven Design (DDD), donde los Bounded Contexts delimitan las responsabilidades y modelos de dominio sin constituir microservicios independientes.
 
-![Container Level Diagram](../assets/images/container-level-diagram.png)
+**Contenedores principales**
 
-La siguiente vista complementaria ilustra la organización interna del contenedor **Backend API** bajo el enfoque estratégico de **Domain-Driven Design (Monolito Modular)**, explicitando sus *Bounded Contexts*, *Shared Kernel*, *ACLs* y flujo de *Domain Events*:
+- **Landing Page:** sitio web informativo desarrollado con HTML, CSS y JavaScript, desplegado mediante GitHub Pages. Su finalidad es presentar la propuesta de valor de TourMate y orientar a los visitantes hacia la aplicación web.
 
-```mermaid
-flowchart TB
-    Client["Web Application (Angular SPA / REST + JWT)"]
+- **Web Application:** aplicación desarrollada con Angular y TypeScript, desplegada mediante Firebase Hosting. Proporciona las interfaces de usuario y consume los servicios del backend mediante peticiones REST y recursos JSON.
 
-    subgraph Backend["Backend API Container — Spring Boot Modular Monolith (DDD)"]
-        direction TB
-        SK["Shared Kernel (Money, Currency, Coordinates, Typed IDs, DomainEventPublisher)"]
+- **Backend API:** desarrollado con Java y Spring Boot. Contiene la lógica de negocio organizada en Bounded Contexts, aplicando los principios de DDD, separación de responsabilidades y patrones de integración entre módulos.
 
-        subgraph BCs["Autonomous Bounded Contexts"]
-            direction LR
-            IAM["IAM Context\n(Users, Agencies, TourGuides, JWT)"]
-            TM["Tour Management\n(Tours, Checkpoints, Schedules)"]
-            MON["Tour Monitoring\n(ActiveTours, IoT Telemetry, Weather)"]
-            SAF["Safety & Incidents\n(Incidents, Alerts, Resolution)"]
-            FDB["Feedback & Reviews\n(Reviews, Ratings, Comments)"]
-            SUB["Subscriptions & Payments\n(Plans, Subscriptions, Payments)"]
-        end
+- **Relational Database:** PostgreSQL, encargado de almacenar la información persistente del sistema mediante Spring Data JPA y JDBC.
 
-        ACL["Anti-Corruption Layers (Interfaces/ACL + Outbound Services)"]
-        EV["Spring Domain Events Bus\n(PaymentCompletedEvent, TourStarted, IncidentReported)"]
-    end
+**Organización del dominio**
 
-    DB[("PostgreSQL 18\n(Isolated Context Tables)")]
-    EXT["External Systems\n(Stripe / OpenWeatherMap / IoT Hardware)"]
+El Backend API se organiza en los siguientes Bounded Contexts:
 
-    Client --> BCs
-    BCs <--> ACL
-    BCs <--> EV
-    BCs --> SK
-    BCs --> DB
-    MON --> EXT
-    SUB --> EXT
-```
+- Identity and Access Management.
+- Tour Management.
+- Tour Monitoring.
+- Safety and Incident Management.
+- Feedback and Tour Reviews.
+- Subscriptions and Payment Management.
+
+Asimismo, se cuenta con un Shared Kernel que proporciona elementos reutilizables para los diferentes módulos.
+
+El módulo Profiles se presenta agrupado con Identity and Access Management para mantener la organización del reporte, aunque ambos se encuentran separados en el código fuente.
+
+La comunicación entre contextos utiliza identificadores, fachadas, servicios de integración y eventos de dominio según las necesidades de cada módulo. Estas estrategias buscan mantener la independencia de los modelos de dominio y reducir el acoplamiento.
+
+**Comunicación entre contenedores**
+
+La aplicación web consume los servicios del Backend API mediante REST y JSON. El backend utiliza JPA y JDBC para acceder a PostgreSQL, mientras que la autenticación considera mecanismos de seguridad basados en JWT.
+
+Los sistemas externos IoT System, OpenWeatherMap y Stripe se representan mediante líneas discontinuas, diferenciando las integraciones previstas de las relaciones identificadas en la implementación actual.
+
+![Container Level Diagram](../assets/images/New-container-level-diagram.png)
 
 ### 4.6.4. Software Architecture Component Level Diagrams
 
-A nivel de componentes (C4 Nivel 3), cada *Bounded Context* dentro del **Backend API** implementa de forma uniforme un conjunto de patrones tácticos y arquitectónicos que garantizan bajo acoplamiento, alta cohesión y trazabilidad de negocio:
+Los diagramas de componentes corresponden al tercer nivel del modelo C4 y permiten visualizar la organización interna del Backend API de TourMate.
 
-1. **CQRS (Command Query Responsibility Segregation):** Todas las operaciones de negocio se dividen explícitamente en **Comandos** (mutaciones de estado como `CreateTourCommand`, `UpgradeSubscriptionCommand`, `StartActiveTourCommand`, ejecutadas por `*CommandService` sobre los *Aggregate Roots*) y **Consultas** (lecturas optimizadas sin efectos secundarios como `GetToursByAgencyQuery`, `GetAgencySubscriptionQuery`, atendidas por `*QueryService`). Los controladores REST actúan únicamente como adaptadores de entrada delegando al servicio CQRS correspondiente.
-2. **Arquitectura en 4 Capas DDD:** Cada módulo organiza su código fuente en cuatro subpaquetes estrictos:
-   - `interfaces` (*REST Controllers*, *Request/Response Resources*, *Assemblers* DTO-a-Command/Query y *ACL Facades*).
-   - `application` (*CommandServices*, *QueryServices*, *EventHandlers* y *Outbound ACL Services*).
-   - `domain` (*Aggregate Roots*, *Entities*, *Value Objects*, *Domain Events*, *Repository Ports* y reglas invariantes).
-   - `infrastructure` (adaptadores de persistencia *Spring Data JPA*, pasarelas externas como Stripe/OpenWeatherMap, seguridad JWT/BCrypt y utilidades técnicas).
-3. **Repository Pattern & Persistence Isolation:** El dominio declara interfaces de repositorio puras (`*Repository`), desacoplando las reglas de negocio del motor PostgreSQL y de anotaciones específicas de JPA o migraciones.
-4. **Anti-Corruption Layer (ACL):** Ningún contexto accede directamente a repositorios internos de otro contexto. La comunicación síncrona inter-contexto utiliza contratos expuestos en `interfaces.acl` (ej. `TourContextFacade` para validar cuotas de tours antes de degradar un plan en *Subscriptions*, o `IamContextFacade` para verificar titularidad de agencia), consumidos a través de `application.internal.outboundservices.acl`.
-5. **Domain Events Pattern (`DomainEventPublisher`):** Los cambios de estado significativos publican eventos inmutables de dominio procesados de forma desacoplada por `@EventListener` en la capa de aplicación (por ejemplo, `PaymentCompletedEvent` activa la suscripción tras confirmar el pago sin acoplar los agregados `Payment` y `Subscription`).
-6. **Result Pattern & RFC 9457 Problem Details:** La validación de reglas invariantes y errores de negocio retorna respuestas estructuradas estandarizadas (`ProblemDetail` con códigos `400`, `403`, `404`, `409`, `422`), preservando consistencia en la API REST.
+La arquitectura se fundamenta en Domain-Driven Design, organizando los componentes según sus responsabilidades dentro de los Bounded Contexts y aplicando patrones arquitectónicos que favorecen la modularidad, mantenibilidad y separación de la lógica de negocio.
 
-El siguiente diagrama detalla la estructura estándar de patrones **DDD + CQRS + ACL + Domain Events** replicada internamente en los componentes de cada *Bounded Context*:
+**Organización por capas**
 
-```mermaid
-flowchart LR
-    CTRL["interfaces.rest\nControllers & Resources"] -->|Command| CS["application.commandservices\nCommandService (Write Model)"]
-    CTRL -->|Query| QS["application.queryservices\nQueryService (Read Model)"]
-    CS -->|Enforce Invariants| AGG["domain.model.aggregates\nAggregate Root & Value Objects"]
-    AGG -->|Publish| EVT["Domain Events\n(DomainEventPublisher)"]
-    EVT -->|React| EH["application.eventhandlers\nEvent Listeners"]
-    CS -->|Cross-BC Check| OUT["application.outboundservices.acl\nExternal Context Adapter"]
-    OUT -->|Contracts| ACLF["Other BC interfaces.acl\nContextFacade"]
-    CS --> REPO["domain.repositories\nRepository Interface"]
-    QS --> REPO
-    REPO <-->|Implemented by| JPA["infrastructure.persistence.jpa\nSpring Data PostgreSQL"]
-```
+Los Bounded Contexts se estructuran considerando cuatro capas principales:
 
-A continuación se presenta la vista consolidada de componentes del ecosistema TourMate seguida por el desglose detallado de cada *Bounded Context*:
+- **Interfaces:** contiene los controladores REST, recursos de entrada y salida, assemblers y contratos de integración. Su responsabilidad es recibir las solicitudes y delegarlas a los servicios correspondientes.
 
-![Component Level Diagram](../assets/images/component-level-diagram.png)
+- **Application:** contiene Command Services, Query Services, manejadores de eventos y servicios de integración. Coordina los casos de uso y las operaciones del negocio.
+
+- **Domain:** contiene Aggregate Roots, Entities, Value Objects, Commands, Queries, Domain Events y contratos de repositorios. Representa las reglas y modelos del negocio.
+
+- **Infrastructure:** contiene las implementaciones de persistencia, repositorios Spring Data JPA, adaptadores técnicos y componentes de seguridad.
+
+**Patrones arquitectónicos y de diseño**
+
+- **Domain-Driven Design (DDD):** organiza la lógica de negocio mediante Bounded Contexts, agregados, entidades, Value Objects y reglas específicas del dominio.
+
+- **Command Query Responsibility Segregation (CQRS):** separa las operaciones de escritura mediante Command Services y las operaciones de lectura mediante Query Services. TourMate aplica CQRS a nivel lógico, utilizando una base de datos compartida.
+
+- **Repository Pattern:** abstrae las operaciones de acceso y persistencia de información mediante contratos de repositorios e implementaciones basadas en Spring Data JPA.
+
+- **Anti-Corruption Layer (ACL):** facilita la integración entre contextos mediante servicios y contratos que buscan reducir el acoplamiento entre sus modelos de dominio.
+
+- **Facade Pattern:** proporciona interfaces de acceso a las funcionalidades de otros contextos, evitando exponer innecesariamente sus detalles internos.
+
+- **Domain Events:** representan acontecimientos relevantes del negocio y permiten ejecutar acciones asociadas mediante manejadores de eventos, como la finalización de una expedición o la confirmación de un pago.
+
+- **Assembler Pattern:** facilita la transformación entre los recursos utilizados por la API REST y los comandos, consultas y modelos utilizados por las capas internas.
+
+La aplicación de estos patrones presenta variaciones según el Bounded Context y su estado de implementación.
+
+#### Component Level Diagram - Backend API
+
+El diagrama general presenta los seis Bounded Contexts del reporte, sus interfaces REST, servicios de aplicación y componentes de persistencia.
+
+Los controladores reciben las solicitudes de la aplicación web y delegan las operaciones a los servicios correspondientes. Los componentes de persistencia permiten almacenar y recuperar la información mediante PostgreSQL.
+
+![Component Level Diagram](../assets/images/New-component-level-diagram.png)
 
 #### 4.6.4.1. Subscriptions and Payment Management Component Diagram
-Integra los componentes de gestión de planes (`PlanCommandService`/`QueryService`), ciclo de vida de suscripciones (`SubscriptionCommandService`/`QueryService`), procesamiento de pagos (`PaymentCommandService` con adaptador Stripe), **ACL hacia Tour Management** para verificar límites de cuota de tours al cambiar de plan y escucha del evento `PaymentCompletedEvent`.
 
-![ComponentDiagram](../assets/images/subscriptions-payment-components.png)
+Este contexto administra los planes comerciales, suscripciones y pagos asociados a las agencias de turismo.
+
+Sus principales componentes son:
+
+- Plan Command Services y Query Services.
+- Subscription Command Services y Query Services.
+- Payment Command Services y Query Services.
+- Repositorios de planes, suscripciones y pagos.
+- Servicios ACL y fachadas de integración.
+- Manejadores de eventos de dominio.
+
+Aplica CQRS para separar las operaciones de lectura y escritura, Repository Pattern para la persistencia y ACL para consultar información de Tour Management relacionada con los planes y límites de operación.
+
+El evento PaymentCompletedEvent permite gestionar las acciones correspondientes a los pagos completados y la actualización de las suscripciones.
+
+La integración con Stripe forma parte del diseño previsto de la solución.
+
+![Subscriptions and Payment Management Components](../assets/images/components-subscriptions.png)
 
 #### 4.6.4.2. Tour Monitoring Component Diagram
-Coordina la supervisión en tiempo real mediante `ActiveTourManagement`, ingesta de telemetría IoT (`IoT Data Processing`), seguimiento geográfico (`Location Tracking`) y adaptador ACL/externo hacia **OpenWeatherMap** (`Weather Monitoring`) siguiendo el flujo CQRS sobre agregados de expedición activa.
 
-![ComponentDiagram](../assets/images/tour-monitoring-components.png)
+Este contexto gestiona la ejecución de las expediciones, el seguimiento de los participantes, los checkpoints y los estados de riesgo.
 
-#### 4.6.4.3. Safety Incident Component Diagram
-Agrupa los componentes CQRS para el reporte inmediato de incidentes (`Incident Reporting`), administración del expediente (`Incident Management`), transiciones de estado (`Incident Status Management`) y cierre documentado (`Incident Resolution`), emitiendo eventos de alerta de seguridad hacia los responsables.
+Sus principales componentes son:
 
-![ComponentDiagram](../assets/images/safety-incident-components.png)
+- Active Tour Command Services y Query Services.
+- Participant Command Services y Query Services.
+- Tour Execution Command Services y Query Services.
+- Repositorios de expediciones y participantes.
+- Domain Events y Event Handlers.
+- Servicios de integración con otros módulos.
+
+Aplica CQRS para separar las operaciones de seguimiento y modificación del estado de las expediciones de las operaciones de consulta.
+
+Los eventos de dominio representan acontecimientos como el inicio y finalización de una expedición, el registro de checkpoints y las alertas SOS.
+
+La integración con otros módulos utiliza fachadas y, en determinados casos de la implementación actual, accesos directos a repositorios que constituyen oportunidades de mejora del desacoplamiento.
+
+![Tour Monitoring Components](../assets/images/components-tour-monitoring.png)
+
+#### 4.6.4.3. Safety and Incident Management Component Diagram
+
+Este contexto administra los incidentes, alertas de seguridad, información de ubicación y registros de telemetría.
+
+Sus principales componentes son:
+
+- Incident Command Service.
+- Incident Query Service.
+- Incident Repository.
+- Adaptadores de persistencia.
+- Controladores de alertas, ubicación y telemetría.
+- Componentes de integración con IAM.
+
+La gestión de incidentes utiliza CQRS para separar el registro y resolución de incidentes de las operaciones de consulta.
+
+Asimismo, incorpora mecanismos de validación de identidad y acceso mediante IAM y componentes de integración.
+
+Algunos controladores de alertas, ubicación y telemetría acceden directamente a repositorios JPA, por lo que la aplicación de CQRS es parcial dentro de este contexto.
+
+![Safety and Incident Management Components](../assets/images/components-safety.png)
 
 #### 4.6.4.4. Tour Management Component Diagram
-Administra el catálogo comercial de rutas (`Tour Management`), la secuencia de balizas y paradas (`Checkpoint Management`), la programación de salidas (`Tour Schedule Management`) y el control de nómina e inscripciones (`Participant Management`), exponiendo su fachada ACL para validaciones de cuota y disponibilidad.
 
-![ComponentDiagram](../assets/images/tour-management-components.png)
+Este contexto administra la creación, consulta, actualización y eliminación de tours, así como la configuración de rutas y programación de expediciones.
 
-#### 4.6.4.5. Feedback and Review Component Diagram
-Separa comandos y consultas para la creación y moderación de reseñas (`Review Management`), cálculo y validación de calificaciones (`Rating Management`) y gestión de comentarios asociados (`Comment Management`), vinculándose al catálogo mediante identificadores `TourId` y `UserId`.
+Sus principales componentes son:
 
-![ComponentDiagram](../assets/images/feedback-review-components.png)
+- Tour Command Services y Query Services.
+- Tour Schedule Command Services y Query Services.
+- Tour Repository.
+- Tour Schedule Repository.
+- Tour Management Context Facade.
 
-#### 4.6.4.6. IAM Component Diagram
-Centraliza la autenticación mediante JWT (`Authentication`), autorización basada en roles RBAC (`Authorization`), gestión de cuentas (`User Management`), registro empresarial (`Agency Management`) y perfiles de guías (`Tour Guide Management`), actuando como proveedor de identidad vía ACL para todos los demás contextos.
+Utiliza CQRS para separar las operaciones de lectura y escritura, Repository Pattern para la persistencia y una fachada que permite exponer consultas a otros contextos.
 
-![ComponentDiagram](../assets/images/iam-components.png)
+El modelo de dominio concentra las reglas relacionadas con la administración del catálogo de tours y sus salidas programadas.
+
+![Tour Management Components](../assets/images/components-tour-management.png)
+
+#### 4.6.4.5. Feedback and Tour Reviews Component Diagram
+
+Este contexto administra las reseñas, comentarios y valoraciones realizadas por los turistas sobre los tours.
+
+Sus principales componentes son:
+
+- Review Command Services y Query Services.
+- Comment Command Services y Query Services.
+- Review Repository.
+- Comment Repository.
+- Review Eligibility Service.
+- Review Actor Resolver.
+
+Aplica CQRS para separar el registro, actualización y eliminación de reseñas de las operaciones de consulta y generación de estadísticas.
+
+Los modelos Review y Comment utilizan repositorios independientes y se relacionan mediante identificadores.
+
+La integración con IAM permite identificar al usuario responsable de la operación. Asimismo, el servicio de elegibilidad consulta información de Tour Monitoring para verificar que el turista haya asistido a una expedición finalizada antes de publicar una reseña.
+
+![Feedback and Tour Reviews Components](../assets/images/components-feedback.png)
+
+#### 4.6.4.6. Identity and Access Management Component Diagram
+
+Este contexto administra la identidad, autenticación, roles y acceso de los usuarios de la plataforma.
+
+El módulo Profiles complementa estas responsabilidades mediante la administración de la información personal.
+
+Sus principales componentes son:
+
+- User Command Services y Query Services.
+- Role Command Services y Query Services.
+- Profile Command Services y Query Services.
+- Repositorios de usuarios, roles y perfiles.
+- Servicios de seguridad mediante BCrypt y JWT.
+- IAM Context Facade y Profiles Context Facade.
+
+Aplica CQRS para separar las operaciones de administración de usuarios y perfiles de las operaciones de consulta.
+
+El patrón Repository permite gestionar la persistencia de la información, mientras que las fachadas proporcionan contratos de integración para los demás Bounded Contexts.
+
+![Identity and Access Management Components](../assets/images/components-iam.png)
