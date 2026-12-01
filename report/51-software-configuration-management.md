@@ -101,50 +101,57 @@ Para mantener un historial claro, consistente y facilitar la generación automá
 
 #### 5.1.3. Source Code Style Guide & Conventions
 
-Para mantener la legibilidad y calidad del código, todo el equipo aplicará **nomenclatura estrictamente en inglés** para clases, variables, métodos y bases de datos. Además, se adoptan las siguientes guías de estilo oficiales:
+Para garantizar legibilidad, coherencia inter-repositorio y facilidad de mantenimiento, todo el equipo aplica **nomenclatura estrictamente en inglés** (*Ubiquitous Language*) para identificadores de código (clases, interfaces, métodos, variables, rutas REST, eventos y tablas/columnas de base de datos), respaldada por los siguientes estándares oficiales para los cinco lenguajes principales de la solución:
 
-- **HTML & CSS:** Se seguirán las directrices de la [HTML Style Guide and Coding Conventions](https://www.w3schools.com/html/html5_syntax.asp) — https://www.w3schools.com/html/html5_syntax.asp de W3C y la [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html) — https://google.github.io/styleguide/htmlcssguide.html.
-- **Frontend (Angular / TypeScript):** Se respetará la [Angular Coding Style Guide](https://angular.io/guide/styleguide) — https://angular.io/guide/styleguide. Las clases usarán `PascalCase`, variables/métodos `camelCase`, y archivos `kebab-case`. Se utilizará Prettier y ESLint para automatizar el formato.
-- **Backend (Spring Boot / Java):** Se aplicará la [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — https://google.github.io/styleguide/javaguide.html. La arquitectura se dividirá en capas estrictas (Controllers, Services, Repositories, Entities). Los endpoints RESTful usarán sustantivos en plural (ej. `GET /api/v1/parking-spots`).
-- **Requerimientos:** Se emplearán las [Gherkin Conventions](https://specflow.org/gherkin/gherkin-conventions-for-readable-specifications/) — https://specflow.org/gherkin/gherkin-conventions-for-readable-specifications/ para la redacción estructurada de los criterios de aceptación (Given/When/Then).
+| Lenguaje / Capa | Guía Oficial de Estilo y Convenciones | Reglas Clave Aplicadas en TourMate |
+| :--- | :--- | :--- |
+| **HTML5** | [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html) — https://google.github.io/styleguide/htmlcssguide.html y [W3C HTML Syntax Conventions](https://www.w3schools.com/html/html5_syntax.asp) — https://www.w3schools.com/html/html5_syntax.asp | Etiquetas semánticas (`header`, `main`, `section`, `nav`, `footer`), atributos y etiquetas en minúsculas, comillas dobles, atributos `alt` obligatorios e indentación de 2 espacios. |
+| **CSS3** | [Google HTML/CSS Style Guide (CSS)](https://google.github.io/styleguide/htmlcssguide.html#CSS_Style_Rules) — https://google.github.io/styleguide/htmlcssguide.html#CSS_Style_Rules y [BEM Naming Convention](https://getbem.com/naming/) — https://getbem.com/naming/ | Nomenclatura de clases en `kebab-case` (ej. `.hero-banner`, `.tour-card__badge`), variables CSS personalizadas (`--color-forest: #29433A`), diseño *mobile-first* con `rem`/`%` y ausencia de reglas `!important` injustificadas. |
+| **JavaScript (ES6+)** | [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html) — https://google.github.io/styleguide/jsguide.html y [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) — https://github.com/airbnb/javascript | Uso estricto de `const`/`let` (prohibido `var`), funciones puras y *arrow functions*, módulos ES6, `camelCase` para variables y funciones, `PascalCase` para clases y prefijo `is`/`has` para booleanos (Landing Page). |
+| **TypeScript (Angular 20)** | [Angular Coding Style Guide](https://angular.dev/style-guide) — https://angular.dev/style-guide y [TypeScript Handbook Conventions](https://www.typescriptlang.org/docs/handbook/intro.html) — https://www.typescriptlang.org/docs/handbook/intro.html | Tipado estricto (`strict: true`), *standalone components* y *Angular Signals*, archivos en `kebab-case` con sufijos de rol (`*.component.ts`, `*.store.ts`, `*.guard.ts`, `*.resource.ts`), `PascalCase` en clases/interfaces y `camelCase` en propiedades/métodos, formateados con Prettier y ESLint. |
+| **Java 27 (Spring Boot)** | [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — https://google.github.io/styleguide/javaguide.html | Paquetización DDD por *Bounded Context* (`domain`, `application`, `infrastructure`, `interfaces`), `PascalCase` en clases/records/enums, `camelCase` en métodos/atributos, `UPPER_SNAKE_CASE` en constantes, verbos imperativos para *Commands/Queries* CQRS y endpoints REST en sustantivos plurales `kebab-case` (`/api/v1/subscriptions`). |
+| **SQL & Gherkin** | [SQL Style Guide](https://www.sqlstyle.guide/) — https://www.sqlstyle.guide/ y [Cucumber Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) — https://cucumber.io/docs/gherkin/reference/ | Tablas en plural `snake_case` (`tour_schedules`, `active_tours`), claves primarias `id` e integridad auditada (`created_at`, `updated_at`); criterios de aceptación en formato estructurado `Given / When / Then`. |
 
 
 #### 5.1.4. Software Deployment Configuration
 
-En esta sección se describe la arquitectura y configuración técnica del despliegue de las soluciones cliente de TourMate, detallando los entornos, herramientas y pasos necesarios para compilar y publicar los productos de software a partir de sus respectivos repositorios de código fuente.
+En esta sección se describe la arquitectura y configuración técnica del despliegue en producción de los tres productos de software que integran el ecosistema **TourMate**:
 
-El ecosistema cliente de TourMate se compone de dos productos digitales diferenciados:
-1. **Landing Page y Documentación del Proyecto:** Alojados en **GitHub Pages** para publicación estática directa desde el repositorio.
-2. **Frontend Web Application (Web App):** Desplegado en **Firebase Hosting** (Google Cloud Platform) para soportar el ciclo de vida de una Single Page Application (SPA) con enrutamiento dinámico, distribución global por CDN y certificados SSL automatizados.
+1. **Landing Page y Documentación del Proyecto (GitHub Pages):** Alojamiento estático directo desde repositorio para la comunicación comercial.
+2. **Frontend Web Application (Firebase Hosting — Google Cloud Platform):** Despliegue optimizado de la *Single Page Application (SPA)* desarrollada en Angular, con distribución por CDN, reglas de reescritura HTML5 y certificado SSL automático.
+3. **Backend RESTful API & Base de Datos (Render — Docker + PostgreSQL 18):** Contenerización con Docker del monolito modular Spring Boot / Java y aprovisionamiento de instancia gestionada **PostgreSQL 18** en región *Oregon (US West)*.
 
 ---
 
 #### 5.1.4.1. Despliegue de la Landing Page (GitHub Pages)
 
-El despliegue de la Landing Page institucional se gestiona directamente desde su repositorio de control de versiones mediante GitHub Pages:
+El despliegue de la Landing Page institucional se gestiona directamente desde su repositorio de control de versiones mediante **GitHub Pages**:
 
-1. **Configuración del Repositorio:** El código fuente se encuentra alojado en la organización oficial en el repositorio `tourmate-landing`.
-2. **Definición de Rama de Despliegue:** Se configura la rama `main` como rama fuente de publicación en la configuración del repositorio (*Settings $\rightarrow$ Pages*).
-3. **Estructura de Publicación:** Se selecciona el directorio raíz (`/root`) donde se aloja el archivo `index.html` y los recursos estáticos vinculados con rutas relativas.
-4. **Automatización:** Cada nuevo commit confirmado y enviado mediante `git push` a la rama `main` dispara el flujo de publicación automático de GitHub Pages.
-5. **URL Pública de Producción:** [https://axiom-daos.github.io/tourmate-landing/](https://axiom-daos.github.io/tourmate-landing/)
+1. **Repositorio Fuente:** El código fuente reside en el repositorio oficial `https://github.com/axiom-daos/tourmate-landing`.
+2. **Definición de Rama de Despliegue:** Desde *Settings $\rightarrow$ Pages* se selecciona *Deploy from a branch* apuntando a la rama `main` y al directorio raíz (`/ (root)`), donde se ubica `index.html` junto a sus hojas de estilo, scripts e imágenes.
+3. **Automatización y Seguridad:** Cada *commit* enviado a la rama `main` dispara automáticamente el flujo `pages build and deployment`, con **Enforce HTTPS** activado.
+4. **URL Pública de Producción:** [https://axiom-daos.github.io/tourmate-landing/](https://axiom-daos.github.io/tourmate-landing/)
+
+![Configuración de GitHub Pages en tourmate-landing](../assets/images/Deployment-GHPages.png)
+
+![Confirmación de URL pública desplegada en GitHub Pages](../assets/images/Deployment-URL.png)
 
 ---
 
 #### 5.1.4.2. Despliegue del Frontend Web Application (Firebase Hosting)
 
-La aplicación web principal de TourMate es una Single Page Application (SPA) desarrollada con **Angular 19** y **Angular Material**. Debido a los requerimientos de enrutamiento del lado del cliente (Angular Router / HTML5 History API) y rendimiento, se eligió **Firebase Hosting** como plataforma de infraestructura en la nube.
+La aplicación web de TourMate es una *Single Page Application (SPA)* desarrollada en Angular. Para garantizar enrutamiento fluido mediante HTML5 PushState, CDN global y despliegue reproducible vía CLI, se utiliza **Firebase Hosting**:
 
 ##### Infraestructura y Requisitos Previos
 
 - **Repositorio de Código Fuente:** `https://github.com/axiom-daos/tourmate-web-application`
-- **Plataforma Cloud:** Firebase Hosting (Google Cloud Platform)
-- **ID del Proyecto Firebase:** `tourmate-frontend` (`tourmate-e66ff`)
+- **Plataforma Cloud:** Firebase Hosting (Google Cloud Platform — Plan Spark)
+- **ID del Proyecto Firebase:** `tourmate-e66ff` (`tourmate`)
 - **Herramientas requeridas:** Node.js (v20+), Angular CLI (`@angular/cli`), Firebase Tools (`firebase-tools`).
 
 ##### Archivos de Configuración de Despliegue
 
-Para garantizar que todas las rutas de Angular (ej. `/tours`, `/login`, `/dashboard`, `/profile`) se resuelvan correctamente sin generar errores HTTP 404 en el servidor, se configuró el archivo `firebase.json` en la raíz del proyecto frontend con reglas de reescritura (*rewrites*):
+Para asegurar que todas las rutas internas de Angular (`/login`, `/dashboard`, `/tours`, `/subscriptions`, `/incidents`) se resuelvan hacia `index.html` sin producir errores HTTP 404, se configuró `firebase.json`:
 
 ```json
 {
@@ -165,7 +172,7 @@ Para garantizar que todas las rutas de Angular (ej. `/tours`, `/login`, `/dashbo
 }
 ```
 
-Adicionalmente, el archivo `.firebaserc` asocia el espacio de trabajo local con el proyecto en la nube:
+El archivo `.firebaserc` vincula el espacio de trabajo local con el proyecto en la nube:
 
 ```json
 {
@@ -177,38 +184,53 @@ Adicionalmente, el archivo `.firebaserc` asocia el espacio de trabajo local con 
 
 ##### Flujo de Despliegue Paso a Paso
 
-1. **Instalación de la CLI de Firebase:**
+1. **Instalación y autenticación de Firebase CLI:**
    ```bash
    npm install -g firebase-tools
-   ```
-2. **Autenticación en Firebase:**
-   Se inicia sesión con las credenciales del equipo para autorizar el acceso a la plataforma:
-   ```bash
    firebase login
    ```
-3. **Inicialización y Vinculación del Entorno:**
-   Se vincula el repositorio local con el proyecto cloud existente:
-   ```bash
-   firebase use tourmate-e66ff
-   ```
-4. **Compilación para Producción (Build):**
-   Se ejecuta la compilación optimizada con Angular CLI, aplicando *tree-shaking*, minificación de bundles, optimización de estilos SCSS y generación de artefactos en la carpeta de distribución:
+2. **Inicialización del proyecto (`firebase init`):** Vinculación con `tourmate-e66ff`, selección de `dist/tourmate-web-app/browser` como directorio público y activación de reescritura SPA.
+3. **Compilación de producción (`ng build`):** Generación de artefactos optimizados con *tree-shaking* y minificación en `dist/tourmate-web-app/browser`:
    ```bash
    npm run build -- --configuration production
    ```
-5. **Despliegue a la Nube (Deploy):**
-   Se transfieren los artefactos compilados a los servidores CDN de Firebase Hosting:
+4. **Publicación (`firebase deploy`):** Carga de archivos compilados al CDN de Firebase Hosting:
    ```bash
    firebase deploy --only hosting
    ```
-6. **Verificación en Entorno Real:**
-   El despliegue finaliza proporcionando la URL pública segura bajo HTTPS, accesible globalmente por los evaluadores y usuarios finales.
-   - **URL Pública Web Application:** [https://tourmate-e66ff.web.app/](https://tourmate-e66ff.web.app/)
+5. **URL Pública de Producción:** [https://tourmate-e66ff.web.app/](https://tourmate-e66ff.web.app/)
+
+![Consola del proyecto tourmate en Firebase Hosting](../assets/images/firebase1.png)
+
+![Inicialización de Firebase Hosting mediante firebase init](../assets/images/firebase2.png)
+
+![Ejecución exitosa de firebase deploy hacia tourmate-e66ff.web.app](../assets/images/firebase3.png)
 
 ---
 
-#### 5.1.4.3. Consideraciones Técnicas de Despliegue
+#### 5.1.4.3. Despliegue de Web Services y Base de Datos (Render + Docker + PostgreSQL 18)
 
-- **Gestión de Rutas SPA (HTML5 PushState):** La regla de reescritura `** -> /index.html` redirige cualquier solicitud no estática hacia el archivo base de la aplicación Angular, permitiendo que el enrutador del cliente gestione la navegación interna sin provocar pérdidas de estado ni errores de página no encontrada.
-- **Seguridad y Certificados SSL:** Ambas plataformas (GitHub Pages y Firebase Hosting) aprovisionan y renuevan automáticamente certificados SSL/TLS, garantizando que todo el tráfico viaje cifrado bajo HTTPS.
-- **Red de Distribución de Contenido (CDN):** Los activos estáticos compilados (HTML, JavaScript, CSS, imágenes) se distribuyen en puntos de presencia (PoPs) globales de la red de Google Cloud / Fastly, reduciendo la latencia de primer contenido (*First Contentful Paint*).
+Los servicios backend (API RESTful desarrollada en Java + Spring Boot bajo arquitectura DDD) y su base de datos relacional se encuentran desplegados en **Render** dentro del proyecto *Tour Mate* (`Production` — región *Oregon (US West)*):
+
+- **Repositorio Fuente:** `https://github.com/axiom-daos/tourmate-platform` (despliegue sincronizado desde la rama `main`).
+- **Contenerización (Docker Runtime):** El servicio web `tourmate-platform` utiliza compilación multi-etapa con Maven y JDK/JRE para empaquetar el artefacto JAR ejecutable de Spring Boot de forma determinística e independiente del entorno local.
+- **Variables de Entorno en Producción:** Las credenciales y parámetros sensibles se inyectan de forma segura en tiempo de ejecución desde el panel *Environment Variables* de Render (sin exponer secretos en Git):
+  - `DATABASE_URL`, `DATABASE_NAME`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`: cadena JDBC y credenciales hacia la instancia PostgreSQL gestionada.
+  - `JWT_SECRET`: clave criptográfica de firma y verificación para tokens de autenticación Bearer JWT.
+- **Base de Datos Relacional (`tour_mate`):** Instancia gestionada **PostgreSQL 18** alojada en *Oregon (US West)* en estado *Available*, encargada de persistir las tablas de los 6 *Bounded Contexts*.
+- **Documentación OpenAPI / Swagger UI en Producción:** [https://tourmate-platform.onrender.com/swagger-ui/index.html](https://tourmate-platform.onrender.com/swagger-ui/index.html)
+
+![Vista general de servicios en producción en Render (tourmate-platform y tour_mate PostgreSQL 18)](../assets/images/render.png)
+
+![Configuración de variables de entorno en Render para tourmate-platform](../assets/images/render-enviroment.png)
+
+![Instancia gestionada de PostgreSQL 18 tour_mate en Render](../assets/images/tourmate-db-render.png)
+
+---
+
+#### 5.1.4.4. Consideraciones Técnicas de Despliegue
+
+- **Gestión de Rutas SPA (HTML5 PushState):** La regla `** -> /index.html` en Firebase Hosting permite que el enrutador de Angular gestione rutas profundas sin errores 404 al recargar la página.
+- **Seguridad TLS/HTTPS y Gestión de Secretos:** GitHub Pages, Firebase Hosting y Render aprovisionan certificados SSL/TLS automáticos; las credenciales de base de datos y firma JWT permanecen aisladas como variables de entorno en la nube.
+- **Portabilidad y Separación de Entornos:** El uso de Docker en backend y variables por entorno (`environment.ts` / `environment.prod.ts` en frontend) garantiza paridad entre desarrollo local y producción.
+- **Red de Distribución de Contenido (CDN):** Los activos estáticos de la Landing Page y de la Web App se sirven desde nodos CDN globales para minimizar la latencia de carga inicial (*First Contentful Paint*).
