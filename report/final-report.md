@@ -217,6 +217,7 @@ Para el avance del Final Project Report correspondiente a la entrega TB2 / AV2, 
 ##### 4.7.1.7. Bounded Context: Subscriptions and Payment Management
 ### 4.8. Database Design
 #### 4.8.1. Database Diagrams
+#### 4.8.2. Database Dictionary
 
 ## Capítulo V: Product Implementation, Validation & Deployment
 ### 5.1. Software Configuration Management
@@ -950,6 +951,129 @@ El análisis de la entrevista con Miller, un viajero que realiza trekking de man
 ---
 
 
+### 2.2.3. Análisis de Entrevistas
+
+A partir de las entrevistas registradas en la sección anterior, se realizó un análisis cualitativo con un tratamiento estadístico descriptivo de las respuestas. Se identificaron las principales necesidades, problemas recurrentes y expectativas de los dos segmentos objetivo de TourMate, con la finalidad de orientar la propuesta de valor y la priorización de las funcionalidades de la solución.
+
+##### Distribución de las entrevistas
+
+| Segmento objetivo | Cantidad de entrevistados | Porcentaje |
+| :--- | :---: | :---: |
+| Dueños o responsables de agencias de turismo de aventura | 3 | 42.86% |
+| Turistas de aventura | 4 | 57.14% |
+| **Total** | **7** | **100%** |
+
+![Distribución de entrevistas por segmento objetivo](../assets/images/Distribución_de_entrevistas_segmento.png)
+
+*Figura. Distribución porcentual de las entrevistas por segmento objetivo. Fuente: elaboración propia.*
+
+Para el análisis por segmento, se agruparon las respuestas de los resúmenes de las entrevistas según temas comunes. El porcentaje de cada hallazgo se obtuvo mediante la siguiente fórmula:
+
+**Porcentaje = (Frecuencia del hallazgo / Total de entrevistados del segmento) × 100**
+
+Cada entrevistado puede contribuir a más de un hallazgo, por lo que los porcentajes de una tabla no necesariamente suman 100%. Cuando un tema no aparece en el resumen de una entrevista, se considera una mención no registrada y no una respuesta negativa. Asimismo, los resultados corresponden únicamente a la muestra exploratoria y no representan a toda la población de los segmentos objetivo.
+
+---
+
+##### Segmento 1: Dueños o responsables de agencias de turismo de aventura
+
+Se analizaron las entrevistas 1, 2 y 3, correspondientes a representantes de agencias que gestionan actividades de trekking, montañismo y turismo de naturaleza en el Perú.
+
+| Hallazgo identificado | Entrevistas que lo sustentan | Frecuencia | Porcentaje |
+| :--- | :---: | :---: | :---: |
+| Reportan problemas frecuentes de conectividad durante los recorridos. | 1, 2 y 3 | 3 de 3 | 100% |
+| Utilizan herramientas dispersas para la comunicación y gestión operativa. | 1, 2 y 3 | 3 de 3 | 100% |
+| Reportan incidentes de salud o dificultades de respuesta ante emergencias. | 1, 2 y 3 | 3 de 3 | 100% |
+| Valoran una plataforma que centralice el monitoreo de los grupos. | 1, 2 y 3 | 3 de 3 | 100% |
+| Mencionan el costo o las dificultades de capacitación y adopción como barreras. | 1 y 3 | 2 de 3 | 66.67% |
+| Expresan interés en una suscripción mensual e indican un rango de precio. | 1, 2 y 3 | 3 de 3 | 100% |
+
+**Análisis e interpretación:**
+
+El 100% de los representantes entrevistados identifica la falta de conectividad como una dificultad en sus operaciones. La pérdida de señal retrasa los reportes de ubicación de los grupos y dificulta la coordinación entre los guías y la base de operaciones, especialmente durante incidentes relacionados con el mal de altura y el agotamiento físico.
+
+Asimismo, el 100% utiliza una combinación de herramientas como WhatsApp, llamadas telefónicas, radios, hojas de cálculo o registros manuales. Esta fragmentación dificulta el acceso oportuno a la información y limita la capacidad de supervisión de los grupos durante los recorridos.
+
+El 100% de los entrevistados también considera valiosa una plataforma que centralice el seguimiento de los grupos y permita gestionar alertas o incidentes de manera organizada. Esto respalda la propuesta de valor de TourMate respecto al monitoreo de tours y la gestión de emergencias.
+
+Por otro lado, el 66.67% menciona expresamente barreras relacionadas con el costo, la capacitación o la resistencia del personal frente a herramientas tecnológicas complejas. Estos resultados evidencian la importancia de desarrollar una plataforma sencilla, accesible y adaptable a las condiciones operativas de las agencias.
+
+Respecto a la disposición de pago, el 100% indica un rango de precio mensual.
+
+| Entrevistado | Rango de precio mensual |
+| :--- | :--- |
+| Mateo Escudero | S/ 100 - S/ 150 |
+| Aarón Espinosa | S/ 150 - S/ 300 |
+| Carlos Gutiérrez | US$ 30 - US$ 80 |
+
+Los rangos obtenidos reflejan interés declarado en una solución tecnológica mediante suscripción mensual. Sin embargo, no constituyen compras efectivas ni permiten establecer una tarifa definitiva sin una validación comercial adicional.
+
+**Implicancias para TourMate:**
+
+Los resultados obtenidos permiten identificar las siguientes funcionalidades y características prioritarias para este segmento:
+
+- Gestión centralizada de tours y grupos de turistas.
+- Monitoreo de la ubicación y estado de los recorridos.
+- Registro y gestión de incidentes.
+- Alertas de emergencia.
+- Almacenamiento local y sincronización de información al recuperar la conectividad.
+- Interfaz sencilla para facilitar la adaptación del personal.
+- Planes de suscripción adecuados al tamaño de las agencias.
+
+El envío inmediato de alertas en zonas sin cobertura requiere evaluar canales alternativos de comunicación, debido a que el almacenamiento local por sí solo no garantiza la transmisión de información en tiempo real.
+
+---
+
+##### Segmento 2: Turistas de aventura
+
+Se analizaron las entrevistas 4, 5, 6 y 7, correspondientes a personas con experiencia en actividades de turismo de aventura, tanto organizadas de manera independiente como mediante agencias turísticas.
+
+| Hallazgo identificado | Entrevistas que lo sustentan | Frecuencia | Porcentaje |
+| :--- | :---: | :---: | :---: |
+| Identifican la falta de señal o comunicación como un problema durante el recorrido. | 4, 5, 6 y 7 | 4 de 4 | 100% |
+| Utilizan o manifiestan interés en herramientas digitales para la orientación, como mapas o GPS. | 4, 6 y 7 | 3 de 4 | 75% |
+| Señalan la importancia o las deficiencias de los protocolos de seguridad y preparación de las agencias o guías. | 4, 6 y 7 | 3 de 4 | 75% |
+| Manifiestan interés en disponer de información contextual o alertas de riesgo durante el tour. | 4 y 5 | 2 de 4 | 50% |
+| Expresan interés o disposición hacia soluciones tecnológicas de monitoreo. | 4 y 5 | 2 de 4 | 50% |
+
+**Análisis e interpretación:**
+
+El 100% de los turistas entrevistados identifica la falta de señal o comunicación durante las actividades de aventura como un problema. Los testimonios reflejan incertidumbre respecto a la ubicación, la comunicación con familiares y la posibilidad de solicitar ayuda durante los recorridos en zonas remotas.
+
+El 75% utiliza o manifiesta interés en herramientas digitales de orientación, como mapas o GPS. Esto evidencia la importancia de contar con información sobre el recorrido que permita al turista conocer su ubicación y orientarse durante la actividad.
+
+Asimismo, el 75% señala explícitamente la importancia de la preparación de los guías y agencias o identifica deficiencias en sus mecanismos de seguridad y respuesta ante emergencias. Este resultado permite reconocer la necesidad de fortalecer la confianza del turista mediante protocolos claros y mecanismos de seguimiento.
+
+El 50% de los entrevistados manifiesta interés en recibir información contextual o alertas de riesgo durante el recorrido. Entre los elementos mencionados se encuentran los mapas, las condiciones climáticas, los puntos de interés y las zonas seguras.
+
+Finalmente, el 50% expresa interés o disposición hacia soluciones tecnológicas de monitoreo. La entrevista 5 registra específicamente la disposición a utilizar un dispositivo wearable bajo condiciones claras de uso y privacidad, mientras que la entrevista 4 manifiesta interés en una solución tecnológica con monitoreo que sea económicamente accesible.
+
+Estos resultados no permiten afirmar que todos los turistas aceptarían utilizar dispositivos wearables, pero sí identifican oportunidades para continuar validando su incorporación en la solución.
+
+**Implicancias para TourMate:**
+
+Los resultados obtenidos permiten identificar las siguientes funcionalidades y características prioritarias para este segmento:
+
+- Visualización de la información del tour.
+- Seguimiento del progreso del recorrido.
+- Acceso a información de ubicación y puntos de interés.
+- Alertas y mecanismos de atención de incidentes.
+- Evaluación de dispositivos wearables para el monitoreo de los turistas.
+- Protección y tratamiento transparente de los datos personales, de ubicación y salud.
+- Interfaces sencillas y accesibles durante las actividades de aventura.
+
+---
+
+##### Representación gráfica de los resultados
+
+El siguiente gráfico presenta los principales hallazgos identificados en cada segmento objetivo, considerando los porcentajes obtenidos de las entrevistas realizadas a los representantes de agencias de turismo de aventura y a los turistas de aventura.
+
+![Resultados del análisis de entrevistas por segmento](../assets/images/Resultados_Entrevistas_Segmento.png)
+
+*Figura. Resultados porcentuales del análisis de entrevistas por segmento objetivo. Fuente: elaboración propia a partir de las siete entrevistas registradas en la sección 2.2.2.*
+
+---
+
 ## 2.3. Needfinding
  
 En esta sección se presentan los artefactos resultantes del proceso de análisis de la información recolectada durante la fase de Needfinding. A partir de las entrevistas realizadas a los segmentos objetivo y del análisis competitivo desarrollado en el capítulo anterior, el equipo ha sintetizado los hallazgos en artefactos que permiten visualizar de forma estructurada las características, comportamientos, motivaciones y necesidades de los usuarios potenciales de Tourmate. Estos artefactos servirán como base para la definición de requerimientos funcionales y de diseño de la solución, asegurando que cada decisión esté centrada en el usuario y respaldada por evidencia recolectada en campo.
@@ -1166,45 +1290,45 @@ El siguiente glosario define los términos clave del dominio de turismo de avent
 
 ## 3.1. User Stories
 
-La presente sección consolida el conjunto completo de Epics, User Stories, 
-Landing Page Stories y Technical Stories que definen los requerimientos 
-funcionales del sistema Tourmate. Los requerimientos han sido identificados 
-a partir del análisis realizado en los capítulos previos, considerando los 
-hallazgos del Needfinding, las características de los segmentos objetivo, el 
-resultado del análisis competitivo y las brechas detectadas en las soluciones 
+La presente sección consolida el conjunto completo de Epics, User Stories,
+Landing Page Stories y Technical Stories que definen los requerimientos
+funcionales del sistema Tourmate. Los requerimientos han sido identificados
+a partir del análisis realizado en los capítulos previos, considerando los
+hallazgos del Needfinding, las características de los segmentos objetivo, el
+resultado del análisis competitivo y las brechas detectadas en las soluciones
 existentes del mercado.
 
-Para garantizar la coherencia del lenguaje a lo largo del documento, se 
-establecen dos términos clave del dominio. El término **tour** se refiere a 
-la configuración comercial del recorrido tal como es ofrecido por la agencia, 
-incluyendo su ruta, checkpoints, información asociada y participantes. El 
-término **expedición** se refiere a la instancia activa de un tour, es decir, 
-al recorrido en ejecución durante el cual se generan datos de ubicación, 
-telemetría e incidentes. Esta distinción se mantiene de forma consistente en 
+Para garantizar la coherencia del lenguaje a lo largo del documento, se
+establecen dos términos clave del dominio. El término **tour** se refiere a
+la configuración comercial del recorrido tal como es ofrecido por la agencia,
+incluyendo su ruta, checkpoints, información asociada y participantes. El
+término **expedición** se refiere a la instancia activa de un tour, es decir,
+al recorrido en ejecución durante el cual se generan datos de ubicación,
+telemetría e incidentes. Esta distinción se mantiene de forma consistente en
 todas las historias de la presente sección.
 
-El cuadro presentado a continuación incluye historias agrupadas en tres 
-categorías. La primera corresponde a las User Stories de la aplicación web y 
-móvil, organizadas en Epics funcionales que reflejan los cinco bounded 
-contexts del sistema: **Identity & Access**, **Tour Management**, 
-**Navigation & Exploration**, **Safety & Monitoring** y **Notification & 
-Profile**. Estas historias están redactadas desde la perspectiva de los roles 
-definidos en el dominio del problema: turista, administrador de agencia, guía 
-de tour y usuario registrado. La segunda categoría corresponde a las Landing 
-Page Stories, redactadas desde el rol visitante o subconjuntos por segmento 
-objetivo, que recogen los requerimientos del sitio web estático orientado a 
-comunicar la propuesta de valor de la plataforma. La tercera categoría 
-corresponde a las Technical Stories, redactadas desde el rol developer, que 
-documentan los requerimientos técnicos asociados a los endpoints del RESTful 
+El cuadro presentado a continuación incluye historias agrupadas en tres
+categorías. La primera corresponde a las User Stories de la aplicación web y
+móvil, organizadas en Epics funcionales que reflejan los cinco bounded
+contexts del sistema: **Identity & Access**, **Tour Management**,
+**Navigation & Exploration**, **Safety & Monitoring** y **Notification &
+Profile**. Estas historias están redactadas desde la perspectiva de los roles
+definidos en el dominio del problema: turista, administrador de agencia, guía
+de tour y usuario registrado. La segunda categoría corresponde a las Landing
+Page Stories, redactadas desde el rol visitante o subconjuntos por segmento
+objetivo, que recogen los requerimientos del sitio web estático orientado a
+comunicar la propuesta de valor de la plataforma. La tercera categoría
+corresponde a las Technical Stories, redactadas desde el rol developer, que
+documentan los requerimientos técnicos asociados a los endpoints del RESTful
 API que sustentan la operación del sistema.
 
-Cada historia incluye su descripción en formato estándar y un conjunto de 
-criterios de aceptación redactados siguiendo la estructura Gherkin 
-(Given-When-Then). Los criterios de aceptación se han redactado en tiempo 
-presente, tercera persona, sin referencia a detalles de interfaz de usuario, 
-garantizando que sean comprobables mediante pruebas funcionales. Las únicas 
-excepciones a esta estructura corresponden a reglas de negocio o restricciones 
-que no dependen de condiciones específicas, las cuales se declaran de forma 
+Cada historia incluye su descripción en formato estándar y un conjunto de
+criterios de aceptación redactados siguiendo la estructura Gherkin
+(Given-When-Then). Los criterios de aceptación se han redactado en tiempo
+presente, tercera persona, sin referencia a detalles de interfaz de usuario,
+garantizando que sean comprobables mediante pruebas funcionales. Las únicas
+excepciones a esta estructura corresponden a reglas de negocio o restricciones
+que no dependen de condiciones específicas, las cuales se declaran de forma
 directa cuando aplican.
 
 | Epic / Story ID | Título | Descripción | Criterios de Aceptación                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Relacionado con (Epic ID) |
@@ -1284,88 +1408,155 @@ directa cuando aplican.
 
 ## 3.2. Impact Mapping
 
-El Impact Mapping es una herramienta de planificación estratégica que nos permite conectar los objetivos de negocio de Tourmate con los comportamientos de cada segmento objetivo.
+El Impact Mapping permite relacionar los objetivos de negocio de TourMate con los actores involucrados, los impactos esperados, los entregables y las historias de usuario definidas en la sección 3.1.
 
-### Impact Map - Segmento 1: Dueños o Responsables de Agencias de Turismo de Aventura
+Se elaboraron dos mapas de impacto utilizando UXPressia, considerando los segmentos objetivo identificados durante el proceso de Needfinding.
 
-![Impact Map - Segmento 1: Agencias de Turismo](../assets/images/New-Impact-Map-1.png)
+### Impact Map - Segmento 1: Agencias y Operadores Turísticos
+
+El objetivo de este segmento es optimizar la gestión, seguridad y supervisión de las expediciones turísticas mediante una plataforma digital integrada.
+
+Se consideran tres actores: administrador de agencia, guía de tour y cliente potencial.
+
+![Impact Mapping - Agencias](../assets/images/New-Impact-Map-1.png)
+
+| Persona | Impact | Deliverable | User Stories |
+|---|---|---|---|
+| Administrador de agencia | Centralizar la gestión de tours | Gestión de tours | US09, US10, US11, US12, US18, TS02 |
+| Administrador de agencia | Organizar participantes | Gestión de participantes | US13, US14 |
+| Administrador de agencia | Detectar y responder ante riesgos | Monitoreo y seguridad | US29, US30, US31, US37, US41, TS04, TS07, TS10 |
+| Administrador de agencia | Acceder de forma segura | Identidad y acceso | US02, US03, US04, US06, US07, TS01 |
+| Administrador de agencia | Mantener actualizada su información | Perfil y notificaciones | US38, US39, US40, US43, TS09 |
+| Guía de tour | Controlar las expediciones | Ejecución de expediciones | US19, US24, US28, TS03 |
+| Guía de tour | Supervisar la seguridad | Salud y reporte de incidentes | US32, US34, TS05 |
+| Cliente potencial | Comprender los beneficios | Landing Page informativa | US-LP01, US-LP02, US-LP04, US-LP05, US-LP10, US-LP12 |
+| Cliente potencial | Incrementar su confianza | Contacto y conversión | US-LP06, US-LP07, US-LP08, US-LP09, US-LP11 |
+
+Este mapa comprende 9 impactos, 9 entregables y 45 historias.
 
 ### Impact Map - Segmento 2: Turistas de Aventura
 
-![Impact Map - Segmento 2: Turistas de Aventura](../assets/images/New-Impact-Map-2.png)
+El objetivo de este segmento es mejorar la seguridad, orientación y experiencia de los turistas durante las expediciones mediante una plataforma digital integrada.
+
+Se consideran dos actores: turista y visitante.
+
+![Impact Mapping - Turistas](../assets/images/New-Impact-Map-2.png)
+
+| Persona | Impact | Deliverable | User Stories |
+|---|---|---|---|
+| Turista | Seleccionar y planificar recorridos | Exploración y participación en tours | US15, US16, US17 |
+| Turista | Orientarse sin conexión a internet | Navegación y seguimiento offline | US20, US21, US22, US23, US27, TS06 |
+| Turista | Prevenir riesgos y comunicar incidentes | Seguridad y dispositivos wearables | US08, US33, US35, US36, US41, TS05, TS08 |
+| Turista | Mejorar su preparación y experiencia | Información climática y experiencias | US25, US26 |
+| Turista | Acceder de forma segura | Identidad y acceso | US01, US03, US04, US05, US06, US07, TS01 |
+| Turista | Mantenerse informado | Perfil y notificaciones | US38, US39, US40, US42, US43, TS09 |
+| Visitante | Comprender los beneficios | Landing Page informativa | US-LP01, US-LP02, US-LP03, US-LP05, US-LP10, US-LP12 |
+| Visitante | Incrementar su confianza | Contacto y registro | US-LP06, US-LP07, US-LP08, US-LP09, US-LP11 |
+
+Este mapa comprende 8 impactos, 8 entregables y 42 historias.
+
+### Cobertura de User Stories
+
+| Tipo de historia | Segmento 1 | Segmento 2 | Compartidas | Total único |
+|---|---:|---:|---:|---:|
+| User Stories | 26 | 26 | 9 | 43 |
+| Landing Page Stories | 11 | 11 | 10 | 12 |
+| Technical Stories | 8 | 5 | 3 | 10 |
+| **Total** | **45** | **42** | **22** | **65** |
+
+Ambos mapas de impacto cubren el 100% de las historias definidas en la sección 3.1. Las historias compartidas representan funcionalidades que aportan valor a ambos segmentos objetivo.
 
 ### 3.3. Product Backlog
 
-A continuación se presenta el Product Backlog de Tourmate con la priorización y estimación de todas las historias identificadas. El orden refleja el valor para el negocio, priorizando las funcionalidades del Landing Page, las historias de usuario de los distintos roles y las tareas técnicas de desarrollo.
+El Product Backlog de TourMate organiza las historias de la sección 3.1 según su valor para el negocio: primero Landing Page, luego operaciones CRUD, Core Business, Technical Stories y finalmente Identity & Access Management (IAM). La prioridad de negocio no representa necesariamente el orden técnico de implementación.
 
-Para acceder al Product Backlog en la herramienta de gestión del equipo, visitar el siguiente enlace: [Product Backlog — Tourmate](https://trello.com/invite/b/6aa7135dcbb03c6075b9944b/ATTI3d6ca6c13b23e9df6f2ebe962e859d9aE7098EAF/tourmate-product-backlog) — https://trello.com/invite/b/6aa7135dcbb03c6075b9944b/ATTI3d6ca6c13b23e9df6f2ebe962e859d9aE7098EAF/tourmate-product-backlog
+Los identificadores, títulos y descripciones corresponden a la sección 3.1. Se conservan las estimaciones de las historias equivalentes del backlog anterior; el asterisco (*) identifica estimaciones propuestas para historias nuevas, unificadas o con cambios de alcance, pendientes de validación por el equipo.
+
+Tablero de gestión del equipo: [TourMate - Product Backlog](https://trello.com/invite/b/6b0f2e8e41fe5e1fa37f0519/ATTId48d0bb46b9636d77d984e7509391ece85EE0827/tourmate-product-backlog) — https://trello.com/invite/b/6b0f2e8e41fe5e1fa37f0519/ATTId48d0bb46b9636d77d984e7509391ece85EE0827/tourmate-product-backlog.
 
 ![Product Backlog Tourmate](../assets/images/New-Product-Backlog.png)
-| # Orden | User Story Id | Título | Descripción | Story Points  |
-|---|---|---|---|---|
-| 1 | US-LP01 | Conocer la propuesta de valor | Como visitante, quiero conocer la propuesta de valor de Tourmate para evaluar si la plataforma se ajusta a mis necesidades. | 2 |
-| 2 | US-LP02 | Navegar entre secciones | Como visitante, quiero acceder a las distintas secciones de la landing page para conocer las funcionalidades del sistema. | 1 |
+
+| #Orden | User Story ID | Título | Descripción | Story Points |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | US-LP01 | Conocer la propuesta de valor | Como visitante, quiero conocer la propuesta de valor de Tourmate para evaluar si la plataforma se ajusta a mis necesidades. | 3 |
+| 2 | US-LP02 | Navegar entre secciones | Como visitante, quiero acceder a las distintas secciones de la landing page para conocer las funcionalidades del sistema. | 2 |
 | 3 | US-LP03 | Conocer beneficios para turistas | Como visitante del segmento turista, quiero conocer los beneficios específicos de la plataforma para comprender cómo mejora mi experiencia durante las expediciones. | 2 |
 | 4 | US-LP04 | Conocer beneficios para agencias | Como visitante del segmento agencia, quiero conocer los beneficios específicos de la plataforma para comprender cómo mejora la gestión y monitoreo de expediciones. | 2 |
 | 5 | US-LP05 | Conocer las funcionalidades principales | Como visitante, quiero conocer las funcionalidades principales de la plataforma para entender el funcionamiento general del sistema. | 2 |
 | 6 | US-LP06 | Acceder al registro desde la landing | Como visitante, quiero acceder rápidamente al registro desde la landing page para comenzar a utilizar la plataforma. | 1 |
 | 7 | US-LP07 | Conocer testimonios y casos de uso | Como visitante, quiero conocer testimonios y casos de uso reales para tomar una decisión informada sobre la plataforma. | 2 |
 | 8 | US-LP08 | Contactar al equipo de Tourmate | Como visitante, quiero contactar al equipo de Tourmate para resolver dudas relacionadas con la plataforma. | 3 |
-| 9 | US-LP09 | Conocer al equipo de la startup | Como visitante, quiero conocer al equipo detrás de Tourmate para construir confianza en la propuesta de valor. | 1 |
-| 10 | US-LP10 | Acceder a una demostración del sistema | Como visitante, quiero acceder a una demostración del sistema para comprender el funcionamiento de la plataforma antes de registrarme. | 5 |
-| 11 | US09 | Crear tour | Como administrador de agencia, quiero crear un tour para organizar rutas y ponerlas a disposición de los turistas. | 5 |
-| 12 | US10 | Editar tour | Como administrador de agencia, quiero editar la información de un tour para mantener actualizados los datos del recorrido. | 3 |
-| 13 | US11 | Eliminar tour | Como administrador de agencia, quiero eliminar un tour para mantener actualizado el catálogo de la agencia. | 2 |
-| 14 | US12 | Duplicar tour | Como administrador de agencia, quiero duplicar un tour existente para crear uno nuevo basado en una configuración previamente validada. | 3 |
-| 15 | US13 | Asignar turistas a un tour | Como administrador de agencia, quiero asignar turistas a un tour para conformar el grupo de participantes del recorrido. | 3 |
-| 16 | US14 | Desasignar turista de un tour | Como administrador de agencia, quiero desasignar a un turista de un tour para actualizar la composición del grupo. | 2 |
-| 17 | US15 | Confirmar asistencia | Como turista, quiero confirmar mi asistencia a un tour para asegurar mi participación en el recorrido. | 2 |
-| 18 | US16 | Buscar y filtrar tours | Como turista, quiero buscar y filtrar los tours disponibles para encontrar opciones acordes a mis intereses y preferencias. | 5 |
-| 19 | US17 | Consultar detalle del tour | Como turista, quiero acceder a la información completa de un tour para tomar una decisión informada antes de participar. | 3 |
-| 20 | US18 | Consultar tours de la agencia | Como administrador de agencia, quiero consultar todos los tours registrados por mi agencia para gestionarlos de forma centralizada. | 3 |
-| 21 | US19 | Iniciar expedición | Como guía de tour, quiero marcar el inicio de la expedición para activar el monitoreo y registro del recorrido. | 3 |
-| 22 | US20 | Visualizar ruta del tour | Como turista, quiero acceder a la ruta del tour para orientarme durante el recorrido. | 5 |
-| 23 | US21 | Descargar ruta offline | Como turista, quiero descargar la información de la ruta de un tour para utilizarla sin conexión durante el recorrido. | 8 |
-| 24 | US22 | Visualizar checkpoints del recorrido | Como turista, quiero conocer los checkpoints del tour para identificar mi progreso durante el recorrido. | 3 |
-| 25 | US23 | Visualizar progreso del recorrido | Como turista, quiero consultar mi avance en el tour para conocer cuánto resta por completar. | 3 |
-| 26 | US24 | Registrar checkpoint manual | Como guía de tour, quiero registrar manualmente el paso del grupo por un checkpoint para garantizar la trazabilidad cuando la detección automática no es posible. | 3 |
-| 27 | US25 | Registrar experiencia del recorrido | Como turista, quiero registrar notas durante el tour para documentar mi experiencia. | 3 |
-| 28 | US26 | Consultar clima del recorrido | Como turista, quiero consultar la información climática del recorrido para prepararme con el equipamiento adecuado. | 5 |
-| 29 | US27 | Sincronización asincrónica de datos offline | Como turista, quiero que los datos capturados durante la expedición se sincronicen automáticamente al recuperar la conexión para no perder ningún registro generado. | 8 |
-| 30 | US28 | Finalizar expedición | Como guía de tour, quiero marcar la finalización de la expedición para cerrar formalmente el monitoreo del recorrido. | 3 |
-| 31 | US29 | Monitorear ubicación de turistas | Como administrador de agencia, quiero consultar la ubicación de los turistas para supervisar su seguridad durante la expedición. | 8 |
-| 32 | US30 | Consultar estado general del grupo | Como administrador de agencia, quiero consultar el estado general de los turistas para detectar situaciones de riesgo durante la expedición. | 5 |
-| 33 | US31 | Recibir alertas por anomalías | Como administrador de agencia, quiero recibir alertas ante situaciones de riesgo para responder oportunamente durante las expediciones. | 5 |
-| 34 | US32 | Consultar estado de salud básico | Como guía de tour, quiero consultar alertas básicas del estado de salud de los turistas para actuar oportunamente ante posibles emergencias. | 3 |
-| 35 | US33 | Reportar incidente | Como turista, quiero reportar incidentes para alertar oportunamente al personal responsable durante la expedición. | 3 |
-| 36 | US34 | Reportar incidente desde el rol guía | Como guía de tour, quiero reportar incidentes detectados en campo para informar oportunamente al administrador de agencia. | 3 |
-| 37 | US35 | Recibir datos biométricos del wearable | Como turista, quiero que el sistema reciba los datos biométricos capturados por mi wearable para que sean utilizados en el monitoreo de mi salud durante la expedición. | 8 |
-| 38 | US36 | Consultar estado del wearable | Como turista, quiero consultar el estado de mi wearable para verificar su nivel de batería y conectividad antes de iniciar el recorrido. | 3 |
-| 39 | US37 | Exportar reportes de expedición | Como administrador de agencia, quiero exportar reportes de las expediciones para analizar la información operativa. | 5 |
-| 40 | US38 | Gestionar perfil personal | Como usuario registrado, quiero gestionar mi información personal para mantener actualizados los datos asociados a mi cuenta. | 3 |
-| 41 | US39 | Actualizar foto de perfil | Como usuario registrado, quiero actualizar mi foto de perfil para personalizar mi cuenta en la plataforma. | 2 |
-| 42 | US40 | Configurar preferencias de notificaciones | Como usuario registrado, quiero configurar las preferencias de notificaciones para recibir únicamente las que considero relevantes. | 3 |
-| 43 | US41 | Recibir notificaciones de seguridad | Como usuario registrado, quiero recibir notificaciones de alerta de seguridad para mantenerme informado sobre eventos críticos relacionados con mi expedición. | 5 |
-| 44 | US42 | Recibir notificaciones de tour | Como turista, quiero recibir notificaciones sobre actualizaciones de mi tour para mantenerme informado sobre cambios en mi participación. | 3 |
-| 45 | US43 | Consultar historial de notificaciones | Como usuario registrado, quiero consultar el historial de notificaciones recibidas para revisar eventos pasados relacionados con mi cuenta. | 2 |
-| 46 | TS02 | Endpoint de gestión de tours | Como developer, quiero exponer endpoints para la creación, consulta, actualización y eliminación de tours para que el frontend pueda administrar el catálogo de la agencia. | 5 |
-| 47 | TS03 | Endpoint de gestión de expediciones | Como developer, quiero exponer endpoints para iniciar, consultar y finalizar expediciones para que el frontend pueda gestionar el ciclo de vida de cada recorrido activo. | 5 |
-| 48 | TS04 | Endpoint de monitoreo de ubicación | Como developer, quiero exponer endpoints que registren y expongan las ubicaciones de los turistas en tiempo real para que el frontend pueda supervisar la seguridad de los participantes durante la expedición. | 5 |
-| 49 | TS05 | Endpoint de gestión de incidentes | Como developer, quiero exponer endpoints que registren y expongan los incidentes reportados durante las expediciones para que el administrador de agencia pueda responder oportunamente. | 3 |
-| 50 | TS06 | Endpoint de sincronización offline | Como developer, quiero exponer un endpoint que procese los datos almacenados localmente al recuperar conexión para que no se pierdan registros generados durante la expedición. | 8 |
-| 51 | TS07 | Endpoint de gestión de alertas | Como developer, quiero exponer endpoints que generen y expongan alertas ante anomalías detectadas para que el administrador de agencia y el guía de tour puedan responder oportunamente. | 5 |
-| 52 | TS08 | Endpoint de ingesta de telemetría IoT | Como developer, quiero exponer un endpoint que reciba y procese la telemetría enviada por los dispositivos wearables para que la información biométrica esté disponible para el monitoreo en tiempo real. | 8 |
-| 53 | TS09 | Endpoint de perfil y notificaciones | Como developer, quiero exponer endpoints para gestionar el perfil del usuario y sus preferencias de notificaciones para que el frontend pueda personalizar la experiencia de cada usuario. | 3 |
-| 54 | TS10 | Endpoint de exportación de reportes | Como developer, quiero exponer un endpoint que genere reportes exportables de las expediciones para que el administrador de agencia pueda analizar la información operativa. | 5 |
-| 55 | US01 | Registro de turista | Como turista, quiero registrarme en la plataforma para acceder a los tours y funcionalidades disponibles del sistema. | 3 |
-| 56 | US02 | Registro de administrador de agencia | Como administrador de agencia, quiero registrar mi agencia en la plataforma para gestionar tours y monitorear a los turistas asignados. | 3 |
-| 57 | US03 | Inicio de sesión | Como usuario registrado, quiero iniciar sesión de forma segura para acceder a las funcionalidades de la plataforma según mi rol. | 3 |
-| 58 | US04 | Recuperación de contraseña | Como usuario registrado, quiero recuperar mi contraseña para no perder el acceso a mi cuenta en la plataforma. | 3 |
-| 59 | US05 | Verificación de correo electrónico | Como turista, quiero verificar mi correo electrónico tras el registro para confirmar la validez de mi cuenta. | 2 |
-| 60 | US06 | Cambio de contraseña | Como usuario registrado, quiero cambiar mi contraseña para mantener la seguridad de mi cuenta. | 2 |
-| 61 | US07 | Cierre de sesiones activas | Como usuario registrado, quiero cerrar todas mis sesiones activas en otros dispositivos para proteger mi cuenta. | 3 |
-| 62 | US08 | Vincular dispositivo wearable | Como turista, quiero vincular un dispositivo wearable a mi cuenta para que el sistema capture mis signos vitales durante la expedición. | 5 |
-| 63 | TS01 | Endpoint de registro y autenticación | Como developer, quiero exponer endpoints que registren usuarios y validen credenciales para que los clientes puedan crear cuentas y autenticarse de forma segura en la plataforma. | 5 |
+| 9 | US-LP09 | Conocer al equipo de la startup | Como visitante, quiero conocer al equipo detrás de Tourmate para construir confianza en la propuesta de valor. | 2 |
+| 10 | US-LP10 | Acceder a una demostración del sistema | Como visitante, quiero acceder a una demostración del sistema para comprender el funcionamiento de la plataforma antes de registrarme. | 3 |
+| 11 | US-LP11 | Visualizar video institucional 'About-the-Team' | Como visitante de la landing page, quiero reproducir un video institucional sobre el equipo de desarrollo para conocer a los integrantes de la startup, sus roles y la visión del proyecto. | 3* |
+| 12 | US-LP12 | Visualizar video demostrativo 'About-the-Product' | Como visitante o cliente potencial (agencia o turista), quiero ver un video demostrativo del producto para comprender de forma dinámica el funcionamiento de TourMate, sus funcionalidades clave y su propuesta de valor antes de iniciar el registro. | 3* |
+| 13 | US09 | Crear tour | Como administrador de agencia, quiero crear un tour para organizar rutas y ponerlas a disposición de los turistas. | 5 |
+| 14 | US18 | Consultar tours de la agencia | Como administrador de agencia, quiero consultar todos los tours registrados por mi agencia para gestionarlos de forma centralizada. | 2 |
+| 15 | US10 | Editar tour | Como administrador de agencia, quiero editar la información de un tour para mantener actualizados los datos del recorrido. | 3 |
+| 16 | US11 | Eliminar tour | Como administrador de agencia, quiero eliminar un tour para mantener actualizado el catálogo de la agencia. | 2 |
+| 17 | US12 | Duplicar tour | Como administrador de agencia, quiero duplicar un tour existente para crear uno nuevo basado en una configuración previamente validada. | 3 |
+| 18 | US13 | Asignar turistas a un tour | Como administrador de agencia, quiero asignar turistas a un tour para conformar el grupo de participantes del recorrido. | 5 |
+| 19 | US14 | Desasignar turista de un tour | Como administrador de agencia, quiero desasignar a un turista de un tour para actualizar la composición del grupo. | 3 |
+| 20 | US17 | Consultar detalle del tour | Como turista, quiero acceder a la información completa de un tour para tomar una decisión informada antes de participar. | 2 |
+| 21 | US38 | Gestionar perfil personal | Como usuario registrado, quiero gestionar mi información personal para mantener actualizados los datos asociados a mi cuenta. | 2* |
+| 22 | US39 | Actualizar foto de perfil | Como usuario registrado, quiero actualizar mi foto de perfil para personalizar mi cuenta en la plataforma. | 3* |
+| 23 | US40 | Configurar preferencias de notificaciones | Como usuario registrado, quiero configurar las preferencias de notificaciones para recibir únicamente las que considero relevantes. | 3 |
+| 24 | US16 | Buscar y filtrar tours | Como turista, quiero buscar y filtrar los tours disponibles para encontrar opciones acordes a mis intereses y preferencias. | 5* |
+| 25 | US15 | Confirmar asistencia | Como turista, quiero confirmar mi asistencia a un tour para asegurar mi participación en el recorrido. | 2 |
+| 26 | US19 | Iniciar expedición | Como guía de tour, quiero marcar el inicio de la expedición para activar el monitoreo y registro del recorrido. | 3 |
+| 27 | US20 | Visualizar ruta del tour | Como turista, quiero acceder a la ruta del tour para orientarme durante el recorrido. | 8 |
+| 28 | US21 | Descargar ruta offline | Como turista, quiero descargar la información de la ruta de un tour para utilizarla sin conexión durante el recorrido. | 8 |
+| 29 | US22 | Visualizar checkpoints del recorrido | Como turista, quiero conocer los checkpoints del tour para identificar mi progreso durante el recorrido. | 5 |
+| 30 | US23 | Visualizar progreso del recorrido | Como turista, quiero consultar mi avance en el tour para conocer cuánto resta por completar. | 5 |
+| 31 | US24 | Registrar checkpoint manual | Como guía de tour, quiero registrar manualmente el paso del grupo por un checkpoint para garantizar la trazabilidad cuando la detección automática no es posible. | 3 |
+| 32 | US28 | Finalizar expedición | Como guía de tour, quiero marcar la finalización de la expedición para cerrar formalmente el monitoreo del recorrido. | 3* |
+| 33 | US29 | Monitorear ubicación de turistas | Como administrador de agencia, quiero consultar la ubicación de los turistas para supervisar su seguridad durante la expedición. | 8 |
+| 34 | US30 | Consultar estado general del grupo | Como administrador de agencia, quiero consultar el estado general de los turistas para detectar situaciones de riesgo durante la expedición. | 8 |
+| 35 | US31 | Recibir alertas por anomalías | Como administrador de agencia, quiero recibir alertas ante situaciones de riesgo para responder oportunamente durante las expediciones. | 5 |
+| 36 | US33 | Reportar incidente | Como turista, quiero reportar incidentes para alertar oportunamente al personal responsable durante la expedición. | 3 |
+| 37 | US34 | Reportar incidente desde el rol guía | Como guía de tour, quiero reportar incidentes detectados en campo para informar oportunamente al administrador de agencia. | 3 |
+| 38 | US32 | Consultar estado de salud básico | Como guía de tour, quiero consultar alertas básicas del estado de salud de los turistas para actuar oportunamente ante posibles emergencias. | 5 |
+| 39 | US41 | Recibir notificaciones de seguridad | Como usuario registrado, quiero recibir notificaciones de alerta de seguridad para mantenerme informado sobre eventos críticos relacionados con mi expedición. | 3* |
+| 40 | US08 | Vincular dispositivo wearable | Como turista, quiero vincular un dispositivo wearable a mi cuenta para que el sistema capture mis signos vitales durante la expedición. | 3 |
+| 41 | US35 | Recibir datos biométricos del wearable | Como turista, quiero que el sistema reciba los datos biométricos capturados por mi wearable para que sean utilizados en el monitoreo de mi salud durante la expedición. | 5 |
+| 42 | US36 | Consultar estado del wearable | Como turista, quiero consultar el estado de mi wearable para verificar su nivel de batería y conectividad antes de iniciar el recorrido. | 2 |
+| 43 | US27 | Sincronización asincrónica de datos offline | Como turista, quiero que los datos capturados durante la expedición se sincronicen automáticamente al recuperar la conexión para no perder ningún registro generado. | 8 |
+| 44 | US42 | Recibir notificaciones de tour | Como turista, quiero recibir notificaciones sobre actualizaciones de mi tour para mantenerme informado sobre cambios en mi participación. | 3* |
+| 45 | US26 | Consultar clima del recorrido | Como turista, quiero consultar la información climática del recorrido para prepararme con el equipamiento adecuado. | 3 |
+| 46 | US25 | Registrar experiencia del recorrido | Como turista, quiero registrar notas durante el tour para documentar mi experiencia. | 3 |
+| 47 | US37 | Exportar reportes de expedición | Como administrador de agencia, quiero exportar reportes de las expediciones para analizar la información operativa. | 5 |
+| 48 | US43 | Consultar historial de notificaciones | Como usuario registrado, quiero consultar el historial de notificaciones recibidas para revisar eventos pasados relacionados con mi cuenta. | 3* |
+| 49 | TS02 | Endpoint de gestión de tours | Como developer, quiero exponer endpoints para la creación, consulta, actualización y eliminación de tours para que el frontend pueda administrar el catálogo de la agencia. | 5 |
+| 50 | TS03 | Endpoint de gestión de expediciones | Como developer, quiero exponer endpoints para iniciar, consultar y finalizar expediciones para que el frontend pueda gestionar el ciclo de vida de cada recorrido activo. | 5* |
+| 51 | TS04 | Endpoint de monitoreo de ubicación | Como developer, quiero exponer endpoints que registren y expongan las ubicaciones de los turistas en tiempo real para que el frontend pueda supervisar la seguridad de los participantes durante la expedición. | 8 |
+| 52 | TS05 | Endpoint de gestión de incidentes | Como developer, quiero exponer endpoints que registren y expongan los incidentes reportados durante las expediciones para que el administrador de agencia pueda responder oportunamente. | 5 |
+| 53 | TS06 | Endpoint de sincronización offline | Como developer, quiero exponer un endpoint que procese los datos almacenados localmente al recuperar conexión para que no se pierdan registros generados durante la expedición. | 8 |
+| 54 | TS07 | Endpoint de gestión de alertas | Como developer, quiero exponer endpoints que generen y expongan alertas ante anomalías detectadas para que el administrador de agencia y el guía de tour puedan responder oportunamente. | 5 |
+| 55 | TS08 | Endpoint de ingesta de telemetría IoT | Como developer, quiero exponer un endpoint que reciba y procese la telemetría enviada por los dispositivos wearables para que la información biométrica esté disponible para el monitoreo en tiempo real. | 8 |
+| 56 | TS10 | Endpoint de exportación de reportes | Como developer, quiero exponer un endpoint que genere reportes exportables de las expediciones para que el administrador de agencia pueda analizar la información operativa. | 5 |
+| 57 | TS09 | Endpoint de perfil y notificaciones | Como developer, quiero exponer endpoints para gestionar el perfil del usuario y sus preferencias de notificaciones para que el frontend pueda personalizar la experiencia de cada usuario. | 8* |
+| 58 | TS01 | Endpoint de registro y autenticación | Como developer, quiero exponer endpoints que registren usuarios y validen credenciales para que los clientes puedan crear cuentas y autenticarse de forma segura en la plataforma. | 8* |
+| 59 | US01 | Registro de turista | Como turista, quiero registrarme en la plataforma para acceder a los tours y funcionalidades disponibles del sistema. | 5 |
+| 60 | US02 | Registro de administrador de agencia | Como administrador de agencia, quiero registrar mi agencia en la plataforma para gestionar tours y monitorear a los turistas asignados. | 5 |
+| 61 | US03 | Inicio de sesión | Como usuario registrado, quiero iniciar sesión de forma segura para acceder a las funcionalidades de la plataforma según mi rol. | 3 |
+| 62 | US04 | Recuperación de contraseña | Como usuario registrado, quiero recuperar mi contraseña para no perder el acceso a mi cuenta en la plataforma. | 3 |
+| 63 | US05 | Verificación de correo electrónico | Como turista, quiero verificar mi correo electrónico tras el registro para confirmar la validez de mi cuenta. | 2 |
+| 64 | US06 | Cambio de contraseña | Como usuario registrado, quiero cambiar mi contraseña para mantener la seguridad de mi cuenta. | 2 |
+| 65 | US07 | Cierre de sesiones activas | Como usuario registrado, quiero cerrar todas mis sesiones activas en otros dispositivos para proteger mi cuenta. | 2 |
+
+**Distribución por prioridad**
+
+| Prioridad | Categoría | Orden | Historias |
+| :---: | :--- | :---: | :---: |
+| 1 | Landing Page | 1–12 | 12 |
+| 2 | Operaciones CRUD | 13–23 | 11 |
+| 3 | Core Business | 24–48 | 25 |
+| 4 | Technical Stories | 49–58 | 10 |
+| 5 | IAM | 59–65 | 7 |
+| | **Total** | | **65** |
+
+Las funcionalidades de vinculación de wearables se priorizan dentro del Core Business por su relación con la seguridad y el monitoreo. Las historias técnicas conservan su categoría aunque soporten módulos de IAM.
+
 # Capítulo IV: Product Design
 ## 4.1. Style Guidelines
 ### 4.1.1. General Style Guidelines
@@ -1904,15 +2095,40 @@ El usuario también puede saltar directamente a una sección utilizando los enla
 No se implementan flujos de registro, compra, autenticación, búsqueda, filtrado ni navegación hacia un área privada.
 
 ## 4.3 Landing Page UI Design
-###  4.3.1 Landing Page Wireframe
-Para la landing page se realizaron low-fi Wireframes de cada una de las pantallas del sitio:
 
-![WF hero.png](../assets/images/WF%20hero.png)
-![WF intro.png](../assets/images/WF%20intro.png)
-![WF agentes.png](../assets/images/WF%20agentes.png)
-![WF viajes.png](../assets/images/WF%20viajes.png)
-![WF team.png](../assets/images/WF%20team.png)
-![WF footer.png](../assets/images/WF%20footer.png)
+Para la construcción de la interfaz de usuario (UI) de la *Landing Page* de TourMate, el equipo tradujo sistemáticamente los lineamientos de estilo definidos en la sección 4.1 y la arquitectura de información establecida en la sección 4.2 en decisiones concretas de diseño, jerarquía visual y maquetación responsive:
+
+- **Traducción de la Arquitectura de Información en Flujo Progresivo:** El árbol de contenidos y el flujo de navegación se organizaron de forma narrativa descendente (de lo general a lo específico) para acompañar el proceso cognitivo del visitante: captar la propuesta de valor en el primer pantallazo (*Hero*), fundamentar el propósito de la plataforma (*Nuestra Idea*), diferenciar los beneficios según el perfil del visitante (*Agencias y Guías* vs. *Viajeros*), generar confianza institucional (*Team Development*) y cerrar con un llamado a la acción directo hacia el contacto o registro (*CTA y Footer*).
+- **Sistema de Grilla Modular y Escaneabilidad:** Cada sección alterna composiciones asimétricas de dos columnas en escritorio (texto + soporte visual o tarjetas de beneficio) y apilamiento vertical en dispositivos móviles, respetando áreas de respiro amplias (*whitespace*) y patrones de lectura en Z/F para evitar la sobrecarga cognitiva.
+- **Aplicación Funcional del Branding y Accesibilidad:** La paleta natural basada en verde bosque (`#29433A`), superficie arena (`#F8F7F2`), verde suave (`#DFE9DC`) y acento terracota (`#B87859`), combinada con la familia tipográfica *Geist* en escala jerárquica marcada, permite distinguir visualmente títulos principales, cuerpos descriptivos y botones tipo píldora de alta visibilidad con contraste adecuado.
+
+### 4.3.1 Landing Page Wireframe
+
+Previo al diseño visual en alta fidelidad, el equipo elaboró *low-fi wireframes* para cada bloque estructural de la *Landing Page*. El objetivo de esta etapa fue validar la distribución espacial de los componentes, el peso relativo entre texto e imagen, la ubicación estratégica de los botones de conversión y la coherencia del recorrido informativo sin distracciones cromáticas ni tipográficas:
+
+- **Wireframe 1 — Barra de Navegación y Hero (`WF hero.png`):** Estructura superior compuesta por un encabezado horizontal fijo con el identificador de marca a la izquierda, enlaces de anclaje directo (*Agencias*, *Viajeros*, *Team Development*, *Nuestra Idea*) al centro y un botón de acción primaria a la derecha. Debajo, se plantea una grilla asimétrica de dos columnas que ubica el título principal, texto introductorio y llamados a la acción a la izquierda, reservando la columna derecha para el recurso visual principal del producto.
+
+![Wireframe 1: Barra de navegación y sección Hero de la Landing Page](../assets/images/WF%20hero.png)
+
+- **Wireframe 2 — Sección Nuestra Idea (`WF intro.png`):** Bloque conceptual dividido en dos niveles: en la parte superior, una composición de dos columnas que introduce el propósito central de TourMate junto a un contenedor multimedia/ilustrativo; en la parte inferior, una fila horizontal de tres columnas equidistantes destinadas a sintetizar los pilares diferenciales de la propuesta de valor.
+
+![Wireframe 2: Sección Nuestra Idea y pilares de propuesta de valor](../assets/images/WF%20intro.png)
+
+- **Wireframe 3 — Propuesta para Agencias y Guías (`WF agentes.png`):** Composición orientada al segmento B2B que alterna la posición del contenido respecto al bloque anterior para mantener el ritmo visual. Presenta un contenedor gráfico a la izquierda y, en la columna derecha, el encabezado de segmento, subtítulo descriptivo, una lista estructurada de tres beneficios operativos clave y un botón de conversión específico.
+
+![Wireframe 3: Bloque informativo dirigido a Agencias y Guías](../assets/images/WF%20agentes.png)
+
+- **Wireframe 4 — Propuesta para Viajeros (`WF viajes.png`):** Bloque simétrico invertido dirigido al segmento B2C (turistas de aventura). Ubica en la columna izquierda la etiqueta de segmento, título motivacional, lista de tres beneficios enfocados en seguridad y experiencia en ruta, y el botón de acción correspondiente, mientras la columna derecha aloja la pieza visual de contexto.
+
+![Wireframe 4: Bloque informativo dirigido a Viajeros](../assets/images/WF%20viajes.png)
+
+- **Wireframe 5 — Sección Team Development (`WF team.png`):** Diseño de dos columnas orientado a reforzar la credibilidad del proyecto. La columna izquierda presenta la introducción narrativa del equipo desarrollador; la columna derecha organiza una matriz de tarjetas (cuatro tarjetas superiores dispuestas en grilla 2×2 y una tarjeta horizontal inferior) para presentar a los cinco integrantes con su fotografía, nombre y rol técnico.
+
+![Wireframe 5: Grilla de presentación del equipo de desarrollo](../assets/images/WF%20team.png)
+
+- **Wireframe 6 — Banner de Cierre (CTA) y Footer (`WF footer.png`):** Integra en la zona superior un *banner* de cierre en dos columnas con mensaje de invitación y botón de contacto directo; debajo, despliega el pie de página institucional organizado en cuatro columnas (resumen de marca a la izquierda seguido de tres columnas de enlaces de navegación, contacto y redes sociales) más una franja inferior para avisos legales y derechos de autor.
+
+![Wireframe 6: Banner de llamado a la acción y pie de página](../assets/images/WF%20footer.png)
 
 ### 4.3.2 Landing Page Mock-up
 
@@ -1999,22 +2215,55 @@ La interfaz también presenta un diseño responsive que adapta las columnas, im�
 
 
 
+# 4.4. Web Applications UX/UI Design
+
 ## 4.4.1. Web Applications Wireframes
 
+Los siguientes *low-fi wireframes* definen la arquitectura funcional, jerarquía de información, distribución espacial y puntos de interacción de cada vista de la aplicación web de TourMate antes de aplicar la capa visual de alta fidelidad:
+
+- **Wireframe 1 — Inicio de Sesión (Authentication Portal):** Pantalla de acceso centrada con campos de correo electrónico y contraseña, selector de recordatorio de sesión, enlace de recuperación de acceso, botón primario de ingreso (*Login*) y acceso secundario para registro de nuevas agencias.
 ![wirefrane 1.png](../assets/images/wirefrane%201.png)
+
+- **Wireframe 2 — Centro de Monitoreo en Vivo (Mapa Topográfico y Telemetría):** Vista operativa principal compuesta por barra lateral de navegación, barra superior de estado de expedición, mapa topográfico interactivo central con trazado de ruta, balizas BLE y vectores de alerta por desvío, acompañado de un panel derecho con tarjetas biométricas en vivo por turista.
 ![wireframe 2.png](../assets/images/wireframe%202.png)
+
+- **Wireframe 3 — Administración y Catálogo de Tours:** Vista tabular administrativa con barra de búsqueda, filtros por dificultad y estado, botón de creación de nuevo tour y tabla paginada que detalla identificador, región, nivel de dificultad, número de puntos BLE, guía asignado y acciones rápidas (ver, editar, duplicar).
 ![wireframe 3.png](../assets/images/wireframe%203.png)
+
+- **Wireframe 4 — Creación de Tour: Paso 2 (Trazado de Ruta y Checkpoints BLE):** Flujo guiado con mapa interactivo de trazado de ruta y perfil altimétrico de elevación, integrado a un panel lateral de configuración de ruta, región, dificultad y gestión de balizas BLE físicas (UUID, altitud y modo de sincronización).
 ![wireframe 4.png](../assets/images/wireframe%204.png)
+
+- **Wireframe 5 — Centro de Respuesta ante Alertas e Incidentes:** Módulo de atención dividida por pestañas (*Abiertos* e *Historial Resueltos*) con listado priorizado de incidentes en la columna izquierda y panel de detalle clínico-operativo a la derecha, lista de verificación de protocolo, reporte de acciones y botones de evacuación o cierre.
 ![wireframe 5.png](../assets/images/wireframe%205.png)
+
+- **Wireframe 6 — Auditoría Operativa y Reportes de Expedición:** Panel analítico con selectores de rango de fechas, tour y guía; tres tarjetas de indicadores clave (tours ejecutados, efectividad de *checkpoints* e incidentes registrados); gráfico comparativo de tiempos proyectados frente a reales; y controles de exportación en CSV y PDF.
 ![wireframe6.png](../assets/images/wireframe6.png)
+
+- **Wireframe 7 — Registro de Nueva Agencia Operadora (B2B):** Formulario corporativo centrado que recopila razón social, RUC (11 dígitos), región operativa, teléfono, correo institucional, contraseña con indicador de fortaleza, declaración jurada DIRCETUR/MINCETUR y acción de creación de cuenta.
 ![wireframe 7.png](../assets/images/wireframe%207.png)
+
+- **Wireframe 8 — Recuperación de Contraseña:** Vista simplificada de recuperación de acceso mediante validación de correo corporativo, botón de envío de enlace seguro, mensaje de confirmación y retorno directo al inicio de sesión.
 ![wireframe 8.png](../assets/images/wireframe%208.png)
+
+- **Wireframe 9 — Detalle Integral del Tour:** Ficha técnica completa de la ruta seleccionada con acciones de duplicación y edición, cuatro tarjetas métricas (región, dificultad, distancia y elevación máxima), listado de *checkpoints* BLE configurados y resumen de logística de personal y capacidad de participantes.
 ![wireframe 9.png](../assets/images/wireframe%209.png)
+
+- **Wireframe 10 — Gestión de Expedición y Asignación de Nómina:** Interfaz de doble panel para vincular turistas inscritos disponibles (panel izquierdo con búsqueda y estado de pago) con la nómina oficial de la expedición (panel derecho con selector de guía líder VHF, emparejamiento con dispositivos wearables y bloqueo de nómina).
 ![wireframe 10.png](../assets/images/wireframe%2010.png)
+
+- **Wireframe 11 — Detalle Biométrico Individual del Turista:** Vista clínica focalizada por participante que muestra identificador wearable/UHF, tres tarjetas de métricas en vivo (frecuencia cardíaca, saturación SpO2 y nivel de batería), barra de última sincronización BLE, gráfico histórico de ritmo cardíaco e indicadores complementarios de altitud y recuperación.
 ![wireframe 11.png](../assets/images/wireframe%2011.png)
+
+- **Wireframe 12 — Registro Manual de Paso Grupal en Checkpoint (Modo Offline):** Formulario de contingencia para operación sin conectividad con selector de punto de control, registro horario por GPS satelital, lista de asistencia y estado físico de los participantes, notas de campo, indicador de búfer local y confirmación de paso.
 ![wireframe 12.png](../assets/images/wireframe%2012.png)
+
+- **Wireframe 13 — Apertura de Expediente de Incidente en Campo:** Vista rápida de reporte de emergencias con selección de expedición y participante afectado, tipo y prioridad del incidente, telemetría adjunta desde el último nodo BLE, protocolo sugerido y botones para guardar borrador o publicar alerta inmediata.
 ![wireframe 13.png](../assets/images/wireframe%2013.png)
+
+- **Wireframe 14 — Inventario de Equipos IoT (Wearables y Balizas BLE):** Consola administrativa con pestañas para relojes wearables y balizas de punto de control, tarjetas de resumen operativo (operativos, mantenimiento y batería baja), tabla de estado y asignación de dispositivos, y acceso para registrar nuevo hardware.
 ![wireframe 14.png](../assets/images/wireframe%2014.png)
+
+- **Wireframe 15 — Ajustes de Agencia y Reglas de Monitoreo Preventivo:** Panel de configuración dividido en dos bloques: datos corporativos y canal radial VHF de la agencia (izquierda), y umbrales parametrizables de alerta temprana para frecuencia cardíaca, SpO2, desvío de ruta y tiempo máximo sin sincronización BLE (derecha).
 ![wireframe 15.png](../assets/images/wireframe%2015.png)
 
 
@@ -2031,20 +2280,52 @@ User Goal: Finalizar administrativamente un tour completado, auditar los tiempos
 ![wireflow 3.png](../assets/images/wireflow%203.png)
 
 ## 4.4.3. Web Applications Mock-ups
+
+Los *high-fi mock-ups* materializan la identidad visual de TourMate definida en la sección 4.1 (*Branding*, paleta cromática basada en verde bosque `#29433A`, superficies claras `#F8F7F2`/`#FFFFFF` y semántica de alertas en rojo/ámbar/esmeralda, junto con tipografía legible) aplicada sobre la estructura funcional validada en los *wireframes*. Cada pantalla implementa principios de diseño inclusivo, contraste accesible, arquitectura de información clara y adaptabilidad *responsive* en web:
+
+- **Mock-up 1 — Inicio de Sesión:** Portal de autenticación de alta fidelidad con jerarquía visual limpia, tarjeta centrada de acceso para agencias y guías, enlaces secundarios de recuperación de clave y registro B2B.
 ![mock-up 1.png](../assets/images/mock-up%201.png)
+
+- **Mock-up 2 — Centro de Monitoreo en Vivo (Mapa Topográfico y Telemetría):** Interfaz operativa con mapa topográfico interactivo, trazado georreferenciado de ruta (*Mollepata* – *Soraypampa*), visualización de balizas BLE, vector de alerta por desvío (`120 m`) y tarjetas laterales con frecuencia cardíaca, SpO2 y batería en tiempo real.
 ![mock-up 2.png](../assets/images/mock-up%202.png)
+
+- **Mock-up 3 — Administración y Catálogo de Tours:** Tabla interactiva estilizada con insignias semánticas por dificultad (*Difícil*, *Moderado*) y estado (*Activo*, *Borrador*, *En Revisión*), filtros combinados y controles rápidos de gestión de catálogo.
 ![mock-up 3.png](../assets/images/mock-up%203.png)
+
+- **Mock-up 4 — Creación de Tour: Paso 2 (Trazado de Ruta y Checkpoints BLE):** Asistente de creación con editor cartográfico de puntos de control, gráfico altimétrico de elevación acumulado y panel derecho de asignación de balizas físicas BLE (UUID, altitud en msnm y sincronización).
 ![mock-up 4.png](../assets/images/mock-up%204.png)
+
+- **Mock-up 5 — Centro de Respuesta ante Alertas e Incidentes:** Consola de emergencia con tarjetas priorizadas por severidad (`CRÍTICO`), ficha médica/biométrica del turista afectado, lista de verificación guiada de tres pasos y acciones directas de evacuación o cierre documentado.
 ![mock-up 5.png](../assets/images/mock-up%205.png)
+
+- **Mock-up 6 — Auditoría Operativa y Reportes de Expedición:** Tablero post-expedición con tarjetas KPI de cumplimiento (`98.2 %` efectividad de *checkpoints*), gráfico comparativo de tiempo real vs. proyectado por tramo y botones de descarga formal en CSV y PDF.
 ![mock-up 6.png](../assets/images/mock-up%206.png)
+
+- **Mock-up 7 — Registro de Nueva Agencia Operadora (B2B):** Formulario de alta empresarial con validación de formato RUC (11 dígitos), medidor visual de fortaleza de contraseña, selección de región operativa y aceptación explícita de autorización DIRCETUR/MINCETUR.
 ![mock-up 7.png](../assets/images/mock-up%207.png)
+
+- **Mock-up 8 — Recuperación de Contraseña:** Pantalla de restablecimiento de credenciales con indicador visual de correo verificado (`VERIFICADO`), confirmación inmediata de envío del enlace de recuperación y retorno seguro al login.
 ![mock-up 8.png](../assets/images/mock-up%208.png)
+
+- **Mock-up 9 — Detalle Integral del Tour:** Vista consolidada de la expedición (*Salkantay Trek 5 Días / 4 Noches*) con tarjetas métricas clave, listado secuencial de los 8 puntos de control BLE configurados y resumen de logística asignada.
 ![mock-up 9.png](../assets/images/mock-up%209.png)
+
+- **Mock-up 10 — Gestión de Expedición y Asignación de Nómina:** Tablero maestro-detalle para conformar expediciones mediante asignación directa de turistas pagados al grupo oficial, selección de guía líder con canal VHF y emparejamiento nominal de dispositivos wearables (`W-01`..`W-03`).
 ![mock-up 10.png](../assets/images/mock-up%2010.png)
+
+- **Mock-up 11 — Detalle Biométrico Individual del Turista:** Ficha clínica detallada del participante con tarjetas destacadas de signos vitales (`78 bpm`, `97 % SpO2`, `88 %` batería), historial gráfico de frecuencia cardíaca de las últimas 4 horas y registro de última sincronización BLE.
 ![mock-up 11.png](../assets/images/mock-up%2011.png)
+
+- **Mock-up 12 — Registro Manual de Paso Grupal en Checkpoint (Modo Offline):** Vista de contingencia diseñada para operación en campo sin red celular, con confirmación de asistencia grupal, marca horaria satelital GPS e indicador de respaldo en memoria local previo a la sincronización.
 ![mock-up 12.png](../assets/images/mock-up%2012.png)
+
+- **Mock-up 13 — Apertura de Expediente de Incidente en Campo:** Formulario ágil para reportar incidencias durante la ruta asociando expedición, turista, wearable, severidad y protocolo de contingencia sugerido (`PCO-EMERG-04`), con opción de borrador o publicación inmediata.
 ![mock-up 13.png](../assets/images/mock-up%2013.png)
+
+- **Mock-up 14 — Inventario de Equipos IoT (Wearables y Balizas BLE):** Consola de gestión de activos físicos con estado de carga, modelo, último ping de sincronización, turista o punto asignado e indicadores preventivos de mantenimiento o batería baja.
 ![mock-up 14.png](../assets/images/mock-up%2014.png)
+
+- **Mock-up 15 — Ajustes de Agencia y Reglas de Monitoreo Preventivo:** Módulo de configuración operativa donde el dueño de agencia actualiza sus datos institucionales/VHF y personaliza los umbrales de alerta temprana (taquicardia, hipoxia, desvío geográfico y latencia BLE).
 ![mock-up 15.png](../assets/images/mock-up%2015.png)
 
 ## 4.4.4. Web Applications User Flow Diagrams
@@ -2093,68 +2374,210 @@ https://miro.com/app/board/uXjVHrbqRdA=/?share_link_id=127054225300
 
 ### 4.6.2. Software Architecture Context Level Diagram
 
-![ContexDiagram](../assets/images/context-level-diagram.png)
+El diagrama de contexto (C4 Nivel 1) delimita el ecosistema completo de **TourMate** como sistema de software central y su interacción con los tres actores principales (**Tour Agency**, **Tour Guide** y **Tourist**), así como con los tres sistemas externos críticos mediante protocolos HTTP/JSON: **OpenWeatherMap** (consulta de pronóstico y condiciones climáticas en ruta), **IoT System** (ingesta de telemetría biométrica y ubicación proveniente de wearables/balizas BLE) y **Stripe** (procesamiento de pagos recurrentes de suscripciones B2B).
+
+![Context Level Diagram](../assets/images/context-level-diagram.png)
 
 ### 4.6.3. Software Architecture Container Level Diagrams
 
-![ContainerDiagram](../assets/images/container-level-diagram.png)
+El diagrama de contenedores (C4 Nivel 2) descompone el sistema TourMate en unidades desplegables independientes, diseñadas bajo un enfoque **Domain-Driven Design (DDD)** mediante arquitectura de **Monolito Modular** en el backend:
+
+- **Landing Page (Static Web — GitHub Pages):** Sitio informativo público desarrollado con HTML5, CSS3 y JavaScript ES6+ orientado a la captación y redirección de agencias y viajeros hacia la plataforma.
+- **Web Application (Angular SPA — Firebase Hosting):** Aplicación web interactiva construida con Angular 20 y TypeScript, organizada internamente por módulos funcionales alineados a los *Bounded Contexts* del dominio (gestión de rutas, monitoreo en vivo, seguridad/incidentes, reseñas, IAM y suscripciones), comunicándose vía HTTPS/REST con tokens JWT.
+- **Backend API (Spring Boot Modular Monolith — Render/Docker):** Contenedor principal en Java 27 + Spring Boot 4 que encapsula los **6 Bounded Contexts autónomos** (*Identity and Access Management*, *Tour Management*, *Tour Monitoring*, *Safety and Incident Management*, *Feedback and Tour Reviews* y *Subscriptions and Payment Management*) junto con un **Shared Kernel** transversal. Cada contexto delimitado mantiene fronteras estrictas de paquete y modelo: ninguna entidad de un contexto referencia directamente objetos de otro, sino únicamente identificadores tipados (`AgencyId`, `UserId`, `TourId`, `TourScheduleId`, `PlanId`), **Anti-Corruption Layers (ACLs)** para consultas síncronas y **Domain Events** para propagación asíncrona.
+- **Relational Database (PostgreSQL 18):** Motor relacional gestionado donde cada Bounded Context administra sus propias tablas de persistencia sin acoplamiento de claves foráneas de dominio a nivel de objetos JPA, enlazando entidades entre contextos únicamente por IDs inmutables.
+- **Sistemas Externos:** Integración desacoplada a través de adaptadores de infraestructura hacia Stripe (pasarela de pagos), OpenWeatherMap (datos meteorológicos) e IoT System (telemetría BLE/wearables).
+
+![Container Level Diagram](../assets/images/container-level-diagram.png)
+
+La siguiente vista complementaria ilustra la organización interna del contenedor **Backend API** bajo el enfoque estratégico de **Domain-Driven Design (Monolito Modular)**, explicitando sus *Bounded Contexts*, *Shared Kernel*, *ACLs* y flujo de *Domain Events*:
+
+```mermaid
+flowchart TB
+    Client["Web Application (Angular SPA / REST + JWT)"]
+
+    subgraph Backend["Backend API Container — Spring Boot Modular Monolith (DDD)"]
+        direction TB
+        SK["Shared Kernel (Money, Currency, Coordinates, Typed IDs, DomainEventPublisher)"]
+
+        subgraph BCs["Autonomous Bounded Contexts"]
+            direction LR
+            IAM["IAM Context\n(Users, Agencies, TourGuides, JWT)"]
+            TM["Tour Management\n(Tours, Checkpoints, Schedules)"]
+            MON["Tour Monitoring\n(ActiveTours, IoT Telemetry, Weather)"]
+            SAF["Safety & Incidents\n(Incidents, Alerts, Resolution)"]
+            FDB["Feedback & Reviews\n(Reviews, Ratings, Comments)"]
+            SUB["Subscriptions & Payments\n(Plans, Subscriptions, Payments)"]
+        end
+
+        ACL["Anti-Corruption Layers (Interfaces/ACL + Outbound Services)"]
+        EV["Spring Domain Events Bus\n(PaymentCompletedEvent, TourStarted, IncidentReported)"]
+    end
+
+    DB[("PostgreSQL 18\n(Isolated Context Tables)")]
+    EXT["External Systems\n(Stripe / OpenWeatherMap / IoT Hardware)"]
+
+    Client --> BCs
+    BCs <--> ACL
+    BCs <--> EV
+    BCs --> SK
+    BCs --> DB
+    MON --> EXT
+    SUB --> EXT
+```
 
 ### 4.6.4. Software Architecture Component Level Diagrams
 
+A nivel de componentes (C4 Nivel 3), cada *Bounded Context* dentro del **Backend API** implementa de forma uniforme un conjunto de patrones tácticos y arquitectónicos que garantizan bajo acoplamiento, alta cohesión y trazabilidad de negocio:
+
+1. **CQRS (Command Query Responsibility Segregation):** Todas las operaciones de negocio se dividen explícitamente en **Comandos** (mutaciones de estado como `CreateTourCommand`, `UpgradeSubscriptionCommand`, `StartActiveTourCommand`, ejecutadas por `*CommandService` sobre los *Aggregate Roots*) y **Consultas** (lecturas optimizadas sin efectos secundarios como `GetToursByAgencyQuery`, `GetAgencySubscriptionQuery`, atendidas por `*QueryService`). Los controladores REST actúan únicamente como adaptadores de entrada delegando al servicio CQRS correspondiente.
+2. **Arquitectura en 4 Capas DDD:** Cada módulo organiza su código fuente en cuatro subpaquetes estrictos:
+   - `interfaces` (*REST Controllers*, *Request/Response Resources*, *Assemblers* DTO-a-Command/Query y *ACL Facades*).
+   - `application` (*CommandServices*, *QueryServices*, *EventHandlers* y *Outbound ACL Services*).
+   - `domain` (*Aggregate Roots*, *Entities*, *Value Objects*, *Domain Events*, *Repository Ports* y reglas invariantes).
+   - `infrastructure` (adaptadores de persistencia *Spring Data JPA*, pasarelas externas como Stripe/OpenWeatherMap, seguridad JWT/BCrypt y utilidades técnicas).
+3. **Repository Pattern & Persistence Isolation:** El dominio declara interfaces de repositorio puras (`*Repository`), desacoplando las reglas de negocio del motor PostgreSQL y de anotaciones específicas de JPA o migraciones.
+4. **Anti-Corruption Layer (ACL):** Ningún contexto accede directamente a repositorios internos de otro contexto. La comunicación síncrona inter-contexto utiliza contratos expuestos en `interfaces.acl` (ej. `TourContextFacade` para validar cuotas de tours antes de degradar un plan en *Subscriptions*, o `IamContextFacade` para verificar titularidad de agencia), consumidos a través de `application.internal.outboundservices.acl`.
+5. **Domain Events Pattern (`DomainEventPublisher`):** Los cambios de estado significativos publican eventos inmutables de dominio procesados de forma desacoplada por `@EventListener` en la capa de aplicación (por ejemplo, `PaymentCompletedEvent` activa la suscripción tras confirmar el pago sin acoplar los agregados `Payment` y `Subscription`).
+6. **Result Pattern & RFC 9457 Problem Details:** La validación de reglas invariantes y errores de negocio retorna respuestas estructuradas estandarizadas (`ProblemDetail` con códigos `400`, `403`, `404`, `409`, `422`), preservando consistencia en la API REST.
+
+El siguiente diagrama detalla la estructura estándar de patrones **DDD + CQRS + ACL + Domain Events** replicada internamente en los componentes de cada *Bounded Context*:
+
+```mermaid
+flowchart LR
+    CTRL["interfaces.rest\nControllers & Resources"] -->|Command| CS["application.commandservices\nCommandService (Write Model)"]
+    CTRL -->|Query| QS["application.queryservices\nQueryService (Read Model)"]
+    CS -->|Enforce Invariants| AGG["domain.model.aggregates\nAggregate Root & Value Objects"]
+    AGG -->|Publish| EVT["Domain Events\n(DomainEventPublisher)"]
+    EVT -->|React| EH["application.eventhandlers\nEvent Listeners"]
+    CS -->|Cross-BC Check| OUT["application.outboundservices.acl\nExternal Context Adapter"]
+    OUT -->|Contracts| ACLF["Other BC interfaces.acl\nContextFacade"]
+    CS --> REPO["domain.repositories\nRepository Interface"]
+    QS --> REPO
+    REPO <-->|Implemented by| JPA["infrastructure.persistence.jpa\nSpring Data PostgreSQL"]
+```
+
+A continuación se presenta la vista consolidada de componentes del ecosistema TourMate seguida por el desglose detallado de cada *Bounded Context*:
+
+![Component Level Diagram](../assets/images/component-level-diagram.png)
+
 #### 4.6.4.1. Subscriptions and Payment Management Component Diagram
+Integra los componentes de gestión de planes (`PlanCommandService`/`QueryService`), ciclo de vida de suscripciones (`SubscriptionCommandService`/`QueryService`), procesamiento de pagos (`PaymentCommandService` con adaptador Stripe), **ACL hacia Tour Management** para verificar límites de cuota de tours al cambiar de plan y escucha del evento `PaymentCompletedEvent`.
+
 ![ComponentDiagram](../assets/images/subscriptions-payment-components.png)
 
 #### 4.6.4.2. Tour Monitoring Component Diagram
+Coordina la supervisión en tiempo real mediante `ActiveTourManagement`, ingesta de telemetría IoT (`IoT Data Processing`), seguimiento geográfico (`Location Tracking`) y adaptador ACL/externo hacia **OpenWeatherMap** (`Weather Monitoring`) siguiendo el flujo CQRS sobre agregados de expedición activa.
+
 ![ComponentDiagram](../assets/images/tour-monitoring-components.png)
 
 #### 4.6.4.3. Safety Incident Component Diagram
+Agrupa los componentes CQRS para el reporte inmediato de incidentes (`Incident Reporting`), administración del expediente (`Incident Management`), transiciones de estado (`Incident Status Management`) y cierre documentado (`Incident Resolution`), emitiendo eventos de alerta de seguridad hacia los responsables.
+
 ![ComponentDiagram](../assets/images/safety-incident-components.png)
 
 #### 4.6.4.4. Tour Management Component Diagram
+Administra el catálogo comercial de rutas (`Tour Management`), la secuencia de balizas y paradas (`Checkpoint Management`), la programación de salidas (`Tour Schedule Management`) y el control de nómina e inscripciones (`Participant Management`), exponiendo su fachada ACL para validaciones de cuota y disponibilidad.
+
 ![ComponentDiagram](../assets/images/tour-management-components.png)
 
 #### 4.6.4.5. Feedback and Review Component Diagram
+Separa comandos y consultas para la creación y moderación de reseñas (`Review Management`), cálculo y validación de calificaciones (`Rating Management`) y gestión de comentarios asociados (`Comment Management`), vinculándose al catálogo mediante identificadores `TourId` y `UserId`.
+
 ![ComponentDiagram](../assets/images/feedback-review-components.png)
 
 #### 4.6.4.6. IAM Component Diagram
+Centraliza la autenticación mediante JWT (`Authentication`), autorización basada en roles RBAC (`Authorization`), gestión de cuentas (`User Management`), registro empresarial (`Agency Management`) y perfiles de guías (`Tour Guide Management`), actuando como proveedor de identidad vía ACL para todos los demás contextos.
+
 ![ComponentDiagram](../assets/images/iam-components.png)
 
 ## 4.7. Software Object-Oriented Design
 
-El diseño orientado a objetos de TourMate se fundamenta en los principios de **Domain-Driven Design (DDD)** y **Clean Architecture**, asegurando que el modelo de clases refleje con fidelidad las entidades, agregados e invariantes del negocio identificados durante la fase de análisis de dominio. La arquitectura desacopla la lógica del sistema en contextos delimitados (*Bounded Contexts*) independientes, los cuales interactúan entre sí mediante contratos estrictos, Value Objects inmutables e interfaces de comunicación limpias.
+El diseño orientado a objetos de TourMate aplica estrictamente los bloques constructivos del **Diseño Táctico de Domain-Driven Design (DDD)**: **Aggregate Roots**, **Entities**, **Value Objects**, **Enumerations** y **Domain Events**. La arquitectura desacopla el modelo de dominio en **6 Bounded Contexts** autónomos más un **Shared Kernel** transversal; en estricto cumplimiento de las fronteras de contexto, **ninguna entidad o agregado de un Bounded Context mantiene asociaciones directas o referencias de objeto hacia entidades de otro Bounded Context**. Toda colaboración entre contextos se modela exclusivamente mediante **Identificadores fuertemente tipados (Identity Value Objects)** e intercambio asíncrono de **Domain Events**.
 
 ### 4.7.1. Class Diagrams
 
-A continuación, se presenta la arquitectura de clases del ecosistema TourMate, iniciando con el diagrama general del sistema y profundizando posteriormente en cada uno de los *Bounded Contexts* que lo integran:
+A continuación se presenta en primer lugar el mapa táctico de integración entre *Bounded Contexts* mediante Value Objects de identidad y eventos de dominio, seguido del modelo de clases táctico interno de cada contexto delimitado:
 
-#### Diagrama de Clases General de TourMate
+#### Integración Táctica entre Bounded Contexts (IDs y Domain Events)
 
-Este diagrama proporciona una visión integradora y holística de la arquitectura de clases del sistema, evidenciando las relaciones estructurales, asociaciones y dependencias entre los distintos contextos delimitados:
+```mermaid
+classDiagram
+    direction LR
+    class IAM_Context["IAM Bounded Context"] {
+        <<Bounded Context>>
+        +AggregateRoot User
+        +Entity Agency
+        +Entity TourGuide
+        +ValueObject UserId
+        +ValueObject AgencyId
+    }
+    class TourMgmt_Context["Tour Management Context"] {
+        <<Bounded Context>>
+        +AggregateRoot Tour
+        +AggregateRoot TourSchedule
+        +Entity Checkpoint
+        +Entity Participant
+        +ValueObject TourId
+        +ValueObject TourScheduleId
+    }
+    class Monitoring_Context["Tour Monitoring Context"] {
+        <<Bounded Context>>
+        +AggregateRoot ActiveTour
+        +ValueObject ActiveTourId
+        +DomainEvent TourStarted
+        +DomainEvent ActiveTourCreatedEvent
+    }
+    class Safety_Context["Safety & Incidents Context"] {
+        <<Bounded Context>>
+        +AggregateRoot Incident
+        +ValueObject IncidentId
+        +DomainEvent IncidentReported
+    }
+    class Feedback_Context["Feedback & Reviews Context"] {
+        <<Bounded Context>>
+        +AggregateRoot Review
+        +Entity Comment
+        +ValueObject Rating
+    }
+    class Subs_Context["Subscriptions & Payments Context"] {
+        <<Bounded Context>>
+        +AggregateRoot Subscription
+        +AggregateRoot Plan
+        +AggregateRoot Payment
+        +DomainEvent PaymentCompletedEvent
+    }
 
-![TourMate General Class Diagram](../assets/images/TourMate_ClassDiagram.png)
+    IAM_Context ..> TourMgmt_Context : "AgencyId / UserId (VO ref)"
+    TourMgmt_Context ..> Monitoring_Context : "TourScheduleId + TourStarted (Event)"
+    IAM_Context ..> Monitoring_Context : "GuideId / UserId (VO ref)"
+    Monitoring_Context ..> Safety_Context : "ActiveTourId + IncidentReported (Event)"
+    TourMgmt_Context ..> Feedback_Context : "TourId / UserId (VO ref)"
+    IAM_Context ..> Subs_Context : "AgencyId (VO ref)"
+    Subs_Context ..> Subs_Context : "PaymentCompletedEvent -> Activate Subscription"
+```
 
 ---
 
 #### 4.7.1.1. Bounded Context: Shared Kernel
 
-Agrupa los Value Objects transversales reutilizados a lo largo de todo el dominio de la aplicación para garantizar consistencia semántica, tipado fuerte y prevenir el uso de tipos primitivos dispersos (*Primitive Obsession*):
-- **Value Objects:** `Money` (encapsula monto decimal y moneda con operaciones aritméticas seguras), `Currency` (código ISO normalizado), `Coordinates` (latitud y longitud geográficas con métodos de cálculo de distancia haversine), e identificadores universales únicos (*UUID-based VOs*): `ActiveTourId`, `TourId`, `TourScheduleId`, `AgencyId` y `UserId`.
+Agrupa los Value Objects transversales compartidos por todos los módulos del dominio para garantizar consistencia semántica, validaciones encapsuladas e inmutabilidad, erradicando el antipatrón *Primitive Obsession*:
+- **Value Objects de Dominio:** `Money` (monto `BigDecimal` + moneda con operaciones aritméticas seguras e invariante no negativa), `Currency` (código ISO 4217 normalizado) y `Coordinates` (latitud/longitud geográficas válidas con cálculo de distancia *haversine*).
+- **Identity Value Objects (Referencias inter-contexto):** `UserId`, `AgencyId`, `TourId`, `TourScheduleId`, `ActiveTourId`, `PlanId`, `SubscriptionId` y `PaymentId`, utilizados como únicos vínculos permitidos entre *Bounded Contexts*.
+- **Infraestructura de Eventos:** Interfaz base `DomainEvent` y puerto `DomainEventPublisher` para desacoplar la publicación de eventos entre agregados y contextos.
 
 ![Shared Class Diagram](../assets/images/TourMate_Shared_ClassDiagram.png)
 
 ---
 
-#### 4.7.1.2. Bounded Context: Identity and Access Management
+#### 4.7.1.2. Bounded Context: Identity and Access Management (IAM)
 
-Gestiona el registro, autenticación, control de sesiones y ciclo de vida de las cuentas de usuario y perfiles organizacionales de la plataforma:
-- **Aggregate Root:** `User` (administra email, hash de credenciales, estado de activación de cuenta y rol asignado).
-- **Aggregates y Entidades:** `TourGuide` (perfil profesional del guía turístico, idiomas y acreditaciones) y `Agency` (perfil empresarial, razón social, RUC/Tax ID y datos de contacto comercial).
+Gestiona el registro, autenticación, control de acceso basado en roles y ciclo de vida de cuentas, agencias operadoras y guías de campo:
+- **Aggregate Root:** `User` (custodia credenciales cifradas, estado de activación, rol único y valida invariantes de autenticación/bloqueo).
+- **Aggregate Roots / Entities de Perfil:** `Agency` (encapsula titularidad por `ownerId: UserId`, razón social, datos fiscales y contacto comercial) y `TourGuide` (vincula `userId: UserId` y `agencyId: AgencyId` por identidad tipada, idiomas certificados y teléfono operativo).
 - **Value Objects:** `EmailAddress`, `Password`, `PersonName`, `PhoneNumber`, `ContactInfo`, `BusinessName`.
 - **Enumeraciones:** `Role` (`ADMIN`, `TOURIST`, `AGENCY_OWNER`, `TOUR_GUIDE`).
-
-![Identity & Access Class Diagram](../assets/images/TourMate_IdentityAccess_ClassDiagram.png)
-
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- **Aislamiento DDD:** No mantiene referencias directas a objetos de *Tour Management* o *Subscriptions*; otros contextos solo referencian `UserId` y `AgencyId`.
 
 ![Identity & Access Class Diagram](../assets/images/iam_lucid.png)
 
@@ -2162,15 +2585,11 @@ El siguiente diagrama de clases muestra el modelo interno, sin relaciones con ot
 
 #### 4.7.1.3. Bounded Context: Tour Management
 
-Controla la creación, configuración, publicación y administración del catálogo de experiencias turísticas ofrecidas por las agencias:
-- **Aggregate Root:** `Tour` (encapsula título, descripción, nivel de dificultad, precio base, estado de visibilidad y la colección ordenada de paradas turísticas).
-- **Aggregates y Entidades:** `TourSchedule` (representa una fecha y hora programada de expedición, gestionando capacidad máxima de cupos y lista de turistas asignados), `Checkpoint` (parada intermedia con nombre, coordenadas de geolocalización y orden secuencial) y `Participant` (turista asignado con fecha de inscripción y estado).
-- **Value Objects:** `TourId`, `CheckpointId`, `TourDetails`, `DepartureDateTime`.
-- **Enumeraciones:** `TourStatus` (`DRAFT`, `PUBLISHED`, `UNAVAILABLE`) y `TourScheduleStatus` (`OPENED`, `CLOSED`).
-
-![Tour Management Class Diagram](../assets/images/TourMate_TourManagement_ClassDiagram.png)
-
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+Controla la definición, configuración de puntos de control, programación de fechas y conformación de nóminas de expedición:
+- **Aggregate Roots:** `Tour` (titularidad vía `agencyId: AgencyId`, metadatos del recorrido, nivel de dificultad, tarifa en `Money`, estado de ciclo de vida y colección ordenada de `Checkpoint`) y `TourSchedule` (programación de fecha/hora de salida asociada vía `tourId: TourId`, control de cupo máximo e invariante de no sobreventa respecto a la lista de `Participant`).
+- **Entities (internas a los agregados):** `Checkpoint` (pertenece exclusivamente al agregado `Tour`; almacena nombre, `Coordinates` y orden secuencial) y `Participant` (pertenece exclusivamente al agregado `TourSchedule`; referencia al turista únicamente por `userId: UserId`).
+- **Value Objects:** `TourId`, `TourScheduleId`, `CheckpointId`, `TourDetails`, `DepartureDateTime`.
+- **Enumeraciones:** `TourStatus` (`DRAFT`, `PUBLISHED`, `UNAVAILABLE`), `TourScheduleStatus` (`OPENED`, `CLOSED`).
 
 ![Tour Management Class Diagram](../assets/images/tour_management_lucid.png)
 
@@ -2178,14 +2597,11 @@ El siguiente diagrama de clases muestra el modelo interno, sin relaciones con ot
 
 #### 4.7.1.4. Bounded Context: Tour Monitoring
 
-Gestiona la supervisión en tiempo real de las expediciones en curso, calculando el progreso del recorrido, verificando la presencia del grupo y registrando telemetría operativa:
-- **Aggregate Root:** `ActiveTour` (coordina la expedición activa en campo, registrando el guía asignado, tiempos de inicio/finalización, coordenadas actuales y estado operacional).
-- **Operaciones de Dominio:** `startTour()`, `updateLocation()`, `completeCheckpoint()`, `finishTour()`.
-- **Interacciones:** Se comunica con el contexto de navegación para recibir coordenadas GPS y con el contexto de seguridad para alertar anomalías, desvíos o retrasos críticos durante el recorrido.
-
-![Tour Monitoring Class Diagram](../assets/images/Tourmate_TourMonitoring_ClassDiagram.png)
-
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+Supervisa en tiempo real la ejecución en campo de las expediciones activas, su posicionamiento geográfico y la sincronización con balizas/condiciones climáticas:
+- **Aggregate Root:** `ActiveTour` (encapsula el ciclo operacional en campo mediante referencias por identidad `tourScheduleId: TourScheduleId` y `guideId: UserId`, sin acoplarse a entidades JPA de *Tour Management* o *IAM*; mantiene `currentCoordinates: Coordinates`, marcas temporales `startedAt`/`finishedAt` y estado operativo).
+- **Entities / Registros de Telemetría:** Entradas de seguimiento por punto de control y registros de posición georreferenciada pertenecientes al agregado `ActiveTour`.
+- **Value Objects:** `ActiveTourId`, `Coordinates`, `MonitoringTimestamp`.
+- **Domain Events:** `ActiveTourCreatedEvent` y `TourStarted` / `TourFinished`, emitidos al cambiar el estado de la expedición para habilitar la trazabilidad en *Safety & Incidents*.
 
 ![Tour Monitoring Class Diagram](../assets/images/tour_monitoring_lucid.png)
 
@@ -2193,15 +2609,11 @@ El siguiente diagrama de clases muestra el modelo interno, sin relaciones con ot
 
 #### 4.7.1.5. Bounded Context: Safety and Incident Management
 
-Supervisa los signos vitales, alertas biométricas y la documentación formal de incidentes o emergencias médicas y mecánicas durante las expediciones:
-- **Aggregate Root:** `Incident` (registra el reporte formal de una eventualidad, usuario afectado, expedición asociada, coordenadas geográficas, fecha de ocurrencia y estado de resolución).
-- **Value Objects:** `IncidentId`, `Coordinates`.
+Administra el registro formal, seguimiento y cierre operativo de incidentes y anomalías biométricas o de ruta durante expediciones activas:
+- **Aggregate Root:** `Incident` (modela la eventualidad referenciando exclusivamente los identificadores `activeTourId: ActiveTourId` y `reportedByUserId: UserId`, descripción clínica/operativa, `Coordinates` del evento, marca temporal `reportedAt` y transiciones válidas de estado).
+- **Value Objects:** `IncidentId`, `Coordinates`, `IncidentDescription`.
 - **Enumeraciones:** `IncidentStatus` (`REPORTED`, `RESOLVED`).
-- **Lógica de Negocio:** Permite la detección automática de umbrales biométricos anómalos y el despacho inmediato de notificaciones de emergencia tanto a la agencia como a brigadas de socorro.
-
-![Safety & Incident Management Class Diagram](../assets/images/Tourmate_Safety_Incident_Management_ClassDiagram.png)
-
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- **Domain Events:** `IncidentReported` e `IncidentResolved`, utilizados para disparar alertas de respuesta temprana sin acoplar dependencias directas hacia *IAM* o *Tour Monitoring*.
 
 ![Safety & Incident Management Class Diagram](../assets/images/safety_and_incident_lucid.png)
 
@@ -2209,14 +2621,10 @@ El siguiente diagrama de clases muestra el modelo interno, sin relaciones con ot
 
 #### 4.7.1.6. Bounded Context: Feedback and Tour Reviews
 
-Administra las valoraciones cuantitativas y reseñas cualitativas generadas por los turistas al finalizar un tour, fortaleciendo la reputación del servicio:
-- **Aggregate Root:** `Review` (encapsula el tour calificado, turista autor, puntuación global y fecha de emisión).
-- **Entidades asociadas:** `Comment` (texto detallado con validación de contenido y moderación).
-- **Value Objects:** `Rating` (valor numérico tipado de 0 a 5 estrellas con validación de rango).
-
-![Feedback & Tour Reviews Class Diagram](../assets/images/Tourmate_FeedbackTourReview_ClassDiagram.png)
-
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+Gestiona las evaluaciones cualitativas y cuantitativas emitidas por los turistas al completar una experiencia:
+- **Aggregate Root:** `Review` (referencia el tour evaluado vía `tourId: TourId` y al autor vía `userId: UserId`, asegurando unicidad e invariantes de calificación sobre `Rating`).
+- **Entities (internas al agregado):** `Comment` (comentario textual subordinado al ciclo de vida del agregado `Review`, encargado de validar longitud y contenido).
+- **Value Objects:** `ReviewId`, `CommentId`, `Rating` (entero encapsulado con invariante estricta en rango `[0..5]`).
 
 ![Feedback & Tour Reviews Class Diagram](../assets/images/feedback_and_tour_review_lucid.png)
 
@@ -2224,39 +2632,93 @@ El siguiente diagrama de clases muestra el modelo interno, sin relaciones con ot
 
 #### 4.7.1.7. Bounded Context: Subscriptions and Payment Management
 
-Gestiona los planes comerciales de suscripción y el procesamiento de transacciones financieras para las agencias y usuarios de la plataforma TourMate:
-- **Aggregate Roots:** `Subscription` (controla la vigencia del servicio, plan contratado y estado de renovación), `Plan` (define nombre del plan comercial, precio recurrente y características operativas incluidas como `Feature`), y `Payment` (procesa la orden de cobro, monto, pasarela de pago y estado de la transacción).
-- **Value Objects:** `SubscriptionId`, `PlanId`, `PaymentId`, `Feature`, `Money`.
-- **Enumeraciones:** `SubscriptionStatus` (`ACTIVE`, `CANCELLED`) y `PaymentStatus` (`REQUESTED`, `PROCESSED`, `REJECTED`).
-
-![Subscriptions & Payment Class Diagram](../assets/images/subscription-classDiagram.png)
-
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+Controla el catálogo de planes B2B, suscripciones vigentes de agencias y procesamiento transaccional de pagos:
+- **Aggregate Roots:**
+  - `Plan` (define nombre comercial, tarifa base en `Money`, límite de cuota operativa e incluye la colección de entidades/VOs `PlanFeature`).
+  - `Subscription` (vinculada únicamente por `agencyId: AgencyId` y `planId: PlanId`, controla estado de vigencia, fecha de activación y transiciones de cambio/cancelación validadas mediante reglas de cuota vía ACL contra *Tour Management*).
+  - `Payment` (gestiona la orden de cobro referenciando `agencyId: AgencyId` y `planId: PlanId`, monto `Money`, pasarela Stripe y transición de estados).
+- **Entities / Value Objects:** `PlanFeature`, `SubscriptionId`, `PlanId`, `PaymentId`, `Feature`, `Money`.
+- **Enumeraciones:** `SubscriptionStatus` (`ACTIVE`, `CANCELLED`, `EXPIRED`) y `PaymentStatus` (`REQUESTED`, `PROCESSED`, `REJECTED`).
+- **Domain Events:** `PaymentCompletedEvent` (emitido cuando `Payment` transiciona a `PROCESSED`; un *EventHandler* del contexto reacciona activando o actualizando el agregado `Subscription` de forma desacoplada).
 
 ![Subscriptions & Payment Class Diagram](../assets/images/subscriptions_lucid.png)
 
 ## 4.8. Database Design
 ### 4.8.1. Database Diagrams
 
-El diseño de base de datos de Tourmate está estructurado en 6 bounded contexts con  tablas, siguiendo los principios de Domain-Driven Design para garantizar modularidad, escalabilidad y mantenibilidad. Cada contexto —Safety and Incident Management, Tour Monitoring, Identity and Access Management, Tour Management,  Feedback and Tour Reviews y Subscriptions and Payment Management— gestiona de forma autónoma una parte específica del sistema, pero todos están integrados mediante claves foráneas UUID que reflejan el flujo operativo del negocio: desde el registro del usuario y la configuración del tour, hasta la ejecución de la expedición, el monitoreo de seguridad en tiempo real y la creación de Reviews. Esta arquitectura desacoplada pero conectada logicamente garantiza trazabilidad completa del recorrido, monitoreo biométrico continuo, sincronización y una gestión eficiente de toda la operación de turismo de aventura.
+El diseño de persistencia de **TourMate** está estructurado en **6 Bounded Contexts** sobre **PostgreSQL**, agrupando **15 tablas relacionales** bajo los principios de **Domain-Driven Design (DDD)**. Cada contexto delimitado es propietario exclusivo de sus tablas, reglas de integridad y atributos de auditoría (`created_at`, `updated_at`), mientras que las referencias hacia agregados pertenecientes a otros contextos se materializan únicamente mediante identificadores UUID lógicos (`agency_id`, `user_id`, `tour_id`, `tour_schedule_id`, `active_tour_id`, `plan_id`) sin acoplamiento de claves foráneas entre módulos independientes en código de dominio.
 
-#### 4.8.1.1. IAM Component Diagram
-![Imagen de la base de datos](../assets/images/db_IAM.png)
+#### 4.8.1.1. Bounded Context: Identity and Access Management (IAM)
+Administra las entidades de identidad, autenticación y perfiles organizacionales a través de tres tablas principales:
+- **`users`**: Almacena las cuentas del sistema con clave primaria `id (uuid)`, `first_name`, `last_name`, identificador único de acceso `email`, hash criptográfico `password_hash` (BCrypt) y el atributo `role` (`ADMIN`, `TOURIST`, `AGENCY_OWNER`, `TOUR_GUIDE`).
+- **`agencies`**: Representa a las agencias operadoras B2B mediante `id (uuid)`, clave foránea interna `owner_id -> users.id`, razón social `business_name`, `description`, `phone`, `contact_email`, `website` y `address`.
+- **`tour_guides`**: Especializa el perfil operativo de los guías usando `user_id -> users.id`, vínculo interno `agency_id -> agencies.id`, idiomas certificados (`languages`) y número telefónico (`phone_number`).
 
-#### 4.8.1.2. Tour Management Component Diagram
-![Imagen de la base de datos](../assets/images/db_TourManagement.png)
+![IAM](../assets/images/db_IAM.png)
 
-#### 4.8.1.3. Tour Monitoring Component Diagram
-![Imagen de la base de datos](../assets/images/db_TourMonitoring.png)
+#### 4.8.1.2. Bounded Context: Tour Management
+Gestiona el catálogo comercial de expediciones y sus salidas programadas mediante tres tablas autónomas:
+- **`tours`**: Contiene la definición del producto turístico (`id`, referencia externa lógica a `agencies(id)` vía `agency_id`, `title`, `description`, `duration`, `difficulty`, `price_amount`, `price_currency` y ciclo de vida `status`).
+- **`checkpoints`**: Modela las paradas físicas y nodos BLE ordenados de cada ruta (`id`, clave foránea interna `tour_id -> tours.id`, `name`, coordenadas `latitude`/`longitude`, `order_index` y `description`).
+- **`tour_schedules`**: Registra las fechas de salida habilitadas para reserva (`id`, `tour_id -> tours.id`, `departure_datetime`, `max_capacity` y estado `status`).
 
-#### 4.8.1.4. Safety Incident Component Diagram
-![Imagen de la base de datos](../assets/images/db_SafetyIncidents.png)
+![tour-management](../assets/images/db_TourManagement.png)
 
-#### 4.8.1.5. Feedback and Review Component Diagram
-![Imagen de la base de datos](../assets/images/db_feedbackTour.png)
+#### 4.8.1.3. Bounded Context: Tour Monitoring
+Persiste el estado en tiempo real y la trazabilidad operativa de las expediciones en ejecución mediante dos tablas:
+- **`active_tours`**: Controla la instancia activa de una salida (`id`, referencias lógicas `tour_schedule_id` hacia *Tour Management* y `guide_id` hacia *IAM*, estado operacional `status`, geoposicionamiento `current_latitude`/`current_longitude`, y marcas `started_at`/`finished_at`).
+- **`participants`**: Registra la asistencia efectiva de los turistas en la expedición (`tour_schedule_id`, `user_id` como clave compuesta lógica y marca de ingreso `joined_at`).
 
-#### 4.8.1.6. Subscriptions and Payment Management Component Diagram
-![Imagen de la base de datos](../assets/images/db_Subscriptions.png)
+![tour-monitoring](../assets/images/db_TourMonitoring.png)
+
+#### 4.8.1.4. Bounded Context: Safety and Incident Management
+Soporta la documentación formal y respuesta ante emergencias o anomalías de ruta a través de la tabla principal del contexto:
+- **`incidents`**: Registra cada eventualidad reportada en campo (`id`, referencias lógicas `active_tour_id` hacia *Tour Monitoring* y `reported_by_user_id` hacia *IAM*, `description` clínica/operativa, coordenadas `latitude`/`longitude`, fecha de reporte `reported_at` y estado de atención `status`).
+
+![safety-and-incident-management](../assets/images/db_SafetyIncidents.png)
+
+#### 4.8.1.5. Bounded Context: Feedback and Tour Reviews
+Almacena la retroalimentación cualitativa y cuantitativa posterior a las expediciones en dos tablas interrelacionadas:
+- **`reviews`**: Registra las valoraciones emitidas por los participantes (`id`, referencias lógicas `user_id` y `tour_id`, calificación numérica `rating` en escala de 0 a 5 y `created_at`).
+- **`comments`**: Permite anexar comentarios y respuestas sobre una reseña existente (`id`, clave foránea interna `review_id -> reviews.id`, `content` y `created_at`).
+
+![feedback-and-tour-review](../assets/images/db_feedbackTour.png)
+
+#### 4.8.1.6. Bounded Context: Subscriptions and Payment Management
+Soporta la monetización B2B, gestión de planes y trazabilidad financiera mediante cuatro tablas especializadas:
+- **`plans`**: Define los planes comerciales disponibles (`id`, `name`, monto base `price_amount` y moneda `price_currency`).
+- **`plan_features`**: Desglosa las capacidades y límites operativos por plan (`id`, `plan_id -> plans.id`, `description` y `value`).
+- **`subscriptions`**: Controla el contrato vigente de cada agencia (`id`, referencia lógica `agency_id` hacia *IAM*, `plan_id -> plans.id`, estado `status` y fecha `activated_at`).
+- **`payments`**: Registra las órdenes de cobro procesadas (`id`, `agency_id`, `plan_id -> plans.id`, `amount`, `currency`, estado de transacción `status` y marca `requested_at`).
+
+![subscriptions-and-payment-management](../assets/images/db_Subscriptions.png)
+
+> [!NOTE]
+> A nivel de implementación en runtime (Spring Boot + PostgreSQL 18), las entidades JPA extienden `AuditableAbstractAggregateRoot`, añadiendo columnas automáticas de auditoría (`created_at`, `updated_at`) e índices sobre claves primarias y referencias lógicas entre *Bounded Contexts*.
+
+<div style="page-break-before: always;"></div>
+
+### 4.8.2 Database Dictionary
+
+| Entidad | Descripción |
+|---|---|
+| `users` | Usuarios de la plataforma |
+| `agencies` | Agencias de turismo registradas |
+| `tour_guides` | Perfil de guía asociado a un usuario y a una agencia |
+| `tours` | Catálogo de tours ofrecidos por las agencias |
+| `checkpoints` | Puntos de control/paradas que componen la ruta de un tour |
+| `tour_schedules` | Salidas programadas de un tour |
+| `participants` | Usuarios inscritos en una salida programada |
+| `active_tours` | Tours en ejecución, con seguimiento de ubicación en tiempo real |
+| `incidents` | Incidentes reportados durante un tour activo |
+| `plans` | Planes de suscripción disponibles para agencias |
+| `plan_features` | Características incluidas en cada plan |
+| `subscriptions` | Suscripción de una agencia a un plan |
+| `payments` | Pagos realizados por las agencias por un plan |
+| `reviews` | Calificaciones de usuarios sobre tours |
+| `comments` | Comentarios asociados a una reseña |
+
+---
 
 <div style="page-break-before: always;"></div>
 
@@ -2321,37 +2783,139 @@ Para mantener un historial claro, consistente y facilitar la generación automá
 
 #### 5.1.3. Source Code Style Guide & Conventions
 
-Para mantener la legibilidad y calidad del código, todo el equipo aplicará **nomenclatura estrictamente en inglés** para clases, variables, métodos y bases de datos. Además, se adoptan las siguientes guías de estilo oficiales:
+Para garantizar legibilidad, coherencia inter-repositorio y facilidad de mantenimiento, todo el equipo aplica **nomenclatura estrictamente en inglés** (*Ubiquitous Language*) para identificadores de código (clases, interfaces, métodos, variables, rutas REST, eventos y tablas/columnas de base de datos), respaldada por los siguientes estándares oficiales para los cinco lenguajes principales de la solución:
 
-- **HTML & CSS:** Se seguirán las directrices de la [HTML Style Guide and Coding Conventions](https://www.w3schools.com/html/html5_syntax.asp) — https://www.w3schools.com/html/html5_syntax.asp de W3C y la [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html) — https://google.github.io/styleguide/htmlcssguide.html.
-- **Frontend (Angular / TypeScript):** Se respetará la [Angular Coding Style Guide](https://angular.io/guide/styleguide) — https://angular.io/guide/styleguide. Las clases usarán `PascalCase`, variables/métodos `camelCase`, y archivos `kebab-case`. Se utilizará Prettier y ESLint para automatizar el formato.
-- **Backend (Spring Boot / Java):** Se aplicará la [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — https://google.github.io/styleguide/javaguide.html. La arquitectura se dividirá en capas estrictas (Controllers, Services, Repositories, Entities). Los endpoints RESTful usarán sustantivos en plural (ej. `GET /api/v1/parking-spots`).
-- **Requerimientos:** Se emplearán las [Gherkin Conventions](https://specflow.org/gherkin/gherkin-conventions-for-readable-specifications/) — https://specflow.org/gherkin/gherkin-conventions-for-readable-specifications/ para la redacción estructurada de los criterios de aceptación (Given/When/Then).
+| Lenguaje / Capa | Guía Oficial de Estilo y Convenciones | Reglas Clave Aplicadas en TourMate |
+| :--- | :--- | :--- |
+| **HTML5** | [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html) — https://google.github.io/styleguide/htmlcssguide.html y [W3C HTML Syntax Conventions](https://www.w3schools.com/html/html5_syntax.asp) — https://www.w3schools.com/html/html5_syntax.asp | Etiquetas semánticas (`header`, `main`, `section`, `nav`, `footer`), atributos y etiquetas en minúsculas, comillas dobles, atributos `alt` obligatorios e indentación de 2 espacios. |
+| **CSS3** | [Google HTML/CSS Style Guide (CSS)](https://google.github.io/styleguide/htmlcssguide.html#CSS_Style_Rules) — https://google.github.io/styleguide/htmlcssguide.html#CSS_Style_Rules y [BEM Naming Convention](https://getbem.com/naming/) — https://getbem.com/naming/ | Nomenclatura de clases en `kebab-case` (ej. `.hero-banner`, `.tour-card__badge`), variables CSS personalizadas (`--color-forest: #29433A`), diseño *mobile-first* con `rem`/`%` y ausencia de reglas `!important` injustificadas. |
+| **JavaScript (ES6+)** | [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html) — https://google.github.io/styleguide/jsguide.html y [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) — https://github.com/airbnb/javascript | Uso estricto de `const`/`let` (prohibido `var`), funciones puras y *arrow functions*, módulos ES6, `camelCase` para variables y funciones, `PascalCase` para clases y prefijo `is`/`has` para booleanos (Landing Page). |
+| **TypeScript (Angular 20)** | [Angular Coding Style Guide](https://angular.dev/style-guide) — https://angular.dev/style-guide y [TypeScript Handbook Conventions](https://www.typescriptlang.org/docs/handbook/intro.html) — https://www.typescriptlang.org/docs/handbook/intro.html | Tipado estricto (`strict: true`), *standalone components* y *Angular Signals*, archivos en `kebab-case` con sufijos de rol (`*.component.ts`, `*.store.ts`, `*.guard.ts`, `*.resource.ts`), `PascalCase` en clases/interfaces y `camelCase` en propiedades/métodos, formateados con Prettier y ESLint. |
+| **Java 27 (Spring Boot)** | [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — https://google.github.io/styleguide/javaguide.html | Paquetización DDD por *Bounded Context* (`domain`, `application`, `infrastructure`, `interfaces`), `PascalCase` en clases/records/enums, `camelCase` en métodos/atributos, `UPPER_SNAKE_CASE` en constantes, verbos imperativos para *Commands/Queries* CQRS y endpoints REST en sustantivos plurales `kebab-case` (`/api/v1/subscriptions`). |
+| **SQL & Gherkin** | [SQL Style Guide](https://www.sqlstyle.guide/) — https://www.sqlstyle.guide/ y [Cucumber Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) — https://cucumber.io/docs/gherkin/reference/ | Tablas en plural `snake_case` (`tour_schedules`, `active_tours`), claves primarias `id` e integridad auditada (`created_at`, `updated_at`); criterios de aceptación en formato estructurado `Given / When / Then`. |
 
 
 #### 5.1.4. Software Deployment Configuration
-En esta sección se describe la configuración del despliegue de la solución TourMate, detallando los pasos necesarios para publicar los productos digitales a partir de sus repositorios de código fuente.
 
-Para el presente proyecto, el despliegue se realiza utilizando GitHub como plataforma de alojamiento, aprovechando el servicio de **GitHub Pages** para la publicación de contenido estático.
+En esta sección se describe la arquitectura y configuración técnica del despliegue en producción de los tres productos de software que integran el ecosistema **TourMate**:
 
-#### Landing Page
+1. **Landing Page y Documentación del Proyecto (GitHub Pages):** Alojamiento estático directo desde repositorio para la comunicación comercial.
+2. **Frontend Web Application (Firebase Hosting — Google Cloud Platform):** Despliegue optimizado de la *Single Page Application (SPA)* desarrollada en Angular, con distribución por CDN, reglas de reescritura HTML5 y certificado SSL automático.
+3. **Backend RESTful API & Base de Datos (Render — Docker + PostgreSQL 18):** Contenerización con Docker del monolito modular Spring Boot / Java y aprovisionamiento de instancia gestionada **PostgreSQL 18** en región *Oregon (US West)*.
 
-El despliegue de la Landing Page y del reporte del proyecto se realiza mediante GitHub Pages, siguiendo los siguientes pasos:
+---
 
-1. Creación del repositorio en GitHub bajo la organización del equipo.
-2. Configuración de la rama de despliegue (main o gh-pages).
-3. Subida del código fuente mediante commits y push al repositorio remoto.
-4. Activación de GitHub Pages desde la configuración del repositorio.
-5. Selección de la rama y carpeta raíz como fuente de publicación.
-6. Generación automática de la URL pública del sitio.
+#### 5.1.4.1. Despliegue de la Landing Page (GitHub Pages)
 
-Una vez configurado, cada actualización enviada al repositorio se refleja automáticamente en la versión publicada del sitio.
+El despliegue de la Landing Page institucional se gestiona directamente desde su repositorio de control de versiones mediante **GitHub Pages**:
 
-#### Consideraciones
+1. **Repositorio Fuente:** El código fuente reside en el repositorio oficial `https://github.com/axiom-daos/tourmate-landing`.
+2. **Definición de Rama de Despliegue:** Desde *Settings $\rightarrow$ Pages* se selecciona *Deploy from a branch* apuntando a la rama `main` y al directorio raíz (`/ (root)`), donde se ubica `index.html` junto a sus hojas de estilo, scripts e imágenes.
+3. **Automatización y Seguridad:** Cada *commit* enviado a la rama `main` dispara automáticamente el flujo `pages build and deployment`, con **Enforce HTTPS** activado.
+4. **URL Pública de Producción:** [https://axiom-daos.github.io/tourmate-landing/](https://axiom-daos.github.io/tourmate-landing/)
 
-- El despliegue está orientado a contenido estático (HTML, CSS, JavaScript).
-- No se requiere infraestructura adicional ni servidores externos.
-- El acceso al sitio es público mediante una URL generada por GitHub Pages.
+![Configuración de GitHub Pages en tourmate-landing](../assets/images/Deployment-GHPages.png)
+
+![Confirmación de URL pública desplegada en GitHub Pages](../assets/images/Deployment-URL.png)
+
+---
+
+#### 5.1.4.2. Despliegue del Frontend Web Application (Firebase Hosting)
+
+La aplicación web de TourMate es una *Single Page Application (SPA)* desarrollada en Angular. Para garantizar enrutamiento fluido mediante HTML5 PushState, CDN global y despliegue reproducible vía CLI, se utiliza **Firebase Hosting**:
+
+##### Infraestructura y Requisitos Previos
+
+- **Repositorio de Código Fuente:** `https://github.com/axiom-daos/tourmate-web-application`
+- **Plataforma Cloud:** Firebase Hosting (Google Cloud Platform — Plan Spark)
+- **ID del Proyecto Firebase:** `tourmate-e66ff` (`tourmate`)
+- **Herramientas requeridas:** Node.js (v20+), Angular CLI (`@angular/cli`), Firebase Tools (`firebase-tools`).
+
+##### Archivos de Configuración de Despliegue
+
+Para asegurar que todas las rutas internas de Angular (`/login`, `/dashboard`, `/tours`, `/subscriptions`, `/incidents`) se resuelvan hacia `index.html` sin producir errores HTTP 404, se configuró `firebase.json`:
+
+```json
+{
+  "hosting": {
+    "public": "dist/tourmate-web-app/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
+```
+
+El archivo `.firebaserc` vincula el espacio de trabajo local con el proyecto en la nube:
+
+```json
+{
+  "projects": {
+    "default": "tourmate-e66ff"
+  }
+}
+```
+
+##### Flujo de Despliegue Paso a Paso
+
+1. **Instalación y autenticación de Firebase CLI:**
+   ```bash
+   npm install -g firebase-tools
+   firebase login
+   ```
+2. **Inicialización del proyecto (`firebase init`):** Vinculación con `tourmate-e66ff`, selección de `dist/tourmate-web-app/browser` como directorio público y activación de reescritura SPA.
+3. **Compilación de producción (`ng build`):** Generación de artefactos optimizados con *tree-shaking* y minificación en `dist/tourmate-web-app/browser`:
+   ```bash
+   npm run build -- --configuration production
+   ```
+4. **Publicación (`firebase deploy`):** Carga de archivos compilados al CDN de Firebase Hosting:
+   ```bash
+   firebase deploy --only hosting
+   ```
+5. **URL Pública de Producción:** [https://tourmate-e66ff.web.app/](https://tourmate-e66ff.web.app/)
+
+![Consola del proyecto tourmate en Firebase Hosting](../assets/images/firebase1.png)
+
+![Inicialización de Firebase Hosting mediante firebase init](../assets/images/firebase2.png)
+
+![Ejecución exitosa de firebase deploy hacia tourmate-e66ff.web.app](../assets/images/firebase3.png)
+
+---
+
+#### 5.1.4.3. Despliegue de Web Services y Base de Datos (Render + Docker + PostgreSQL 18)
+
+Los servicios backend (API RESTful desarrollada en Java + Spring Boot bajo arquitectura DDD) y su base de datos relacional se encuentran desplegados en **Render** dentro del proyecto *Tour Mate* (`Production` — región *Oregon (US West)*):
+
+- **Repositorio Fuente:** `https://github.com/axiom-daos/tourmate-platform` (despliegue sincronizado desde la rama `main`).
+- **Contenerización (Docker Runtime):** El servicio web `tourmate-platform` utiliza compilación multi-etapa con Maven y JDK/JRE para empaquetar el artefacto JAR ejecutable de Spring Boot de forma determinística e independiente del entorno local.
+- **Variables de Entorno en Producción:** Las credenciales y parámetros sensibles se inyectan de forma segura en tiempo de ejecución desde el panel *Environment Variables* de Render (sin exponer secretos en Git):
+  - `DATABASE_URL`, `DATABASE_NAME`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`: cadena JDBC y credenciales hacia la instancia PostgreSQL gestionada.
+  - `JWT_SECRET`: clave criptográfica de firma y verificación para tokens de autenticación Bearer JWT.
+- **Base de Datos Relacional (`tour_mate`):** Instancia gestionada **PostgreSQL 18** alojada en *Oregon (US West)* en estado *Available*, encargada de persistir las tablas de los 6 *Bounded Contexts*.
+- **Documentación OpenAPI / Swagger UI en Producción:** [https://tourmate-platform.onrender.com/swagger-ui/index.html](https://tourmate-platform.onrender.com/swagger-ui/index.html)
+
+![Vista general de servicios en producción en Render (tourmate-platform y tour_mate PostgreSQL 18)](../assets/images/render.png)
+
+![Configuración de variables de entorno en Render para tourmate-platform](../assets/images/render-enviroment.png)
+
+![Instancia gestionada de PostgreSQL 18 tour_mate en Render](../assets/images/tourmate-db-render.png)
+
+---
+
+#### 5.1.4.4. Consideraciones Técnicas de Despliegue
+
+- **Gestión de Rutas SPA (HTML5 PushState):** La regla `** -> /index.html` en Firebase Hosting permite que el enrutador de Angular gestione rutas profundas sin errores 404 al recargar la página.
+- **Seguridad TLS/HTTPS y Gestión de Secretos:** GitHub Pages, Firebase Hosting y Render aprovisionan certificados SSL/TLS automáticos; las credenciales de base de datos y firma JWT permanecen aisladas como variables de entorno en la nube.
+- **Portabilidad y Separación de Entornos:** El uso de Docker en backend y variables por entorno (`environment.ts` / `environment.prod.ts` en frontend) garantiza paridad entre desarrollo local y producción.
+- **Red de Distribución de Contenido (CDN):** Los activos estáticos de la Landing Page y de la Web App se sirven desde nodos CDN globales para minimizar la latencia de carga inicial (*First Contentful Paint*).
 
 ### 5.2.1. Sprint 1
 
