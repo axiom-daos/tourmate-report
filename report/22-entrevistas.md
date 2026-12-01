@@ -1,8 +1,9 @@
+
 ## 2.2. Entrevistas
 
 #### 2.2.1. Diseño de Entrevistas
 
-Las entrevistas constituyen la principal técnica de investigación cualitativa para la validación del problema y la propuesta de valor de Tourmate. El objetivo es comprender en profundidad las necesidades, frustraciones, comportamientos actuales y expectativas de los dos segmentos de usuario identificados: los **dueños o responsables de agencias de turismo de aventura** y los **turistas de aventura**.
+Las entrevistas constituyen la principal técnica de investigación cualitativa para la validación del problema y la propuesta de valor de TourMate. El objetivo es comprender en profundidad las necesidades, frustraciones, comportamientos actuales y expectativas de los dos segmentos de usuario identificados: los **dueños o responsables de agencias de turismo de aventura** y los **turistas de aventura**.
 
 ---
 
@@ -109,8 +110,6 @@ Las entrevistas constituyen la principal técnica de investigación cualitativa 
 
 ##### Segmento 1: Dueños o responsables de agencia de turismo de aventura
 
-
-
 **Entrevista 1:**
 
 ![Entrevista 1](../assets/images/New-Entrevista-2.png)
@@ -131,33 +130,35 @@ Las entrevistas constituyen la principal técnica de investigación cualitativa 
 
 **Entrevista 2:**
 
-![Enrevista 2](../assets/images/Enrevista%203.png)
+![Entrevista 2](../assets/images/Enrevista%203.png)
 
-| |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| :--- |:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Entrevistador:** | Molina Vásquez Manuel Alejandro                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| **Entrevistado:** | Aarón Espinosa                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Edad:** | 21 años                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **Segmento:** | Dueño o responsable de agencia de turismo de aventura                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Inicio de la entrevista:** | 0:00                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Duración:** | 9:22 min                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Enlace:** | [Entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20221g231_upc_edu_pe/IQAofZYR8ATPSbWHvKq3vOSvAZ1mk5uCZxK_sr8rN9qoqI4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CzroE4) https://upcedupe-my.sharepoint.com/:v:/g/personal/u20221g231_upc_edu_pe/IQAofZYR8ATPSbWHvKq3vOSvAZ1mk5uCZxK_sr8rN9qoqI4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CzroE4  |
+| | |
+| :--- | :--- |
+| **Entrevistador:** | Molina Vásquez Manuel Alejandro |
+| **Entrevistado:** | Aarón Espinosa |
+| **Edad:** | 21 años |
+| **Segmento:** | Dueño o responsable de agencia de turismo de aventura |
+| **Inicio de la entrevista:** | 0:00 |
+| **Duración:** | 9:22 min |
+| **Enlace:** | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20221g231_upc_edu_pe/IQAofZYR8ATPSbWHvKq3vOSvAZ1mk5uCZxK_sr8rN9qoqI4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ&e=CzroE4 |
 
 **Resumen:** Aarón Espinosa representa a una agencia pequeña enfocada en turismo de aventura, caminatas, trekking y visitas culturales en la sierra peruana (principalmente Cusco, Arequipa y alrededores). En temporadas altas llegan a coordinar entre 10 y 15 guías simultáneamente, atendiendo de 50 a 100 turistas al día distribuidos en 5 a 8 grupos en ruta. Actualmente, el monitoreo lo realizan mediante llamadas telefónicas, la función de ubicación compartida y grupos de WhatsApp, mientras que la información operativa la manejan de forma dispersa en hojas de Microsoft Excel y chats. Manifiesta que la pérdida total de señal móvil en zonas de altura y senderos aislados es sumamente frecuente; ante ello, no cuentan con contingencias técnicas y se limitan a esperar a que el guía recupere cobertura para reportar. Toda la supervisión de la condición física de los turistas recae exclusivamente en la observación presencial del guía. Entre los incidentes habituales reporta casos de descompensación por mal de altura y agotamiento físico extremo. Señala que la falta de conectividad dificulta actuar con rapidez desde la base, lo que deriva en reclamos de clientes y deteriora la reputación de la empresa. Aarón considera indispensable una solución que funcione sin señal móvil (almacenando datos localmente hasta reconectar), que centralice la ubicación y ofrezca comunicación directa con alertas tempranas. Como funcionalidades de valor agregado destaca los reportes de recorridos y el historial de incidentes. Estaría dispuesto a adoptar un modelo de suscripción mensual con un rango de pago estimado entre S/. 150 y S/. 300.
+
+---
 
 **Entrevista 3:**
 
 ![Entrevista 3](../assets/images/Entrevista%207.png)
 
-| |                                                                                                                                                                                                                                                                                                                                              |
-| :--- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Entrevistador:** | Frank Anthony Huingo Tello                                                                                                                                                                                                                                                                                                             |
-| **Entrevistado:** | Carlos Gutierrez                                                                                                                                                                                                                                                                                                                      |
-| **Edad:** | 20 años                                                                                                                                                                                                                                                                                                                                      |
-| **Segmento:** | Dueño o responsable de agencia de turismo de aventura                                                                                                                                                                                                                                                                                                                      |
-| **Inicio de la entrevista:** | 0:00                                                                                                                                                                                                                                                                                                                                         |
-| **Duración:** | 5:05 min                                                                                                                                                                                                                                                                                                                                    |
-| **Enlace:** | [Entrevista-7](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319057_upc_edu_pe/IQBoi_IK-HcUQI1SdenjhHQkAbMGfRPdITIGilUq4MH0xug?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RhDf3F) — https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319057_upc_edu_pe/IQBoi_IK-HcUQI1SdenjhHQkAbMGfRPdITIGilUq4MH0xug?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RhDf3F|
+| | |
+| :--- | :--- |
+| **Entrevistador:** | Frank Anthony Huingo Tello |
+| **Entrevistado:** | Carlos Gutierrez |
+| **Edad:** | 20 años |
+| **Segmento:** | Dueño o responsable de agencia de turismo de aventura |
+| **Inicio de la entrevista:** | 0:00 |
+| **Duración:** | 5:05 min |
+| **Enlace:** | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319057_upc_edu_pe/IQBoi_IK-HcUQI1SdenjhHQkAbMGfRPdITIGilUq4MH0xug?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ&e=RhDf3F |
 
 **Resumen:** Carlos Gutiérrez representa a una agencia enfocada en tours de trekking y naturaleza, principalmente en los circuitos andinos del sur, como Cusco y Huaraz, trabajando con guías locales especializados. Durante temporada alta manejan entre 5 y 10 guías, aproximadamente 100 turistas al mes y hasta 3 grupos simultáneos activos en ruta. Actualmente, el seguimiento en campo se realiza mediante radios VHF en zonas sin señal y llamadas o WhatsApp cuando existe cobertura celular, mientras que los recorridos e incidentes se registran manualmente en bitácoras de papel y posteriormente se trasladan a hojas de Excel. Señala que la pérdida de señal es muy frecuente en quebradas y zonas de alta montaña, por lo que utilizan puntos de reporte obligatorios en campamentos o cumbres y dependen de los reportes del guía para conocer el estado de los pasajeros. Entre los principales problemas identifica la demora en la comunicación durante emergencias, especialmente ante casos de soroche y fatiga, así como las dificultades para actuar rápidamente cuando el guía se encuentra sin cobertura. Aunque cuentan con protocolos básicos de evacuación, considera que la falta de comunicación en tiempo real los vuelve lentos y puede generar reclamos por retrasos en la atención. Actualmente utilizan Excel para reservas y WhatsApp para la coordinación, pero no cuentan con software especializado debido principalmente al costo, la resistencia del personal a aplicaciones complejas y la falta de conectividad. Carlos considera que una plataforma de monitoreo en tiempo real sería sumamente valiosa para mejorar la tranquilidad y capacidad de respuesta de la agencia. Estaría dispuesto a pagar una suscripción mensual de entre $30 y $80, siempre que el costo sea adecuado para una agencia pequeña o mediana. Entre las funcionalidades indispensables desde el primer día destaca un botón SOS de emergencia, mapas offline y visualización básica de la ubicación de los grupos.
 
@@ -187,51 +188,175 @@ Las entrevistas constituyen la principal técnica de investigación cualitativa 
 
 ![Entrevista 5](../assets/images/Entrevista%205.png)
 
-| |                                                                                                                                                                                                                                                                                                                                              |
-| :--- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Entrevistador:** | Manuel Alejandro Molina Vásquez                                                                                                                                                                                                                                                                                                              |
-| **Entrevistado:** | Romina Antonella Molina Vásquez                                                                                                                                                                                                                                                                                                              |
-| **Edad:** | 18 años                                                                                                                                                                                                                                                                                                                                      |
-| **Segmento:** | Turista de Aventura                                                                                                                                                                                                                                                                                                                          |
-| **Inicio de la entrevista:** | 0:00                                                                                                                                                                                                                                                                                                                                         |
-| **Duración:** | min                                                                                                                                                                                                                                                                                                                                          |
-| **Enlace:** | [Entrevista5](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20221g231_upc_edu_pe/IQAQPNKuz_cKS4krk8KnLmoKAaAOQuWIL6WmZXL4T30cJJQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=B3HGgd) https://upcedupe-my.sharepoint.com/:v:/g/personal/u20221g231_upc_edu_pe/IQAQPNKuz_cKS4krk8KnLmoKAaAOQuWIL6WmZXL4T30cJJQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=B3HGgd |
+| | |
+| :--- | :--- |
+| **Entrevistador:** | Manuel Alejandro Molina Vásquez |
+| **Entrevistado:** | Romina Antonella Molina Vásquez |
+| **Edad:** | 18 años |
+| **Segmento:** | Turista de Aventura |
+| **Inicio de la entrevista:** | 0:00 |
+| **Duración:** | 10:40 min |
+| **Enlace:** | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20221g231_upc_edu_pe/IQAQPNKuz_cKS4krk8KnLmoKAaAOQuWIL6WmZXL4T30cJJQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ&e=B3HGgd |
 
 **Resumen:** Romina Antonella es una usuaria joven que realiza actividades de aventura y trekking durante sus periodos vacacionales (aproximadamente una vez cada dos semanas). Suelen ser salidas en grupos de amigos de forma independiente en expediciones cortas (como caminatas hacia lagunas en Caraz), o mediante agencias turísticas cuando visita destinos tradicionales como Cusco y Machu Picchu. Durante sus recorridos no lleva equipamiento especializado; suele portar únicamente su teléfono móvil y audífonos, empleando la función nativa de ubicación compartida en tiempo real de WhatsApp para reportarse con sus padres. Manifiesta preocupación frente a la pérdida total de cobertura celular en zonas remotas, reconociendo la incertidumbre de no saber cómo comunicarse con sus familiares o pedir ayuda si ocurriese un accidente grave; ante ello, actualmente solo depende de la confianza en sus acompañantes. Si bien no ha presenciado emergencias extremas (solo incidentes médicos menores resueltos por guías locales), expresa que la información más valiosa que desearía tener disponible en todo momento son las alertas de riesgo y la identificación de zonas seguras ante peligros naturales (terremotos o avalanchas). Asimismo, documenta activamente sus recorridos tomando fotos, grabando videos y generando contenido para redes sociales en el trayecto. Respecto al uso de dispositivos wearables y tecnología de monitoreo biométrico y de geolocalización provista por una agencia, afirma que estaría totalmente dispuesta a usarlos si se le explican claramente su funcionamiento y propósitos. No le genera inconvenientes la privacidad de sus datos de salud o ubicación mientras este rastreo se limite estrictamente a la duración de la excursión. Aunque actualmente la adopción de tecnología avanzada no determina de forma crítica su elección de agencia (dada la escasa oferta tecnológica en el mercado local), considera que implementar estos sistemas sería una adición positiva y valiosa para modernizar el sector.
 
+---
+
 **Entrevista 6:**
 
-![Entrevista 6](../assets/images/Entrevista-6.png)
+![Entrevista 6](../assets/images/entrevista-6.png)
 
-| |                                                                                                                                                                                                                                                                                                                                              |
-| :--- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Entrevistador:** | Giancarlo Verastigue Martinez                                                                                                                                                                                                                                                                                                                |
-| **Entrevistado:** | Miler Rodriguez                                                                                                                                                                                                                                                                                                                              |
-| **Edad:** | 22 años                                                                                                                                                                                                                                                                                                                                      |
-| **Segmento:** | Turista de Aventura                                                                                                                                                                                                                                                                                                                          |
-| **Inicio de la entrevista:** | 0:00                                                                                                                                                                                                                                                                                                                                         |
-| **Duración:** | 10:05 min                                                                                                                                                                                                                                                                                                                                    |
-| **Enlace:** | [Entrevista-6](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDe0UWGvKUwRojgbs_XPIuJAclsUfNSUJK04_8jjCFOE7A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Szx6cw) https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDe0UWGvKUwRojgbs_XPIuJAclsUfNSUJK04_8jjCFOE7A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Szx6cw|
+| | |
+| :--- | :--- |
+| **Entrevistador:** | Giancarlo Verastigue Martinez |
+| **Entrevistado:** | Miler Rodriguez |
+| **Edad:** | 22 años |
+| **Segmento:** | Turista de Aventura |
+| **Inicio de la entrevista:** | 0:00 |
+| **Duración:** | 10:05 min |
+| **Enlace:** | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDe0UWGvKUwRojgbs_XPIuJAclsUfNSUJK04_8jjCFOE7A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldlYiJ9fQ&e=Szx6cw |
 
-**Resumen:**
+**Resumen:** El análisis de la entrevista con Miller, un viajero que realiza trekking de manera ocasional, revela información clave sobre el comportamiento y las necesidades urgentes de los aventureros en zonas remotas. Aunque suele organizarse de forma independiente con amigos para rutas conocidas, Miller prefiere contratar agencias y guías para trayectos más complejos. Durante estas expediciones, su principal punto de dolor es la pérdida de señal celular, lo cual genera una gran incertidumbre sobre la ubicación exacta y la ruta a seguir. A esto se suma la percepción de que las agencias a menudo carecen de protocolos de emergencia claros frente a problemas de salud o fatiga extrema del grupo. Si bien actualmente intenta mitigar estos riesgos compartiendo su ubicación y descargando mapas sin conexión, estas herramientas terminan perdiendo su utilidad principal al no contar con cobertura de red.
 
-El análisis de la entrevista con Miller, un viajero que realiza trekking de manera ocasional, revela información clave sobre el comportamiento y las necesidades urgentes de los aventureros en zonas remotas. Aunque suele organizarse de forma independiente con amigos para rutas conocidas, Miller prefiere contratar agencias y guías para trayectos más complejos. Durante estas expediciones, su principal punto de dolor es la pérdida de señal celular, lo cual genera una gran incertidumbre sobre la ubicación exacta y la ruta a seguir. A esto se suma la percepción de que las agencias a menudo carecen de protocolos de emergencia claros frente a problemas de salud o fatiga extrema del grupo. Si bien actualmente intenta mitigar estos riesgos compartiendo su ubicación y descargando mapas sin conexión, estas herramientas terminan perdiendo su utilidad principal al no contar con cobertura de red.
-
+---
 
 **Entrevista 7:**
 
 ![Entrevista 7](../assets/images/entrevista7.png)
 
-| |                                                                                                                                                                                                                                                                                                                                              |
-| :--- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Entrevistador:** | Matias Renato Carrillo Acho                                                                                                                                                                                                                                                                  |
-| **Entrevistado:** | Alberto Joaquin Alfaro Mallma                                                                                                                                                                                                                                                                                                                              |
-| **Edad:** | 25 años                                                                                                                                                                                                                                                                                                                                      |
-| **Segmento:** | Turista de Aventura                                                                                                                                                                                                                                                                                                                          |
-| **Inicio de la entrevista:** | 0:00                                                                                                                                                                                                                                                                                                                                         |
-| **Duración:** | 06:25 min                                                                                                                                                                                                                                                                                                                                    |
-| **Enlace:** | [Entrevista-7](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202323010_upc_edu_pe/IQAUJbSUxGQ-RrATzxOjZawRAVmvkpuEsfg7qOf-p29IYXk?e=BFlFkq&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) — https://upcedupe-my.sharepoint.com/:v:/g/personal/u202323010_upc_edu_pe/IQAUJbSUxGQ-RrATzxOjZawRAVmvkpuEsfg7qOf-p29IYXk?e=BFlFkq&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D|
+| | |
+| :--- | :--- |
+| **Entrevistador:** | Matias Renato Carrillo Acho |
+| **Entrevistado:** | Alberto Joaquin Alfaro Mallma |
+| **Edad:** | 25 años |
+| **Segmento:** | Turista de Aventura |
+| **Inicio de la entrevista:** | 0:00 |
+| **Duración:** | 06:25 min |
+| **Enlace:** | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202323010_upc_edu_pe/IQAUJbSUxGQ-RrATzxOjZawRAVmvkpuEsfg7qOf-p29IYXk?e=BFlFkq&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6IldpZXcifX0%3D |
 
-**Resumen:** Alberto Joaquin Alfaro Mallma, 25 años. Su ultimo viaje fue hacia la laguna 69 en la cordillera blanca, además señala que contrato a una agencia con guía incluido. Frecuentemente prefiere contratar a una agencia turistica para realizar viajes o tours, tambien señala que ha vivido percances durante el tour siendo uno de estos la falta de señal y comunicación. Menciona que la seguridad en tours depende exclusivamente de la agencia y de la preparación de los guías designados, además señala que utiliza mapas offlines, gps y relojes inteligentes como herramientas durante el tour.
+**Resumen:** Alberto Joaquin Alfaro Mallma, de 25 años, menciona que su último viaje fue hacia la laguna 69 en la cordillera blanca, además señala que contrató a una agencia con guía incluido. Frecuentemente prefiere contratar a una agencia turística para realizar viajes o tours, también señala que ha vivido percances durante el tour, siendo uno de estos la falta de señal y comunicación. Menciona que la seguridad en tours depende exclusivamente de la agencia y de la preparación de los guías designados, además señala que utiliza mapas offline, GPS y relojes inteligentes como herramientas durante el tour.
+
+---
+
+### 2.2.3. Análisis de Entrevistas
+
+A partir de las entrevistas registradas en la sección anterior, se realizó un análisis cualitativo con un tratamiento estadístico descriptivo de las respuestas. Se identificaron las principales necesidades, problemas recurrentes y expectativas de los dos segmentos objetivo de TourMate, con la finalidad de orientar la propuesta de valor y la priorización de las funcionalidades de la solución.
+
+##### Distribución de las entrevistas
+
+| Segmento objetivo | Cantidad de entrevistados | Porcentaje |
+| :--- | :---: | :---: |
+| Dueños o responsables de agencias de turismo de aventura | 3 | 42.86% |
+| Turistas de aventura | 4 | 57.14% |
+| **Total** | **7** | **100%** |
+
+![Distribución de entrevistas por segmento objetivo](../assets/images/Distribución_de_entrevistas_segmento.png)
+
+*Figura. Distribución porcentual de las entrevistas por segmento objetivo. Fuente: elaboración propia.*
+
+Para el análisis por segmento, se agruparon las respuestas de los resúmenes de las entrevistas según temas comunes. El porcentaje de cada hallazgo se obtuvo mediante la siguiente fórmula:
+
+**Porcentaje = (Frecuencia del hallazgo / Total de entrevistados del segmento) × 100**
+
+Cada entrevistado puede contribuir a más de un hallazgo, por lo que los porcentajes de una tabla no necesariamente suman 100%. Cuando un tema no aparece en el resumen de una entrevista, se considera una mención no registrada y no una respuesta negativa. Asimismo, los resultados corresponden únicamente a la muestra exploratoria y no representan a toda la población de los segmentos objetivo.
+
+---
+
+##### Segmento 1: Dueños o responsables de agencias de turismo de aventura
+
+Se analizaron las entrevistas 1, 2 y 3, correspondientes a representantes de agencias que gestionan actividades de trekking, montañismo y turismo de naturaleza en el Perú.
+
+| Hallazgo identificado | Entrevistas que lo sustentan | Frecuencia | Porcentaje |
+| :--- | :---: | :---: | :---: |
+| Reportan problemas frecuentes de conectividad durante los recorridos. | 1, 2 y 3 | 3 de 3 | 100% |
+| Utilizan herramientas dispersas para la comunicación y gestión operativa. | 1, 2 y 3 | 3 de 3 | 100% |
+| Reportan incidentes de salud o dificultades de respuesta ante emergencias. | 1, 2 y 3 | 3 de 3 | 100% |
+| Valoran una plataforma que centralice el monitoreo de los grupos. | 1, 2 y 3 | 3 de 3 | 100% |
+| Mencionan el costo o las dificultades de capacitación y adopción como barreras. | 1 y 3 | 2 de 3 | 66.67% |
+| Expresan interés en una suscripción mensual e indican un rango de precio. | 1, 2 y 3 | 3 de 3 | 100% |
+
+**Análisis e interpretación:**
+
+El 100% de los representantes entrevistados identifica la falta de conectividad como una dificultad en sus operaciones. La pérdida de señal retrasa los reportes de ubicación de los grupos y dificulta la coordinación entre los guías y la base de operaciones, especialmente durante incidentes relacionados con el mal de altura y el agotamiento físico.
+
+Asimismo, el 100% utiliza una combinación de herramientas como WhatsApp, llamadas telefónicas, radios, hojas de cálculo o registros manuales. Esta fragmentación dificulta el acceso oportuno a la información y limita la capacidad de supervisión de los grupos durante los recorridos.
+
+El 100% de los entrevistados también considera valiosa una plataforma que centralice el seguimiento de los grupos y permita gestionar alertas o incidentes de manera organizada. Esto respalda la propuesta de valor de TourMate respecto al monitoreo de tours y la gestión de emergencias.
+
+Por otro lado, el 66.67% menciona expresamente barreras relacionadas con el costo, la capacitación o la resistencia del personal frente a herramientas tecnológicas complejas. Estos resultados evidencian la importancia de desarrollar una plataforma sencilla, accesible y adaptable a las condiciones operativas de las agencias.
+
+Respecto a la disposición de pago, el 100% indica un rango de precio mensual.
+
+| Entrevistado | Rango de precio mensual |
+| :--- | :--- |
+| Mateo Escudero | S/ 100 - S/ 150 |
+| Aarón Espinosa | S/ 150 - S/ 300 |
+| Carlos Gutiérrez | US$ 30 - US$ 80 |
+
+Los rangos obtenidos reflejan interés declarado en una solución tecnológica mediante suscripción mensual. Sin embargo, no constituyen compras efectivas ni permiten establecer una tarifa definitiva sin una validación comercial adicional.
+
+**Implicancias para TourMate:**
+
+Los resultados obtenidos permiten identificar las siguientes funcionalidades y características prioritarias para este segmento:
+
+- Gestión centralizada de tours y grupos de turistas.
+- Monitoreo de la ubicación y estado de los recorridos.
+- Registro y gestión de incidentes.
+- Alertas de emergencia.
+- Almacenamiento local y sincronización de información al recuperar la conectividad.
+- Interfaz sencilla para facilitar la adaptación del personal.
+- Planes de suscripción adecuados al tamaño de las agencias.
+
+El envío inmediato de alertas en zonas sin cobertura requiere evaluar canales alternativos de comunicación, debido a que el almacenamiento local por sí solo no garantiza la transmisión de información en tiempo real.
+
+---
+
+##### Segmento 2: Turistas de aventura
+
+Se analizaron las entrevistas 4, 5, 6 y 7, correspondientes a personas con experiencia en actividades de turismo de aventura, tanto organizadas de manera independiente como mediante agencias turísticas.
+
+| Hallazgo identificado | Entrevistas que lo sustentan | Frecuencia | Porcentaje |
+| :--- | :---: | :---: | :---: |
+| Identifican la falta de señal o comunicación como un problema durante el recorrido. | 4, 5, 6 y 7 | 4 de 4 | 100% |
+| Utilizan o manifiestan interés en herramientas digitales para la orientación, como mapas o GPS. | 4, 6 y 7 | 3 de 4 | 75% |
+| Señalan la importancia o las deficiencias de los protocolos de seguridad y preparación de las agencias o guías. | 4, 6 y 7 | 3 de 4 | 75% |
+| Manifiestan interés en disponer de información contextual o alertas de riesgo durante el tour. | 4 y 5 | 2 de 4 | 50% |
+| Expresan interés o disposición hacia soluciones tecnológicas de monitoreo. | 4 y 5 | 2 de 4 | 50% |
+
+**Análisis e interpretación:**
+
+El 100% de los turistas entrevistados identifica la falta de señal o comunicación durante las actividades de aventura como un problema. Los testimonios reflejan incertidumbre respecto a la ubicación, la comunicación con familiares y la posibilidad de solicitar ayuda durante los recorridos en zonas remotas.
+
+El 75% utiliza o manifiesta interés en herramientas digitales de orientación, como mapas o GPS. Esto evidencia la importancia de contar con información sobre el recorrido que permita al turista conocer su ubicación y orientarse durante la actividad.
+
+Asimismo, el 75% señala explícitamente la importancia de la preparación de los guías y agencias o identifica deficiencias en sus mecanismos de seguridad y respuesta ante emergencias. Este resultado permite reconocer la necesidad de fortalecer la confianza del turista mediante protocolos claros y mecanismos de seguimiento.
+
+El 50% de los entrevistados manifiesta interés en recibir información contextual o alertas de riesgo durante el recorrido. Entre los elementos mencionados se encuentran los mapas, las condiciones climáticas, los puntos de interés y las zonas seguras.
+
+Finalmente, el 50% expresa interés o disposición hacia soluciones tecnológicas de monitoreo. La entrevista 5 registra específicamente la disposición a utilizar un dispositivo wearable bajo condiciones claras de uso y privacidad, mientras que la entrevista 4 manifiesta interés en una solución tecnológica con monitoreo que sea económicamente accesible.
+
+Estos resultados no permiten afirmar que todos los turistas aceptarían utilizar dispositivos wearables, pero sí identifican oportunidades para continuar validando su incorporación en la solución.
+
+**Implicancias para TourMate:**
+
+Los resultados obtenidos permiten identificar las siguientes funcionalidades y características prioritarias para este segmento:
+
+- Visualización de la información del tour.
+- Seguimiento del progreso del recorrido.
+- Acceso a información de ubicación y puntos de interés.
+- Alertas y mecanismos de atención de incidentes.
+- Evaluación de dispositivos wearables para el monitoreo de los turistas.
+- Protección y tratamiento transparente de los datos personales, de ubicación y salud.
+- Interfaces sencillas y accesibles durante las actividades de aventura.
+
+---
+
+##### Representación gráfica de los resultados
+
+El siguiente gráfico presenta los principales hallazgos identificados en cada segmento objetivo, considerando los porcentajes obtenidos de las entrevistas realizadas a los representantes de agencias de turismo de aventura y a los turistas de aventura.
+
+![Resultados del análisis de entrevistas por segmento](../assets/images/Resultados_Entrevistas_Segmento.png)
+
+*Figura. Resultados porcentuales del análisis de entrevistas por segmento objetivo. Fuente: elaboración propia a partir de las siete entrevistas registradas en la sección 2.2.2.*
 
 ---
