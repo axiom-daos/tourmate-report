@@ -168,7 +168,9 @@ Esta organización permite mantener la trazabilidad de las contrataciones, carac
 
 Los diagramas anteriores representan el diseño de persistencia propuesto para TourMate. La implementación del backend utiliza Spring Boot, Spring Data JPA y PostgreSQL.
 
-Los repositorios permiten administrar las operaciones de persistencia de cada Bounded Context. Asimismo, los mecanismos de auditoría permiten registrar información temporal de creación y actualización en las entidades que los incorporan.
+Los repositorios permiten administrar las operaciones de persistencia de cada Bounded Context, manteniendo la separación de responsabilidades entre la lógica del dominio y los mecanismos de almacenamiento.
+
+Asimismo, los mecanismos de auditoría permiten registrar información temporal de creación (`created_at`) y actualización (`updated_at`) en las entidades que los incorporan.
 
 Los tipos de identificadores, restricciones, cardinalidades y objetos de persistencia pueden presentar diferencias entre el diseño inicial y la implementación actual del backend. Por ejemplo, determinados identificadores implementados en Feedback and Tour Reviews utilizan el tipo Long, mientras que los diagramas iniciales representan identificadores UUID.
 

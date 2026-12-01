@@ -4,7 +4,7 @@ El Product Backlog de TourMate organiza las historias de la sección 3.1 según 
 
 Los identificadores, títulos y descripciones corresponden a la sección 3.1. Se conservan las estimaciones de las historias equivalentes del backlog anterior; el asterisco (*) identifica estimaciones propuestas para historias nuevas, unificadas o con cambios de alcance, pendientes de validación por el equipo.
 
-Tablero de gestión del equipo: [TourMate - Product Backlog](https://trello.com/invite/b/6b0f2e8e41fe5e1fa37f0519/ATTId48d0bb46b9636d77d984e7509391ece85EE0827/tourmate-product-backlog).
+Tablero de gestión del equipo: [TourMate - Product Backlog](https://trello.com/invite/b/6b0f2e8e41fe5e1fa37f0519/ATTId48d0bb46b9636d77d984e7509391ece85EE0827/tourmate-product-backlog) — https://trello.com/invite/b/6b0f2e8e41fe5e1fa37f0519/ATTId48d0bb46b9636d77d984e7509391ece85EE0827/tourmate-product-backlog.
 
 ![Product Backlog Tourmate](../assets/images/New-Product-Backlog.png)
 
