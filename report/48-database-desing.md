@@ -1,4 +1,5 @@
 ## 4.8. Database Design
+
 ### 4.8.1. Database Diagrams
 
 El diseño de persistencia de **TourMate** está estructurado en **6 Bounded Contexts** sobre **PostgreSQL**, agrupando **15 tablas relacionales** bajo los principios de **Domain-Driven Design (DDD)**. Cada contexto delimitado es propietario exclusivo de sus tablas, reglas de integridad y atributos de auditoría (`created_at`, `updated_at`), mientras que las referencias hacia agregados pertenecientes a otros contextos se materializan únicamente mediante identificadores UUID lógicos (`agency_id`, `user_id`, `tour_id`, `tour_schedule_id`, `active_tour_id`, `plan_id`) sin acoplamiento de claves foráneas entre módulos independientes en código de dominio.
