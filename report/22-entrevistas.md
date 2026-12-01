@@ -204,7 +204,7 @@ Las entrevistas constituyen la principal técnica de investigación cualitativa 
 
 **Entrevista 6:**
 
-![Entrevista 6](../assets/images/Entrevista-6.png)
+![Entrevista 6](../assets/images/entrevista-6.png)
 
 | | |
 | :--- | :--- |
