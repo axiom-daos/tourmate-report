@@ -4,98 +4,173 @@
 
 El diseño de base de datos de TourMate se organiza en seis Bounded Contexts, siguiendo los principios de Domain-Driven Design (DDD) para favorecer la modularidad, mantenibilidad y separación de responsabilidades del sistema.
 
-La persistencia de la información se realiza mediante PostgreSQL, utilizando un modelo relacional que permite almacenar los datos correspondientes a cada contexto del negocio.
+La persistencia de la información se realiza mediante PostgreSQL, utilizando un modelo relacional que permite almacenar y recuperar los datos correspondientes a cada contexto del negocio.
 
-Cada Bounded Context agrupa sus propios objetos de persistencia según las responsabilidades de su modelo de dominio. La integración entre contextos se representa mediante identificadores que permiten mantener la trazabilidad de las operaciones sin generar dependencias directas entre sus modelos de dominio.
+El diseño presentado comprende 15 tablas principales, distribuidas según las responsabilidades de los seis Bounded Contexts. Cada contexto administra sus propios objetos de persistencia y establece relaciones internas mediante claves primarias y foráneas.
 
-A continuación, se presentan los diagramas de base de datos del diseño propuesto y la descripción de sus principales objetos de persistencia.
+Las referencias entre diferentes contextos se representan mediante identificadores, como `agency_id`, `user_id`, `tour_id` y `tour_schedule_id`, permitiendo mantener la trazabilidad de las operaciones sin establecer asociaciones directas entre sus modelos de dominio.
 
-**Bounded Context: Identity and Access Management**
+A continuación, se presentan los diagramas del diseño de persistencia propuesto, detallando las tablas, atributos y relaciones principales de cada Bounded Context.
 
-Este contexto almacena la información relacionada con la identidad de los usuarios, las agencias de turismo y los perfiles de los guías turísticos.
+#### 4.8.1.1. Bounded Context: Identity and Access Management (IAM)
 
-Los principales objetos de persistencia son:
+Este contexto administra la información relacionada con la identidad, autenticación, agencias operadoras y perfiles de los guías turísticos.
 
-- `users`: almacena la información personal, las credenciales de acceso y los roles de los usuarios.
-- `agencies`: almacena los datos empresariales y de contacto de las agencias de turismo.
-- `tour_guides`: registra la información de los guías turísticos y su vinculación con los usuarios y agencias.
+**Objetos de persistencia:**
 
-Las relaciones mediante `user_id`, `owner_id` y `agency_id` permiten identificar a los usuarios responsables de las agencias y a los guías asociados.
+- **`users`:** almacena las cuentas de los usuarios mediante una clave primaria `id`, nombres (`first_name`), apellidos (`last_name`), correo electrónico (`email`), contraseña protegida mediante hash (`password_hash`) y rol asignado (`role`).
 
-![IAM](../assets/images/IAM_database.png)
+- **`agencies`:** almacena la información empresarial de las agencias mediante `id`, `owner_id`, razón social (`business_name`), descripción, teléfono, correo de contacto, sitio web y dirección.
 
-**Bounded Context: Tour Management**
+- **`tour_guides`:** registra la información operativa de los guías turísticos mediante `user_id`, `agency_id`, idiomas y número telefónico.
 
-Este contexto almacena la información correspondiente a la creación, configuración y programación de las expediciones turísticas.
+**Relaciones de persistencia:**
 
-Los principales objetos de persistencia son:
+- `agencies.owner_id` referencia a `users.id`.
+- `tour_guides.user_id` referencia a `users.id`.
+- `tour_guides.agency_id` referencia a `agencies.id`.
 
-- `tours`: almacena los datos generales del tour, descripción, duración, dificultad, precio y estado.
-- `checkpoints`: registra los puntos de control que conforman la ruta, incluyendo sus coordenadas y orden dentro del recorrido.
-- `tour_schedules`: almacena las fechas programadas, capacidad y estado de las expediciones.
-- `participants`: representa, dentro del diseño propuesto, la inscripción de los usuarios en las salidas programadas.
+Estas relaciones permiten identificar a los propietarios de las agencias y a los guías turísticos asociados, manteniendo la trazabilidad de las cuentas y perfiles organizacionales.
 
-Un tour puede contener múltiples checkpoints y contar con diferentes salidas programadas. Las referencias mediante `tour_id` y `tour_schedule_id` permiten mantener la trazabilidad de los recorridos y sus participantes.
+![IAM Database Diagram](../assets/images/IAM_database.png)
 
-![tour-management](../assets/images/tour-management-database.png)
+---
 
-**Bounded Context: Tour Monitoring**
+#### 4.8.1.2. Bounded Context: Tour Management
 
-Este contexto almacena la información operativa de las expediciones durante su ejecución.
+Este contexto administra la información correspondiente al catálogo de tours, configuración de rutas, puntos de control y programación de expediciones turísticas.
 
-El principal objeto de persistencia representado en el diagrama es:
+**Objetos de persistencia:**
 
-- `active_tours`: almacena el estado de la expedición, las coordenadas actuales, el guía responsable y las fechas de inicio y finalización del recorrido.
+- **`tours`:** almacena la información general del tour mediante `id`, `agency_id`, título, descripción, duración, dificultad, precio, moneda y estado.
 
-Las referencias mediante `tour_schedule_id` y `guide_id` permiten identificar la salida programada y al guía responsable de la expedición.
+- **`checkpoints`:** registra los puntos de control que conforman el recorrido mediante `id`, `tour_id`, nombre, latitud, longitud, orden secuencial y descripción.
 
-Estos datos proporcionan información para el seguimiento del recorrido y la supervisión de las operaciones turísticas.
+- **`tour_schedules`:** almacena las salidas programadas mediante `id`, `tour_id`, fecha y hora de salida (`departure_datetime`), capacidad máxima (`max_capacity`) y estado.
 
-![tour-monitoring](../assets/images/tour-monitoring.png)
+- **`participants`:** representa la inscripción de los turistas en las salidas programadas mediante `tour_schedule_id`, `user_id` y fecha de incorporación (`joined_at`).
 
-**Bounded Context: Safety and Incident Management**
+**Relaciones de persistencia:**
 
-Este contexto almacena la información relacionada con los incidentes reportados durante las expediciones turísticas.
+- `checkpoints.tour_id` referencia a `tours.id`.
+- `tour_schedules.tour_id` referencia a `tours.id`.
+- `participants.tour_schedule_id` referencia a `tour_schedules.id`.
+- `tours.agency_id` identifica a la agencia perteneciente al contexto IAM.
+- `participants.user_id` identifica al usuario registrado en IAM.
 
-El principal objeto de persistencia representado en el diagrama es:
+Un tour puede contener múltiples checkpoints y contar con diferentes salidas programadas. Asimismo, cada salida puede registrar múltiples participantes.
 
-- `incidents`: registra la descripción del incidente, su ubicación geográfica, la fecha del reporte, el usuario responsable del registro y su estado de resolución.
+Esta organización permite almacenar de manera estructurada la planificación de los recorridos y mantener la trazabilidad de las expediciones.
 
-Las referencias mediante `active_tour_id` y `reported_by_user_id` permiten identificar la expedición y el usuario asociados al incidente.
+![Tour Management Database Diagram](../assets/images/tour-management-database.png)
 
-La persistencia de estos registros facilita el seguimiento de las situaciones de riesgo y mantiene un historial de los incidentes ocurridos durante las expediciones.
+---
 
-![safety-and-incident-management](../assets/images/safety-and-incident-management.png)
+#### 4.8.1.3. Bounded Context: Tour Monitoring
 
-**Bounded Context: Feedback and Tour Reviews**
+Este contexto administra la información operativa correspondiente al seguimiento y ejecución de las expediciones turísticas.
 
-Este contexto almacena las valoraciones y comentarios realizados por los turistas sobre las experiencias turísticas.
+**Objeto de persistencia:**
 
-Los principales objetos de persistencia son:
+- **`active_tours`:** almacena la información de una expedición activa mediante `id`, `tour_schedule_id`, `guide_id`, estado operacional (`status`), coordenadas actuales (`current_latitude` y `current_longitude`), fecha de inicio (`started_at`) y fecha de finalización (`finished_at`).
 
-- `reviews`: almacena la calificación otorgada al tour, el identificador del usuario, el identificador del tour y la fecha de creación.
-- `comments`: almacena el contenido textual asociado a una reseña y su fecha de creación.
+**Referencias entre contextos:**
 
-Ambos objetos mantienen su propia identidad y se relacionan mediante `review_id`.
+- `tour_schedule_id` identifica la salida programada correspondiente a Tour Management.
+- `guide_id` identifica al guía responsable registrado en IAM.
 
-Las referencias `user_id` y `tour_id` permiten identificar al autor de la reseña y al tour evaluado, sin establecer asociaciones directas entre los modelos de dominio de diferentes contextos.
+La persistencia de esta información permite mantener un registro del estado operativo de las expediciones, sus ubicaciones y tiempos de ejecución.
 
-![feedback-and-tour-review](../assets/images/feedback-and-tour-review.png)
+Las referencias mediante identificadores permiten integrar la información de planificación y seguimiento sin establecer asociaciones directas entre las entidades de diferentes Bounded Contexts.
 
-**Bounded Context: Subscriptions and Payment Management**
+![Tour Monitoring Database Diagram](../assets/images/tour-monitoring.png)
 
-Este contexto almacena la información comercial y financiera relacionada con los planes, suscripciones y pagos de las agencias de turismo.
+---
 
-Los principales objetos de persistencia son:
+#### 4.8.1.4. Bounded Context: Safety and Incident Management
 
-- `plans`: almacena los planes comerciales disponibles, sus precios y monedas.
-- `plan_features`: registra las características y beneficios incluidos en cada plan.
-- `subscriptions`: almacena el plan contratado por una agencia, su estado y fecha de activación.
-- `payments`: registra las transacciones realizadas, incluyendo el monto, moneda, estado y fecha de solicitud.
+Este contexto administra la información relacionada con los incidentes y situaciones de riesgo reportadas durante las expediciones turísticas.
 
-Las referencias mediante `plan_id` permiten identificar el plan asociado a sus características, suscripciones y pagos. Por otro lado, `agency_id` permite identificar a la agencia responsable de la contratación.
+**Objeto de persistencia:**
 
-![subscriptions-and-payment-management](../assets/images/subscriptions-and-payment-management.png)
+- **`incidents`:** almacena los incidentes mediante `id`, `active_tour_id`, `reported_by_user_id`, descripción, coordenadas geográficas (`latitude` y `longitude`), fecha del reporte (`reported_at`) y estado de atención (`status`).
+
+**Referencias entre contextos:**
+
+- `active_tour_id` identifica la expedición correspondiente a Tour Monitoring.
+- `reported_by_user_id` identifica al usuario responsable del reporte registrado en IAM.
+
+La persistencia de estos registros permite mantener un historial de los incidentes ocurridos durante las expediciones, facilitar su seguimiento y registrar su estado de resolución.
+
+El contexto mantiene la responsabilidad sobre sus propios registros de incidentes, utilizando identificadores para consultar información relacionada con otros módulos.
+
+![Safety and Incident Management Database Diagram](../assets/images/safety-and-incident-management.png)
+
+---
+
+#### 4.8.1.5. Bounded Context: Feedback and Tour Reviews
+
+Este contexto administra la información correspondiente a las valoraciones y comentarios realizados por los turistas sobre las experiencias turísticas.
+
+**Objetos de persistencia:**
+
+- **`reviews`:** almacena las reseñas mediante `id`, `user_id`, `tour_id`, calificación numérica (`rating`) dentro del rango de 0 a 5 estrellas y fecha de creación (`created_at`).
+
+- **`comments`:** almacena los comentarios mediante `id`, `review_id`, contenido textual (`content`) y fecha de creación (`created_at`).
+
+**Relaciones de persistencia:**
+
+- `comments.review_id` referencia a `reviews.id`.
+- `reviews.user_id` identifica al autor de la reseña registrado en IAM.
+- `reviews.tour_id` identifica al tour evaluado perteneciente a Tour Management.
+
+Review y Comment mantienen su propia identidad y se relacionan mediante el identificador de la reseña.
+
+Las reglas de negocio consideran una reseña por usuario y tour, así como la validación de que el turista haya asistido a una expedición finalizada.
+
+La información almacenada permite realizar consultas sobre las valoraciones y obtener estadísticas relacionadas con la satisfacción de los turistas.
+
+![Feedback and Tour Reviews Database Diagram](../assets/images/feedback-and-tour-review.png)
+
+---
+
+#### 4.8.1.6. Bounded Context: Subscriptions and Payment Management
+
+Este contexto administra la información comercial y financiera relacionada con los planes, suscripciones y pagos realizados por las agencias de turismo.
+
+**Objetos de persistencia:**
+
+- **`plans`:** almacena los planes comerciales disponibles mediante `id`, nombre (`name`), precio (`price_amount`) y moneda (`price_currency`).
+
+- **`plan_features`:** registra las características y beneficios de cada plan mediante `id`, `plan_id`, descripción (`description`) y valor (`value`).
+
+- **`subscriptions`:** almacena las suscripciones contratadas mediante `id`, `agency_id`, `plan_id`, estado (`status`) y fecha de activación (`activated_at`).
+
+- **`payments`:** registra las transacciones económicas mediante `id`, `agency_id`, `plan_id`, monto (`amount`), moneda (`currency`), estado de la transacción (`status`) y fecha de solicitud (`requested_at`).
+
+**Relaciones de persistencia:**
+
+- `plan_features.plan_id` referencia a `plans.id`.
+- `subscriptions.plan_id` referencia a `plans.id`.
+- `payments.plan_id` referencia a `plans.id`.
+- `subscriptions.agency_id` identifica a la agencia que contrata el servicio.
+- `payments.agency_id` identifica a la agencia responsable del pago.
+
+Un plan puede contener múltiples características y estar asociado a diferentes suscripciones y pagos.
+
+Esta organización permite mantener la trazabilidad de las contrataciones, características comerciales y operaciones financieras de la plataforma.
+
+![Subscriptions and Payment Management Database Diagram](../assets/images/subscriptions-and-payment-management.png)
+
+---
+
+**Consideraciones de implementación**
+
+Los diagramas anteriores representan el diseño de persistencia propuesto para TourMate. La implementación del backend utiliza Spring Boot, Spring Data JPA y PostgreSQL.
+
+Los repositorios permiten administrar las operaciones de persistencia de cada Bounded Context. Asimismo, los mecanismos de auditoría permiten registrar información temporal de creación y actualización en las entidades que los incorporan.
+
+Los tipos de identificadores, restricciones, cardinalidades y objetos de persistencia pueden presentar diferencias entre el diseño inicial y la implementación actual del backend. Por ejemplo, determinados identificadores implementados en Feedback and Tour Reviews utilizan el tipo Long, mientras que los diagramas iniciales representan identificadores UUID.
 
 <div style="page-break-before: always;"></div>
 
@@ -105,20 +180,20 @@ El diccionario de base de datos describe los principales objetos de persistencia
 
 | Entidad | Bounded Context | Descripción |
 |---|---|---|
-| `users` | Identity and Access Management | Almacena la información personal, credenciales y roles de los usuarios. |
-| `agencies` | Identity and Access Management | Almacena los datos empresariales y de contacto de las agencias. |
-| `tour_guides` | Identity and Access Management | Registra los perfiles de los guías y su vinculación con usuarios y agencias. |
-| `tours` | Tour Management | Almacena el catálogo de tours ofrecidos por las agencias. |
-| `checkpoints` | Tour Management | Registra los puntos de control y sus coordenadas dentro de una ruta. |
-| `tour_schedules` | Tour Management | Almacena las salidas programadas, capacidad y estado de las expediciones. |
-| `participants` | Tour Management | Representa la inscripción de usuarios en las salidas programadas dentro del diseño propuesto. |
-| `active_tours` | Tour Monitoring | Almacena los datos operativos y de seguimiento de las expediciones. |
-| `incidents` | Safety and Incident Management | Registra los incidentes, su ubicación, descripción y estado de resolución. |
-| `reviews` | Feedback and Tour Reviews | Almacena las calificaciones realizadas por los turistas sobre los tours. |
-| `comments` | Feedback and Tour Reviews | Almacena los comentarios asociados a las reseñas. |
-| `plans` | Subscriptions and Payment Management | Almacena los planes comerciales disponibles para las agencias. |
-| `plan_features` | Subscriptions and Payment Management | Registra las características y beneficios de cada plan. |
-| `subscriptions` | Subscriptions and Payment Management | Almacena las suscripciones contratadas por las agencias. |
+| `users` | Identity and Access Management | Almacena las cuentas, información personal, credenciales y roles de los usuarios. |
+| `agencies` | Identity and Access Management | Almacena los datos empresariales y de contacto de las agencias turísticas. |
+| `tour_guides` | Identity and Access Management | Registra los perfiles de los guías turísticos y su vinculación con usuarios y agencias. |
+| `tours` | Tour Management | Almacena el catálogo de tours, características, precios y estados. |
+| `checkpoints` | Tour Management | Registra los puntos de control, coordenadas y orden dentro de cada ruta. |
+| `tour_schedules` | Tour Management | Almacena las salidas programadas, fechas, capacidad y estado de las expediciones. |
+| `participants` | Tour Management | Representa la inscripción de los turistas en las salidas programadas dentro del diseño propuesto. |
+| `active_tours` | Tour Monitoring | Almacena el estado operativo, ubicación y tiempos de ejecución de las expediciones. |
+| `incidents` | Safety and Incident Management | Registra los incidentes, descripción, ubicación, fecha y estado de resolución. |
+| `reviews` | Feedback and Tour Reviews | Almacena las valoraciones realizadas por los turistas sobre los tours. |
+| `comments` | Feedback and Tour Reviews | Registra los comentarios asociados a las reseñas. |
+| `plans` | Subscriptions and Payment Management | Almacena los planes comerciales, precios y monedas. |
+| `plan_features` | Subscriptions and Payment Management | Registra las características y beneficios incluidos en cada plan. |
+| `subscriptions` | Subscriptions and Payment Management | Almacena las suscripciones contratadas por las agencias y su estado. |
 | `payments` | Subscriptions and Payment Management | Registra las transacciones económicas asociadas a los planes. |
 
 ---

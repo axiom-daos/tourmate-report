@@ -1,48 +1,74 @@
 ## 4.3. Landing Page UI Design
 
-El diseño de la Landing Page de TourMate se desarrolló considerando los lineamientos visuales y las decisiones de arquitectura de información establecidos en las secciones anteriores. Su propósito es comunicar la propuesta de valor de la plataforma, presentar sus beneficios a los segmentos objetivo y facilitar el acceso a sus principales acciones.
+El diseño de la Landing Page de TourMate se desarrolló considerando los lineamientos de estilo definidos en la sección 4.1 y las decisiones de arquitectura de información establecidas en la sección 4.2. Su propósito es comunicar la propuesta de valor de la plataforma, presentar los beneficios dirigidos a los segmentos objetivo y facilitar el acceso a sus principales acciones.
 
-La información se organiza mediante una estructura secuencial que comienza con la presentación del producto, continúa con los beneficios dirigidos a agencias y viajeros, presenta al equipo de desarrollo y finaliza con una llamada a la acción.
+Las decisiones de diseño y arquitectura de información se trasladaron a la interfaz mediante los siguientes criterios:
 
-Las decisiones de diseño se reflejan en la jerarquía visual, la distribución de los contenidos, la consistencia de los componentes, la navegación entre secciones y el uso de elementos gráficos relacionados con el turismo de aventura.
+- **Organización de la información:** el contenido sigue una estructura progresiva que comienza con la presentación del producto, continúa con su propósito y los beneficios dirigidos a agencias, guías y viajeros, presenta al equipo de desarrollo y finaliza con una llamada a la acción.
+
+- **Distribución y jerarquía visual:** se utilizan composiciones de una y dos columnas, títulos de diferentes tamaños, textos breves, tarjetas informativas y espacios amplios entre secciones para facilitar la lectura.
+
+- **Navegación:** la barra superior incorpora enlaces directos hacia las principales secciones de la Landing Page, facilitando el acceso a la información de interés de cada segmento.
+
+- **Identidad visual:** se aplica la paleta cromática, tipografía Geist y los componentes establecidos en la guía de estilos, manteniendo una apariencia consistente y relacionada con el turismo de aventura.
+
+- **Diseño responsive:** se contempla la reorganización vertical de los componentes en dispositivos móviles para favorecer la legibilidad y navegación.
 
 ### 4.3.1. Landing Page Wireframe
 
-Para la Landing Page se elaboraron wireframes de baja fidelidad (Low-Fi) que permiten definir la estructura, organización y distribución de los contenidos antes de incorporar los elementos visuales de alta fidelidad.
+Para la Landing Page se elaboraron wireframes de baja fidelidad (Low-Fi), cuyo propósito es definir la estructura, distribución espacial y organización de los contenidos antes de incorporar los elementos visuales de alta fidelidad.
 
-**Hero Section**
+Estos wireframes permiten establecer la ubicación de los componentes, la jerarquía de la información y las llamadas a la acción correspondientes a cada sección.
 
-Presenta la barra de navegación, el espacio destinado al logotipo, el mensaje principal del producto, un texto introductorio, una llamada a la acción y una imagen representativa. Su finalidad es captar la atención del visitante y comunicar la propuesta de valor.
+**Wireframe 1 - Hero Section**
+
+Presenta una barra de navegación con el espacio destinado al logotipo, enlaces hacia las principales secciones y un botón de acción.
+
+La sección principal utiliza una distribución de dos columnas, ubicando el título, texto introductorio y llamada a la acción a la izquierda, mientras que la columna derecha se destina al recurso visual principal.
 
 ![WF hero.png](../assets/images/WF%20hero.png)
 
-**Introduction Section**
+**Wireframe 2 - Introduction Section**
 
-Organiza la presentación del propósito de TourMate mediante un título principal, contenido descriptivo y tres bloques informativos que resumen los beneficios de la propuesta.
+Presenta el propósito de TourMate mediante un título principal, contenido descriptivo y un espacio complementario para información visual.
+
+En la parte inferior se distribuyen tres bloques informativos que sintetizan los principales beneficios de la propuesta de valor.
 
 ![WF intro.png](../assets/images/WF%20intro.png)
 
-**Agencies Section**
+**Wireframe 3 - Agencies Section**
 
-Presenta los beneficios dirigidos a las agencias y guías turísticos. Utiliza una distribución de dos columnas que permite combinar recursos visuales, información descriptiva, una lista de beneficios y una llamada a la acción.
+Está dirigido al segmento de agencias y guías turísticos. Utiliza una distribución de dos columnas, reservando el espacio izquierdo para un recurso visual y el derecho para el título, descripción, lista de beneficios y llamada a la acción.
+
+Esta organización permite comunicar de manera ordenada las ventajas de la plataforma para los operadores turísticos.
 
 ![WF agentes.png](../assets/images/WF%20agentes.png)
 
-**Travelers Section**
+**Wireframe 4 - Travelers Section**
 
-Está dirigida a los turistas de aventura. Organiza el contenido mediante un título, una lista de beneficios, una llamada a la acción y un espacio destinado a una imagen representativa del recorrido.
+Está dirigido al segmento de turistas de aventura. Presenta un título, una lista de beneficios y una llamada a la acción en la columna izquierda, mientras que la columna derecha contiene un espacio destinado a una imagen representativa.
+
+La distribución alterna respecto a la sección anterior para mantener el equilibrio y ritmo visual de la Landing Page.
 
 ![WF viajes.png](../assets/images/WF%20viajes.png)
 
-**Team Development Section**
+**Wireframe 5 - Team Development Section**
 
-Presenta al equipo de desarrollo mediante una estructura de tarjetas que permite distribuir de manera ordenada la información de sus integrantes y sus respectivos roles.
+Presenta al equipo de desarrollo mediante una composición de dos columnas.
+
+La columna izquierda contiene la introducción del equipo, mientras que la derecha organiza cinco espacios mediante una grilla de cuatro tarjetas superiores y una tarjeta horizontal inferior.
+
+Esta distribución facilita la presentación de los integrantes y sus respectivos roles, contribuyendo a la confianza del visitante.
 
 ![WF team.png](../assets/images/WF%20team.png)
 
-**Contact and Footer Section**
+**Wireframe 6 - Contact and Footer Section**
 
-Incluye una llamada a la acción final y una zona inferior destinada a los enlaces de navegación, información de contacto e identidad de la marca. Su objetivo es facilitar el acceso a información complementaria.
+Presenta una sección de cierre con un mensaje de invitación y un botón de llamada a la acción.
+
+En la parte inferior se encuentra el footer, organizado en columnas destinadas a la identidad de la marca, enlaces de navegación, información de contacto y redes sociales.
+
+Su finalidad es facilitar el acceso a información complementaria y proporcionar un punto de contacto con el equipo.
 
 ![WF footer.png](../assets/images/WF%20footer.png)
 
