@@ -143,9 +143,14 @@
     - [5.2.1.6. Services Documentation Evidence for Sprint Review](./report/52-landingpage-services-implementations.md)
     - [5.2.1.7. Software Deployment Evidence for Sprint Review](./report/52-landingpage-services-implementations.md)
     - [5.2.1.8. Team Collaboration Insights during Sprint](./report/52-landingpage-services-implementations.md)
+  - [5.2.2. Sprint 2](./report/52-landingpage-services-implementations.md)
+  - [5.2.3. Sprint 3](./report/52-landingpage-services-implementations.md)
+  - [5.2.4. Sprint 4](./report/52-landingpage-services-implementations.md)
+- [5.3. Validation Interviews](./report/53-Validation-Interviews.md)
+- [5.4. Video About-the-Product](./report/54-Video-about-the-product.md)
 
-### Conclusiones
-### Bibliografía
-### Anexos
+### [Conclusiones](./report/61-conclusiones.md)
+### [Bibliografía](./report/61-conclusiones.md)
+### [Anexos](./report/71-anexos.md)
 
 ---
