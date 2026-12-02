@@ -6,6 +6,7 @@
 
 - Exposición AV1: https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDffa4P9uW3SqlkTMvmZIkDAdNuNWS0YpS-94osKLniRPY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gXbFhx
 - Exposición TB1: https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDffa4P9uW3SqlkTMvmZIkDAdNuNWS0YpS-94osKLniRPY
+- Exposición AV2 / TB2: **[PENDIENTE — FALTA ENLACE DE EXPOSICIÓN]**
 
 <div style="page-break-before: always;"></div>
 
@@ -20,7 +21,7 @@
 
 ### Anexo D. Materiales de ideación y diseño
 
-- Lean UX Canvas del proyecto TourMate: 
+- Lean UX Canvas del proyecto TourMate: [https://l1nq.com/oa73grw](https://l1nq.com/oa73grw) — https://l1nq.com/oa73grw
 - Big Picture EventStorming y Design-Level EventStorming: [https://miro.com/app/board/uXjVHl1uCrg=/?share_link_id=456387536744](https://miro.com/app/board/uXjVHl1uCrg=/?share_link_id=456387536744)
 - Wireframe de la landing page: [https://www.figma.com/design/byMOHsD6I3IV3fdNwVPg3C/Tourmate-Landing-Page-Mockup?node-id=0-1&t=tADie7c5MlXe8uc4-1](https://www.figma.com/design/byMOHsD6I3IV3fdNwVPg3C/Tourmate-Landing-Page-Mockup?node-id=0-1&t=tADie7c5MlXe8uc4-1)
 - Mock-up de la landing page: [https://www.figma.com/design/GVX1ocXvc77A9A24OnWhom/Tourmate-Mockup?node-id=0-1&t=5e7BZiJAVQvdoPjv-1](https://www.figma.com/design/GVX1ocXvc77A9A24OnWhom/Tourmate-Mockup?node-id=0-1&t=5e7BZiJAVQvdoPjv-1)
@@ -37,7 +38,11 @@
 - Repositorio del Backend: https://github.com/axiom-daos/tourmate-platform
 - Despliegue de la landing page: https://axiom-daos.github.io/tourmate-landing/
 - Despliegue de la Web Application: https://tourmate-e66ff.web.app
+- Despliegue del Backend RESTful (Swagger UI): https://tourmate-platform.onrender.com/swagger-ui/index.html#
 - Tablero del Sprint Backlog 1: https://trello.com/b/gCKcMjVR/tourmate-sprint-1
+- Tablero del Sprint Backlog 2: https://trello.com/b/5MJg6UUc
+- Tablero del Sprint Backlog 3: https://trello.com/b/GFgdnufq/tourmate-sprint-3
+- Tablero del Sprint Backlog 4: https://trello.com/b/XQHgOelg/tourmate-sprint-4
 
 ### Anexo F. Herramientas utilizadas
 

@@ -99,6 +99,7 @@
 #### Sprint 1 – Landing Page y documentación del proyecto
 #### Sprint 2 – Web Application Frontend y Servicios Mock
 #### Sprint 3 – Backend RESTful, Arquitectura DDD y Validación Heurística
+#### Sprint 4 – IAM, Capas Anticorrupción (ACL), Eventos de Dominio y Reglas de Negocio
 
 ### Bibliografía
 ### Anexos
