@@ -1,4 +1,3 @@
-
 ### 5.4. Video About The Product
 
 A continuación se muestra el video About the Product. Subido en OneDrive.
