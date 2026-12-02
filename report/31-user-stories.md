@@ -1,47 +1,46 @@
-
 # Capítulo III: Requirements Specification
 
 ## 3.1. User Stories
 
-La presente sección consolida el conjunto completo de Epics, User Stories, 
-Landing Page Stories y Technical Stories que definen los requerimientos 
-funcionales del sistema Tourmate. Los requerimientos han sido identificados 
-a partir del análisis realizado en los capítulos previos, considerando los 
-hallazgos del Needfinding, las características de los segmentos objetivo, el 
-resultado del análisis competitivo y las brechas detectadas en las soluciones 
+La presente sección consolida el conjunto completo de Epics, User Stories,
+Landing Page Stories y Technical Stories que definen los requerimientos
+funcionales del sistema Tourmate. Los requerimientos han sido identificados
+a partir del análisis realizado en los capítulos previos, considerando los
+hallazgos del Needfinding, las características de los segmentos objetivo, el
+resultado del análisis competitivo y las brechas detectadas en las soluciones
 existentes del mercado.
 
-Para garantizar la coherencia del lenguaje a lo largo del documento, se 
-establecen dos términos clave del dominio. El término **tour** se refiere a 
-la configuración comercial del recorrido tal como es ofrecido por la agencia, 
-incluyendo su ruta, checkpoints, información asociada y participantes. El 
-término **expedición** se refiere a la instancia activa de un tour, es decir, 
-al recorrido en ejecución durante el cual se generan datos de ubicación, 
-telemetría e incidentes. Esta distinción se mantiene de forma consistente en 
+Para garantizar la coherencia del lenguaje a lo largo del documento, se
+establecen dos términos clave del dominio. El término **tour** se refiere a
+la configuración comercial del recorrido tal como es ofrecido por la agencia,
+incluyendo su ruta, checkpoints, información asociada y participantes. El
+término **expedición** se refiere a la instancia activa de un tour, es decir,
+al recorrido en ejecución durante el cual se generan datos de ubicación,
+telemetría e incidentes. Esta distinción se mantiene de forma consistente en
 todas las historias de la presente sección.
 
-El cuadro presentado a continuación incluye historias agrupadas en tres 
-categorías. La primera corresponde a las User Stories de la aplicación web y 
-móvil, organizadas en Epics funcionales que reflejan los cinco bounded 
-contexts del sistema: **Identity & Access**, **Tour Management**, 
-**Navigation & Exploration**, **Safety & Monitoring** y **Notification & 
-Profile**. Estas historias están redactadas desde la perspectiva de los roles 
-definidos en el dominio del problema: turista, administrador de agencia, guía 
-de tour y usuario registrado. La segunda categoría corresponde a las Landing 
-Page Stories, redactadas desde el rol visitante o subconjuntos por segmento 
-objetivo, que recogen los requerimientos del sitio web estático orientado a 
-comunicar la propuesta de valor de la plataforma. La tercera categoría 
-corresponde a las Technical Stories, redactadas desde el rol developer, que 
-documentan los requerimientos técnicos asociados a los endpoints del RESTful 
+El cuadro presentado a continuación incluye historias agrupadas en tres
+categorías. La primera corresponde a las User Stories de la aplicación web y
+móvil, organizadas en Epics funcionales que reflejan los cinco bounded
+contexts del sistema: **Identity & Access**, **Tour Management**,
+**Navigation & Exploration**, **Safety & Monitoring** y **Notification &
+Profile**. Estas historias están redactadas desde la perspectiva de los roles
+definidos en el dominio del problema: turista, administrador de agencia, guía
+de tour y usuario registrado. La segunda categoría corresponde a las Landing
+Page Stories, redactadas desde el rol visitante o subconjuntos por segmento
+objetivo, que recogen los requerimientos del sitio web estático orientado a
+comunicar la propuesta de valor de la plataforma. La tercera categoría
+corresponde a las Technical Stories, redactadas desde el rol developer, que
+documentan los requerimientos técnicos asociados a los endpoints del RESTful
 API que sustentan la operación del sistema.
 
-Cada historia incluye su descripción en formato estándar y un conjunto de 
-criterios de aceptación redactados siguiendo la estructura Gherkin 
-(Given-When-Then). Los criterios de aceptación se han redactado en tiempo 
-presente, tercera persona, sin referencia a detalles de interfaz de usuario, 
-garantizando que sean comprobables mediante pruebas funcionales. Las únicas 
-excepciones a esta estructura corresponden a reglas de negocio o restricciones 
-que no dependen de condiciones específicas, las cuales se declaran de forma 
+Cada historia incluye su descripción en formato estándar y un conjunto de
+criterios de aceptación redactados siguiendo la estructura Gherkin
+(Given-When-Then). Los criterios de aceptación se han redactado en tiempo
+presente, tercera persona, sin referencia a detalles de interfaz de usuario,
+garantizando que sean comprobables mediante pruebas funcionales. Las únicas
+excepciones a esta estructura corresponden a reglas de negocio o restricciones
+que no dependen de condiciones específicas, las cuales se declaran de forma
 directa cuando aplican.
 
 | Epic / Story ID | Título | Descripción | Criterios de Aceptación                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Relacionado con (Epic ID) |

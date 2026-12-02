@@ -1,115 +1,246 @@
 ## 4.7. Software Object-Oriented Design
 
-El diseño orientado a objetos de TourMate se fundamenta en los principios de **Domain-Driven Design (DDD)** y **Clean Architecture**, asegurando que el modelo de clases refleje con fidelidad las entidades, agregados e invariantes del negocio identificados durante la fase de análisis de dominio. La arquitectura desacopla la lógica del sistema en contextos delimitados (*Bounded Contexts*) independientes, los cuales interactúan entre sí mediante contratos estrictos, Value Objects inmutables e interfaces de comunicación limpias.
+El diseño orientado a objetos de TourMate se fundamenta en los principios de Domain-Driven Design (DDD), organizando el modelo de dominio en seis Bounded Contexts con responsabilidades específicas y un Shared Kernel que proporciona elementos reutilizables.
+
+El diseño táctico permite representar las reglas del negocio mediante agregados, entidades, Value Objects, enumeraciones y eventos de dominio, favoreciendo la cohesión interna y la separación de responsabilidades entre contextos.
 
 ### 4.7.1. Class Diagrams
 
-A continuación, se presenta la arquitectura de clases del ecosistema TourMate, iniciando con el diagrama general del sistema y profundizando posteriormente en cada uno de los *Bounded Contexts* que lo integran:
+Los diagramas de clases representan la estructura del dominio, sus atributos, operaciones principales y relaciones, considerando los siguientes patrones tácticos de DDD:
 
-#### Diagrama de Clases General de TourMate
+- **Aggregate:** conjunto de objetos de dominio relacionados que se administran como una unidad de consistencia.
+- **Aggregate Root:** entidad principal responsable de mantener las reglas e invariantes de un agregado.
+- **Entity:** objeto de dominio que posee una identidad propia.
+- **Value Object:** objeto definido por sus valores y no por una identidad propia.
+- **Enumeration:** conjunto de valores que representa estados o categorías del dominio.
+- **Domain Event:** acontecimiento relevante producido dentro del dominio.
 
-Este diagrama proporciona una visión integradora y holística de la arquitectura de clases del sistema, evidenciando las relaciones estructurales, asociaciones y dependencias entre los distintos contextos delimitados:
+Las relaciones entre diferentes Bounded Contexts se representan mediante referencias por identificadores, contratos de integración y eventos de dominio, evitando asociaciones estructurales directas entre sus entidades.
 
-![TourMate General Class Diagram](../assets/images/TourMate_ClassDiagram.png)
+#### Integración Táctica entre Bounded Contexts (IDs y Domain Events)
+
+El diagrama general presenta los principales elementos del dominio distribuidos en los seis Bounded Contexts y el Shared Kernel.
+
+Las flechas discontinuas representan dependencias lógicas y referencias entre contextos, mientras que las relaciones internas muestran la organización de sus respectivos modelos de dominio.
+
+Los límites de los agregados permiten identificar las entidades y Value Objects que participan en una misma unidad de consistencia.
+
+![TourMate General Class Diagram](../assets/images/New-ClassDiagram-General.png)
 
 ---
 
-#### 4.7.1.1. Bounded Context: Shared Kernel
+#### 4.7.1.1. Shared Kernel
 
-Agrupa los Value Objects transversales reutilizados a lo largo de todo el dominio de la aplicación para garantizar consistencia semántica, tipado fuerte y prevenir el uso de tipos primitivos dispersos (*Primitive Obsession*):
-- **Value Objects:** `Money` (encapsula monto decimal y moneda con operaciones aritméticas seguras), `Currency` (código ISO normalizado), `Coordinates` (latitud y longitud geográficas con métodos de cálculo de distancia haversine), e identificadores universales únicos (*UUID-based VOs*): `ActiveTourId`, `TourId`, `TourScheduleId`, `AgencyId` y `UserId`.
+El Shared Kernel contiene elementos reutilizables que permiten mantener la consistencia semántica y técnica entre los diferentes módulos del sistema.
 
-![Shared Class Diagram](../assets/images/TourMate_Shared_ClassDiagram.png)
+**Value Objects:**
+
+- `Money`: representa una cantidad monetaria asociada a una moneda.
+- `Currency`: representa la moneda utilizada en las operaciones económicas.
+- `Coordinates`: representa coordenadas geográficas y permite realizar operaciones relacionadas con distancias.
+
+**Abstract Class:**
+
+- `AbstractDomainAggregateRoot`: proporciona operaciones para registrar y administrar eventos de dominio de los agregados.
+
+La reutilización de estos elementos permite centralizar responsabilidades comunes y reducir la duplicación de código.
+
+![Shared Kernel Class Diagram](../assets/images/New-ClassDiagram-Shared.png)
 
 ---
 
-#### 4.7.1.2. Bounded Context: Identity and Access Management
+#### 4.7.1.2. Bounded Context: Identity and Access Management (IAM)
 
-Gestiona el registro, autenticación, control de sesiones y ciclo de vida de las cuentas de usuario y perfiles organizacionales de la plataforma:
-- **Aggregate Root:** `User` (administra email, hash de credenciales, estado de activación de cuenta y rol asignado).
-- **Aggregates y Entidades:** `TourGuide` (perfil profesional del guía turístico, idiomas y acreditaciones) y `Agency` (perfil empresarial, razón social, RUC/Tax ID y datos de contacto comercial).
-- **Value Objects:** `EmailAddress`, `Password`, `PersonName`, `PhoneNumber`, `ContactInfo`, `BusinessName`.
-- **Enumeraciones:** `Role` (`ADMIN`, `TOURIST`, `AGENCY_OWNER`, `TOUR_GUIDE`).
+Este contexto administra la identidad, autenticación, autorización y roles de los usuarios. Para efectos del reporte, se presenta junto con el módulo Profiles, encargado de gestionar la información personal.
 
-![Identity & Access Class Diagram](../assets/images/TourMate_IdentityAccess_ClassDiagram.png)
+**Aggregate Roots:**
 
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- `User`: administra las credenciales de acceso y los roles asociados al usuario.
+- `Profile`: administra la información personal, nombres y correo electrónico del usuario.
 
-![Identity & Access Class Diagram](../assets/images/iam_lucid.png)
+**Entities:**
+
+- `Role`: representa los roles disponibles dentro del sistema.
+
+**Value Objects:**
+
+- `PersonName`.
+- `EmailAddress`.
+- `UserId`.
+- `ProfileId`.
+
+**Enumerations:**
+
+- `Roles`: representa los roles de usuario, administrador, guía turístico y propietario de agencia.
+
+La relación entre Profile y User se establece mediante UserId, manteniendo la separación entre ambos módulos.
+
+Los demás contextos utilizan identificadores y contratos de integración para consultar la información de identidad requerida por sus operaciones.
+
+![Identity and Access Management Class Diagram](../assets/images/New-ClassDiagram-IdentityAccess.png)
 
 ---
 
 #### 4.7.1.3. Bounded Context: Tour Management
 
-Controla la creación, configuración, publicación y administración del catálogo de experiencias turísticas ofrecidas por las agencias:
-- **Aggregate Root:** `Tour` (encapsula título, descripción, nivel de dificultad, precio base, estado de visibilidad y la colección ordenada de paradas turísticas).
-- **Aggregates y Entidades:** `TourSchedule` (representa una fecha y hora programada de expedición, gestionando capacidad máxima de cupos y lista de turistas asignados), `Checkpoint` (parada intermedia con nombre, coordenadas de geolocalización y orden secuencial) y `Participant` (turista asignado con fecha de inscripción y estado).
-- **Value Objects:** `TourId`, `CheckpointId`, `TourDetails`, `DepartureDateTime`.
-- **Enumeraciones:** `TourStatus` (`DRAFT`, `PUBLISHED`, `UNAVAILABLE`) y `TourScheduleStatus` (`OPENED`, `CLOSED`).
+Este contexto administra la creación, configuración, publicación y programación de los tours ofrecidos por las agencias de turismo.
 
-![Tour Management Class Diagram](../assets/images/TourMate_TourManagement_ClassDiagram.png)
+**Aggregate Roots:**
 
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- `Tour`: administra la información general, características, estado y checkpoints del recorrido.
+- `TourSchedule`: administra las salidas programadas, capacidad y participantes asociados.
 
-![Tour Management Class Diagram](../assets/images/tour_management_lucid.png)
+**Entities:**
+
+- `Checkpoint`: representa un punto de control perteneciente al recorrido de un tour.
+- `Participant`: representa a un turista asociado a una salida programada.
+
+**Value Objects:**
+
+- `TourDetails`.
+- `DepartureDateTime`.
+- `AgencyId`.
+- `TourId`.
+- `UserId`.
+- `CheckpointId`.
+
+**Enumerations:**
+
+- `TourStatus`.
+- `TourScheduleStatus`.
+- `DifficultyLevel`.
+
+El agregado Tour contiene los checkpoints y detalles del recorrido, mientras que TourSchedule administra la programación y los participantes.
+
+Ambos agregados mantienen sus propias reglas de negocio y se relacionan mediante TourId, evitando dependencias estructurales innecesarias.
+
+![Tour Management Class Diagram](../assets/images/New-ClassDiagram-TourManagement.png)
 
 ---
 
 #### 4.7.1.4. Bounded Context: Tour Monitoring
 
-Gestiona la supervisión en tiempo real de las expediciones en curso, calculando el progreso del recorrido, verificando la presencia del grupo y registrando telemetría operativa:
-- **Aggregate Root:** `ActiveTour` (coordina la expedición activa en campo, registrando el guía asignado, tiempos de inicio/finalización, coordenadas actuales y estado operacional).
-- **Operaciones de Dominio:** `startTour()`, `updateLocation()`, `completeCheckpoint()`, `finishTour()`.
-- **Interacciones:** Se comunica con el contexto de navegación para recibir coordenadas GPS y con el contexto de seguridad para alertar anomalías, desvíos o retrasos críticos durante el recorrido.
+Este contexto administra la ejecución de las expediciones, el seguimiento de participantes, el progreso del recorrido y las situaciones de riesgo.
 
-![Tour Monitoring Class Diagram](../assets/images/Tourmate_TourMonitoring_ClassDiagram.png)
+**Aggregate Roots:**
 
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- `TourExecution`: administra el ciclo de vida de la expedición, su estado, nivel de riesgo, checkpoints, participantes y acontecimientos registrados durante el recorrido.
+- `ActiveTour`: representa una expedición activa y su información operativa.
+- `Participant`: administra la identificación de los participantes asociados a una salida programada.
 
-![Tour Monitoring Class Diagram](../assets/images/tour_monitoring_lucid.png)
+**Entities del agregado TourExecution:**
+
+- `Checkpoint`.
+- `ParticipantStatus`.
+- `Incident`.
+- `Alert`.
+- `TimelineEntry`.
+
+**Value Objects:**
+
+- `GeoLocation`: representa una ubicación geográfica.
+- `TimeWindow`: representa el intervalo temporal esperado para alcanzar un punto de control.
+
+**Enumerations:**
+
+- `TourStatus`.
+- `RiskLevel`.
+- `ParticipantAttendanceStatus`.
+
+TourExecution concentra las reglas relacionadas con el inicio, pausa, reanudación y finalización de las expediciones, manteniendo la consistencia de sus entidades internas.
+
+Los eventos de dominio permiten representar acontecimientos relevantes, como el inicio de una expedición, el registro de checkpoints, las alertas SOS y la finalización del recorrido.
+
+Las referencias hacia otros contextos se realizan mediante identificadores de tours, usuarios y perfiles.
+
+![Tour Monitoring Class Diagram](../assets/images/New-ClassDiagram-TourMonitoring.png)
 
 ---
 
 #### 4.7.1.5. Bounded Context: Safety and Incident Management
 
-Supervisa los signos vitales, alertas biométricas y la documentación formal de incidentes o emergencias médicas y mecánicas durante las expediciones:
-- **Aggregate Root:** `Incident` (registra el reporte formal de una eventualidad, usuario afectado, expedición asociada, coordenadas geográficas, fecha de ocurrencia y estado de resolución).
-- **Value Objects:** `IncidentId`, `Coordinates`.
-- **Enumeraciones:** `IncidentStatus` (`REPORTED`, `RESOLVED`).
-- **Lógica de Negocio:** Permite la detección automática de umbrales biométricos anómalos y el despacho inmediato de notificaciones de emergencia tanto a la agencia como a brigadas de socorro.
+Este contexto administra los incidentes, alertas de seguridad, registros de ubicación y telemetría asociados a las expediciones turísticas.
 
-![Safety & Incident Management Class Diagram](../assets/images/Tourmate_Safety_Incident_Management_ClassDiagram.png)
+**Aggregate Root:**
 
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- `Incident`: administra la información del incidente, su descripción, ubicación, usuario responsable, prioridad y estado de resolución.
 
-![Safety & Incident Management Class Diagram](../assets/images/safety_and_incident_lucid.png)
+**Enumerations:**
+
+- `IncidentStatus`.
+- `IncidentSeverity`.
+- `AlertType`.
+- `AlertStatus`.
+
+**Persistence Entities:**
+
+- `LocationReportJpaEntity`: almacena los registros de ubicación.
+- `SafetyAlertJpaEntity`: almacena las alertas de seguridad.
+- `TelemetryRecordJpaEntity`: almacena los registros de telemetría.
+- `WearableRecordJpaEntity`: almacena información relacionada con los dispositivos wearables.
+
+El agregado Incident concentra las reglas correspondientes al registro, seguimiento y resolución de incidentes.
+
+Las entidades JPA se presentan separadamente debido a su responsabilidad dentro de la infraestructura de persistencia y no se consideran automáticamente entidades del modelo de dominio.
+
+La identificación de las expediciones y usuarios asociados se realiza mediante sus respectivos identificadores.
+
+![Safety and Incident Management Class Diagram](../assets/images/New-ClassDiagram-SafetyIncident.png)
 
 ---
 
 #### 4.7.1.6. Bounded Context: Feedback and Tour Reviews
 
-Administra las valoraciones cuantitativas y reseñas cualitativas generadas por los turistas al finalizar un tour, fortaleciendo la reputación del servicio:
-- **Aggregate Root:** `Review` (encapsula el tour calificado, turista autor, puntuación global y fecha de emisión).
-- **Entidades asociadas:** `Comment` (texto detallado con validación de contenido y moderación).
-- **Value Objects:** `Rating` (valor numérico tipado de 0 a 5 estrellas con validación de rango).
+Este contexto administra las reseñas, comentarios y valoraciones realizadas por los turistas sobre las experiencias turísticas.
 
-![Feedback & Tour Reviews Class Diagram](../assets/images/Tourmate_FeedbackTourReview_ClassDiagram.png)
+**Aggregate Root:**
 
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- `Review`: administra la calificación de un tour, el usuario responsable y la fecha de creación de la reseña.
 
-![Feedback & Tour Reviews Class Diagram](../assets/images/feedback_and_tour_review_lucid.png)
+**Entity:**
+
+- `Comment`: administra el contenido textual asociado a una reseña, manteniendo su propia identidad.
+
+**Value Objects y modelos de consulta:**
+
+- `Rating`: encapsula la calificación numérica y garantiza que se encuentre dentro del rango de 0 a 5 estrellas.
+- `TourReviewStatistics`: representa las estadísticas de valoración de un tour, incluyendo la cantidad de reseñas, promedio y distribución de calificaciones.
+
+Review y Comment se mantienen como modelos independientes y se relacionan mediante reviewId, sin incorporar una colección de comentarios dentro del agregado Review.
+
+Las referencias a los usuarios y tours utilizan identificadores de tipo Long.
+
+Las reglas de negocio consideran la publicación de una reseña por usuario y tour, así como la validación de que el turista haya asistido a una expedición finalizada.
+
+![Feedback and Tour Reviews Class Diagram](../assets/images/New-ClassDiagram-FeedbackReviews.png)
 
 ---
 
 #### 4.7.1.7. Bounded Context: Subscriptions and Payment Management
 
-Gestiona los planes comerciales de suscripción y el procesamiento de transacciones financieras para las agencias y usuarios de la plataforma TourMate:
-- **Aggregate Roots:** `Subscription` (controla la vigencia del servicio, plan contratado y estado de renovación), `Plan` (define nombre del plan comercial, precio recurrente y características operativas incluidas como `Feature`), y `Payment` (procesa la orden de cobro, monto, pasarela de pago y estado de la transacción).
-- **Value Objects:** `SubscriptionId`, `PlanId`, `PaymentId`, `Feature`, `Money`.
-- **Enumeraciones:** `SubscriptionStatus` (`ACTIVE`, `CANCELLED`) y `PaymentStatus` (`REQUESTED`, `PROCESSED`, `REJECTED`).
+Este contexto administra los planes comerciales, suscripciones y pagos realizados por las agencias de turismo.
 
-![Subscriptions & Payment Class Diagram](../assets/images/subscription-classDiagram.png)
+**Aggregate Roots:**
 
-El siguiente diagrama de clases muestra el modelo interno, sin relaciones con otros *bounded contexts*.
+- `Plan`: administra las características, condiciones y precios de los planes comerciales.
+- `Subscription`: administra el plan contratado, su vigencia y estado.
+- `Payment`: administra la información económica y el estado de las transacciones.
 
-![Subscriptions & Payment Class Diagram](../assets/images/subscriptions_lucid.png)
+**Value Object compartido:**
+
+- `Money`: representa el monto y moneda utilizados en las operaciones comerciales.
+
+**Enumerations:**
+
+- `SubscriptionStatus`.
+- `PaymentStatus`.
+
+**Domain Event:**
+
+- `PaymentCompletedEvent`: representa la confirmación de un pago y permite ejecutar las acciones correspondientes dentro del proceso de suscripción.
+
+Cada agregado mantiene sus propias responsabilidades e invariantes de negocio. Las referencias entre planes, suscripciones, pagos y agencias se realizan mediante identificadores.
+
+La comunicación con otros contextos mediante contratos de integración permite consultar información necesaria para las reglas comerciales sin acoplar directamente sus modelos de dominio.
+
+![Subscriptions and Payment Management Class Diagram](../assets/images/New-ClassDiagram-Subscriptions.png)

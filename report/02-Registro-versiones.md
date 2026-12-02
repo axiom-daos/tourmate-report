@@ -18,3 +18,8 @@
 |   3.0   | 10/11/2026 | Huingo Tello, Frank Anthony         | Bounded Context Subscriptions & Payments con CQRS, video About-the-Product y Student Outcome AV2 |
 |   3.0   | 10/11/2026 | Molina Vasquez, Manuel Alejandro    | Bounded Context Safety & Incidents, endpoints REST y análisis de métricas de calidad  |
 |   3.0   | 10/11/2026 | Carrillo Acho, Matias Renato        | Bounded Context Tour Management, Docker Compose (`compose.yaml`) y Sprint Review 3    |
+|   4.0   | 28/11/2026 | Verastigue Martinez, Giancarlo Jose | Actualización del Bounded Context Active Tours & Profiles (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+|   4.0   | 28/11/2026 | Quispe Palomino, Tony Jhunior       | Actualización del Bounded Context Feedback & Reviews (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+|   4.0   | 28/11/2026 | Huingo Tello, Frank Anthony         | Actualización del Bounded Context Subscriptions & Payments (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+|   4.0   | 28/11/2026 | Molina Vasquez, Manuel Alejandro    | Actualización del Bounded Context Safety & Incidents (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+|   4.0   | 28/11/2026 | Carrillo Acho, Matias Renato        | Mejora de Landing Page, actualización del Bounded Context Tour Management (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
