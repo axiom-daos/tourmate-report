@@ -18,8 +18,8 @@
 |   3.0   | 10/11/2026 | Huingo Tello, Frank Anthony         | Bounded Context Subscriptions & Payments con CQRS, video About-the-Product y Student Outcome AV2 |
 |   3.0   | 10/11/2026 | Molina Vasquez, Manuel Alejandro    | Bounded Context Safety & Incidents, endpoints REST y análisis de métricas de calidad  |
 |   3.0   | 10/11/2026 | Carrillo Acho, Matias Renato        | Bounded Context Tour Management, Docker Compose (`compose.yaml`) y Sprint Review 3    |
-|   4.0   | 28/11/2026 | Verastigue Martinez, Giancarlo Jose | Actualización del Bounded Context Active Tours & Profiles (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
-|   4.0   | 28/11/2026 | Quispe Palomino, Tony Jhunior       | Actualización del Bounded Context Feedback & Reviews (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
-|   4.0   | 28/11/2026 | Huingo Tello, Frank Anthony         | Actualización del Bounded Context Subscriptions & Payments (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
-|   4.0   | 28/11/2026 | Molina Vasquez, Manuel Alejandro    | Actualización del Bounded Context Safety & Incidents (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
-|   4.0   | 28/11/2026 | Carrillo Acho, Matias Renato        | Mejora de Landing Page, actualización del Bounded Context Tour Management (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+|   4.0   | 01/12/2026 | Verastigue Martinez, Giancarlo Jose | IAM (JWT, roles y reset password), ACLs de Profiles, eventos de Tour Monitoring, despliegue Render/Firebase y Sprint Review 4 |
+|   4.0   | 01/12/2026 | Quispe Palomino, Tony Jhunior       | ACL `ReviewEligibilityService`, estadísticas y pruebas unitarias en Feedback & Reviews, diagramas Capítulo IV y validation interviews |
+|   4.0   | 01/12/2026 | Huingo Tello, Frank Anthony         | ACL TourManagement–Subscriptions, `PaymentCompletedEvent`, pruebas unitarias, Sprint Backlog 4 (informe y Trello), conclusiones y Student Outcome TB2 |
+|   4.0   | 01/12/2026 | Molina Vasquez, Manuel Alejandro    | Políticas RBAC en Safety & Incidents, ciclo de alertas, eventos de incidentes, exportación CSV, validation interviews y conclusiones |
+|   4.0   | 01/12/2026 | Carrillo Acho, Matias Renato        | ACL `ExternalIamService`, eventos de Tour Management con cascada de horarios, participantes/checkpoints, registro de versiones y collaboration insights |
