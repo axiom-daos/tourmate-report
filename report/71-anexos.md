@@ -6,7 +6,7 @@
 
 - Exposición AV1: https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDffa4P9uW3SqlkTMvmZIkDAdNuNWS0YpS-94osKLniRPY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gXbFhx
 - Exposición TB1: https://upcedupe-my.sharepoint.com/:v:/g/personal/u202419483_upc_edu_pe/IQDffa4P9uW3SqlkTMvmZIkDAdNuNWS0YpS-94osKLniRPY
-- Exposición AV2 / TB2: **[PENDIENTE — FALTA ENLACE DE EXPOSICIÓN]**
+- Exposición AV2 / TB2: [https://www.youtube.com/watch?v=HWLl4mqaUAk](https://www.youtube.com/watch?v=HWLl4mqaUAk) — https://www.youtube.com/watch?v=HWLl4mqaUAk
 
 <div style="page-break-before: always;"></div>
 
