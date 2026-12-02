@@ -1133,9 +1133,10 @@ A continuación se detalla la matriz de liderazgo y colaboración (LACX) para el
 
 El objetivo principal del cuarto Sprint es completar la seguridad basada en identidad (IAM), la integración desacoplada entre los distintos *Bounded Contexts* mediante capas anticorrupción (ACL) y eventos de dominio reactivos, y las reglas de negocio avanzadas junto con su cobertura de pruebas unitarias. Las *User Stories* y *Technical Stories* planificadas del Product Backlog se desglosan en tareas de ingeniería (`TS-Ixx.x` para IAM/Seguridad, `TS-Bxx.x` para Backend/ACLs/Eventos y `TS-Fxx.x` para Frontend/Guards/Tests) asignadas equitativamente a los cinco integrantes del equipo.
 
-**Trello link:** `[Pendiente de creación e inserción de enlace del tablero Trello del Sprint 4 por el equipo]`
+**Trello link:** [https://trello.com/b/XQHgOelg/tourmate-sprint-4](https://trello.com/b/XQHgOelg/tourmate-sprint-4)
 
-*(Espacio asignado para la inserción de la captura panorámica del Sprint Backlog 4 en Trello: `s4-sprint-backlog.png`)*
+![Sprint Backlog 4](../assets/images/s4-sprint-backlog.jpg)
+*Figura 5.37. Vista panorámica del Sprint Backlog 4 en Trello reflejando las 36 tareas completadas en Done y flujo Scrum.*
 
 | User Story Id | User Story Title | Work-Item / Task Id | Work-Item / Task Title | Description | Estimation (Hours) | Assigned To | Status |
 | --- | --- | --- | --- | --- | :---: | --- | :---: |
@@ -1333,7 +1334,7 @@ La documentación interactiva OpenAPI 3.1 de `tourmate-platform` fue actualizada
 | **Feedback & Reviews** | `Comments` | `/api/v1/comments` | `GET`, `GET /{commentId}`, `POST`, `PUT /{commentId}`, `DELETE /{commentId}` |
 
 ![Endpoints de Profiles, Safety Monitoring Summary, Tourist Monitoring y Safety Monitoring en Swagger UI](../assets/images/web-services-swagger-2.png)
-*Figura 5.37. Documentación interactiva OpenAPI 3.1 en producción mostrando los nuevos endpoints de Profiles, Safety Monitoring Summary, Tourist Monitoring y Safety Monitoring.*
+*Figura 5.38. Documentación interactiva OpenAPI 3.1 en producción mostrando los nuevos endpoints de Profiles, Safety Monitoring Summary, Tourist Monitoring y Safety Monitoring.*
 
 *(Espacio asignado para capturas complementarias de Swagger UI de `Tour Executions`, `Subscriptions`, `Payments`, `Reviews` y `Users` si el equipo desea anexar vistas adicionales)*
 
@@ -1378,10 +1379,10 @@ La aplicación web interactiva (Frontend desarrollado en Angular 22) fue actuali
 2.  **Deploy:** Se ejecutó el comando `firebase deploy --only hosting` para publicar los 69 archivos de la nueva versión en los servidores de Firebase Hosting.
 
 ![Compilación de Producción en Angular CLI](../assets/images/web-build-3.png)
-*Figura 5.38. Compilación y optimización de producción de la Web Application Sprint 4 mediante Angular CLI.*
+*Figura 5.39. Compilación y optimización de producción de la Web Application Sprint 4 mediante Angular CLI.*
 
 ![Despliegue en Firebase Hosting](../assets/images/web-deploy-3.png)
-*Figura 5.39. Despliegue exitoso del frontend Sprint 4 en los servidores de Firebase Hosting (`tourmate-e66ff`).*
+*Figura 5.40. Despliegue exitoso del frontend Sprint 4 en los servidores de Firebase Hosting (`tourmate-e66ff`).*
 
 *(Espacio asignado para captura actualizada de la interfaz Web Application Sprint 4 en producción)*
 
@@ -1395,7 +1396,7 @@ El backend RESTful desarrollado en Spring Boot 4.1.1 con Java 27 y base de datos
 2. Render ejecutó el empaquetado Maven y levantó el servicio en `https://tourmate-platform.onrender.com`, verificándose en los logs el arranque de `ApplicationReadyEventHandler` y la disponibilidad de SpringDoc OpenAPI (`/v3/api-docs` y `/swagger-ui.html`).
 
 ![Despliegue y Build Exitoso del Web Service en Sprint 4](../assets/images/render-deploy-2.png)
-*Figura 5.40. Log de construcción y despliegue exitoso (`Deploy succeeded | Live`) del servicio backend en Render durante el Sprint 4.*
+*Figura 5.41. Log de construcción y despliegue exitoso (`Deploy succeeded | Live`) del servicio backend en Render durante el Sprint 4.*
 
 URL: [https://tourmate-platform.onrender.com/swagger-ui/index.html#](https://tourmate-platform.onrender.com/swagger-ui/index.html#)
 
@@ -1408,16 +1409,16 @@ Durante el Sprint 4, el equipo mantuvo una participación activa y coordinada a 
 El desarrollo de la aplicación web en Angular reflejó un ritmo sostenido de trabajo (76 commits y 2 Pull Requests fusionados en la ventana del 24 de noviembre al 1 de diciembre de 2026) para integrar IAM, guards por rol, gestión de participantes/checkpoints, monitoreo en vivo y pruebas unitarias. Las gráficas de *Pulse* y *Contributors* evidencian la participación de los cinco integrantes del equipo integrando sus ramas hacia `develop`.
 
 ![Métricas de Actividad - Web Application Sprint 4](../assets/images/web-sprint4-1.png)
-*Figura 5.41. Frecuencia y ritmo de contribuciones (*Pulse*) en la aplicación web durante el Sprint 4.*
+*Figura 5.42. Frecuencia y ritmo de contribuciones (*Pulse*) en la aplicación web durante el Sprint 4.*
 
 ![Contribuciones por Desarrollador - Web Application Sprint 4](../assets/images/web-sprint4-2.png)
-*Figura 5.42. Distribución de commits y aportes de código por integrante en el frontend durante el Sprint 4.*
+*Figura 5.43. Distribución de commits y aportes de código por integrante en el frontend durante el Sprint 4.*
 
 ##### 2. Repositorio Backend (`tourmate-platform`)
 El repositorio del Web Service en Spring Boot concentró la mayor actividad técnica del Sprint 4 (89 commits en `main` y 111 commits en todas las ramas entre el 24 de noviembre y el 1 de diciembre de 2026). Los picos de contribución reflejan la implementación transversal de IAM, capas anticorrupción (ACL), eventos de dominio, reglas de negocio y suites de pruebas unitarias por parte de los cinco integrantes, culminando con el despliegue verificado en Render.
 
 ![Métricas de Actividad - Web Service Sprint 4](../assets/images/back-sprint4-1.png)
-*Figura 5.43. Frecuencia de commits y resumen de actividad (*Pulse*) en la API RESTful durante el Sprint 4.*
+*Figura 5.44. Frecuencia de commits y resumen de actividad (*Pulse*) en la API RESTful durante el Sprint 4.*
 
 ![Contribuciones por Desarrollador - Web Service Sprint 4](../assets/images/back-sprint4-2.png)
-*Figura 5.44. Registro de aportes y líneas de código por desarrollador en el backend durante el Sprint 4.*
+*Figura 5.45. Registro de aportes y líneas de código por desarrollador en el backend durante el Sprint 4.*
