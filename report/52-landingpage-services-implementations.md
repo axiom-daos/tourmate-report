@@ -1273,7 +1273,10 @@ Se verificaron en tiempo de ejecución las integraciones transversales implement
     *   `TourExecutionEventHandler` procesando mediante `@TransactionalEventListener(AFTER_COMMIT)` los eventos `TourStarted`, `CheckpointReached`, `IncidentReported`, `IncidentResolved`, `RiskLevelChanged`, `SosTriggered`, `TourPaused`, `TourResumed`, `TourCompleted` y `TourAborted`.
     *   `IncidentRepositoryAdapter` despachando eventos de dominio vía `DomainEventPublisher.publishAndClearEvents`.
 
-*(Espacio asignado para la incorporación de capturas de ejecución en Postman / Swagger UI / logs de eventos en Render y tablas PostgreSQL del Sprint 4)*
+> **[PENDIENTE — FALTAN CAPTURAS BACKEND]: Colocar aquí capturas de ejecución real de Sprint 4:**
+> 1. Autenticación IAM (`POST /api/v1/tokens` en Postman/Swagger devolviendo JWT + petición autenticada con Bearer Token).
+> 2. Ejecución de ACL / Eventos de Dominio (ej. confirmación de pago / cambio de plan o logs en Render de `PaymentCompletedEventHandler`, `TourDeletedEventHandler` o `TourExecutionEventHandler`).
+> 3. *(Opcional)* Tablas actualizadas en PostgreSQL (`profiles`, `tour_executions`, `participants`).
 
 ##### 2. Evidencia de Ejecución de la Web Application (Frontend Angular 22)
 
@@ -1283,7 +1286,12 @@ La aplicación web desplegada en Firebase Hosting (`https://tourmate-e66ff.web.a
 *   **Control de Acceso por Rol (`Guards`):** Restricción de rutas administrativas y financieras mediante `monitoringRoleGuard`, `subscriptionRoleGuard` y el contexto `safety-role`.
 *   **Reglas de Negocio Integradas:** Asignación de participantes y gestión de checkpoints en `Tour Management`, seguimiento en vivo para guías (`/guides/me/current-tour`) y turistas (`/tourists/me/tour-progress`), cambio de plan con validación de cuota en `Subscriptions`, y estadísticas de reseñas con validación de elegibilidad en `Feedback & Reviews`.
 
-*(Espacio asignado para la incorporación de capturas de pantalla de la Web Application en producción durante el Sprint 4)*
+> **[PENDIENTE — FALTAN CAPTURAS WEB APP SPRINT 4]: Colocar aquí capturas de `https://tourmate-e66ff.web.app` mostrando:**
+> 1. Pantalla de inicio de sesión / registro / reset password (IAM).
+> 2. Gestión de Tours, Checkpoints y Participantes.
+> 3. Monitoreo en vivo (`Guide Current Tour` / `Admin Monitoring Dashboard`).
+> 4. Suscripciones como `ROLE_AGENCY_OWNER` (`maria.huaman@tourmate.pe`).
+> 5. Safety Dashboard y/o Reseñas con estadísticas por rol.
 
 ##### 3. Evidencia de Pruebas Unitarias Automatizadas (JUnit 5 & Jasmine/Karma)
 
@@ -1292,11 +1300,11 @@ Para garantizar la confiabilidad de las reglas de negocio, ACLs y manejadores de
 *   **Backend (`tourmate-platform` - JUnit 5 & Mockito):** 23 clases de prueba que cubren `IAM` (`UserCommandServiceImplTest`), `Profiles` (`ProfileCommandServiceImplTest`, `ProfileTest`, `ProfilesControllerTest`), `Subscriptions & Payments` (`SubscriptionsContextFacadeImplTest`, `SubscriptionCommandServiceImplTest`, `PaymentCompletedEventHandlerTest`, `PaymentTest`, `SubscriptionPlansSeederTest`), `Tour Monitoring` (`TourExecutionCommandServiceImplTest`, `TourExecutionTest`, `TourExecutionsControllerTest`) y `Feedback & Reviews` (`ReviewEligibilityServiceImplTest`, `ReviewCommandServiceImplTest`, `CommentCommandServiceImplTest`, `ReviewActorResolverTest`, `ReviewsControllerTest`, `CommentsControllerTest`, entre otras).
 *   **Frontend (`tourmate-web-application` - Jasmine/Karma):** Pruebas unitarias para recarga reactiva de sesión IAM, checkout, cambio de plan y cancelación en `subscription.store.spec.ts`, validación de acceso por rol en `subscription-role.guard.spec.ts`, y lógica de autenticación/estadísticas en `feedback-and-tour-reviews`.
 
-*(Espacio asignado para la incorporación de capturas de ejecución exitosa de `mvn test` y `ng test`)*
+> **[PENDIENTE — FALTAN CAPTURAS DE PRUEBAS UNITARIAS]: Colocar aquí capturas de ejecución en verde de `mvn test` (`tourmate-platform` — JUnit 5) y `ng test` (`tourmate-web-application` — Jasmine/Karma).**
 
 ##### 4. Video de Demostración y Ejecución del Sprint 4
 
-**Sprint 4 Live Demonstration Video:** `[Pendiente de inserción de enlace por el equipo - OneDrive / SharePoint]`
+> **[PENDIENTE — FALTA ENLACE DE VIDEO]: `Sprint 4 Live Demonstration Video` (OneDrive / SharePoint).**
 
 ---
 
@@ -1335,7 +1343,7 @@ La documentación interactiva OpenAPI 3.1 de `tourmate-platform` fue actualizada
 ![Endpoints de Profiles, Safety Monitoring Summary, Tourist Monitoring y Safety Monitoring en Swagger UI](../assets/images/web-services-swagger-2.png)
 *Figura 5.38. Documentación interactiva OpenAPI 3.1 en producción mostrando los nuevos endpoints de Profiles, Safety Monitoring Summary, Tourist Monitoring y Safety Monitoring.*
 
-*(Espacio asignado para capturas complementarias de Swagger UI de `Tour Executions`, `Subscriptions`, `Payments`, `Reviews` y `Users` si el equipo desea anexar vistas adicionales)*
+> **[PENDIENTE — FALTAN CAPTURAS COMPLEMENTARIAS DE SWAGGER UI]: Agregar capturas de los endpoints de `Tour Executions` / `Guide Monitoring`, `Users` (`reset-password`), `Subscriptions` (`plan-changes`), `Payments` (`confirmations`) y `Reviews` (`statistics`).**
 
 ---
 
@@ -1383,7 +1391,7 @@ La aplicación web interactiva (Frontend desarrollado en Angular 22) fue actuali
 ![Despliegue en Firebase Hosting](../assets/images/web-deploy-3.png)
 *Figura 5.40. Despliegue exitoso del frontend Sprint 4 en los servidores de Firebase Hosting (`tourmate-e66ff`).*
 
-*(Espacio asignado para captura actualizada de la interfaz Web Application Sprint 4 en producción)*
+> **[PENDIENTE — FALTA CAPTURA WEB APP DESPLEGADA]: Colocar aquí la captura actualizada de la interfaz principal de la Web Application Sprint 4 en producción (`https://tourmate-e66ff.web.app/home`).**
 
 URL: [https://tourmate-e66ff.web.app/home](https://tourmate-e66ff.web.app/home)
 
