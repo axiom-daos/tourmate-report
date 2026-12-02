@@ -852,7 +852,7 @@ La Landing Page institucional (`tourmate-landing`) fue validada en producción, 
 *   **Sección About-the-Product:** Despliegue interactivo del modal de video demostrativo y enlaces directos hacia el catálogo comercial de planes.
 *   **Internacionalización (i18n):** Conmutación instantánea de textos entre español e inglés sin recarga de página.
 
-*(Espacio asignado para la incorporación de capturas de ejecución funcional de la Landing Page en producción)*
+Las capturas de ejecución en producción de las secciones integradas *About the Product* y *About the Team* se muestran en la sección *5.2.3.7 Software Deployment Evidence for Sprint Review* (Figuras 5.23 y 5.24).
 
 ##### 2. Evidencia de Ejecución de la Web Application (Frontend)
 La aplicación web interactiva desarrollada en Angular 19 (`tourmate-web-application`) fue ejecutada en el entorno de pruebas y producción (Firebase Hosting), interactuando con los contratos de datos de la API:
@@ -911,8 +911,7 @@ Para certificar el correcto funcionamiento de la arquitectura backend bajo DDD y
 ##### 4. Video de Demostración y Ejecución del Sprint 3
 Siguiendo los lineamientos de evaluación del Sprint Review, se estableció el registro audiovisual técnico demostrando la operatividad integrada de los tres productos (Landing Page, Web Application y Backend RESTful con PostgreSQL):
 
-**Sprint 3 Live Demonstration Video:** `[Pendiente de inserción de enlace por el equipo - OneDrive / SharePoint]`  
-*(Nota: El equipo insertará aquí el enlace definitivo de la grabación del Sprint 3 una vez completada la demostración técnica).*
+**Sprint 3 Live Demonstration Video:** [TourMate – About the Product (OneDrive)](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202323010_upc_edu_pe/IQAPtJVrqwuGTZCCC9fHlhMBARrVqF87HanSRUyzDOXRLus?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=IhZXfd) — https://upcedupe-my.sharepoint.com/:v:/g/personal/u202323010_upc_edu_pe/IQAPtJVrqwuGTZCCC9fHlhMBARrVqF87HanSRUyzDOXRLus?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=IhZXfd
 
 ---
 
