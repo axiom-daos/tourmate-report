@@ -1104,4 +1104,130 @@ El repositorio del Web Service en Spring Boot registró la mayor densidad de act
 #### *5.2.4.5. Execution Evidence for Sprint Review.*
 #### *5.2.4.6. Services Documentation Evidence for Sprint Review.*
 #### *5.2.4.7. Software Deployment Evidence for Sprint Review.*
+Durante este cuarto Sprint, el desarrollo del proyecto se enfocó principalmente en completar los endpoints CRUD pendientes y fortalecer la lógica de negocio implementada en el Web Service. En esta etapa, se buscó consolidar las funcionalidades desarrolladas previamente, incorporando las validaciones y reglas necesarias para garantizar un correcto funcionamiento de los procesos del sistema. Asimismo, se realizaron ajustes y mejoras sobre los diferentes módulos para asegurar la correcta integración entre las operaciones CRUD y la lógica de negocio. A continuación, se detallan las actividades realizadas, los endpoints implementados y las principales reglas de negocio incorporadas durante el desarrollo de este Sprint.
+
+##### Tabla Resumen de Despliegue de la Plataforma TourMate
+
+A fin de facilitar la evaluación de los entregables y garantizar el acceso directo a los servicios en producción, se consolida la siguiente matriz con las URLs públicas de despliegue y repositorios asociados:
+
+| Componente | Entorno / Plataforma | URL de Producción | Repositorio GitHub | Estado |
+| :--- | :--- | :--- | :--- | :---: |
+| **Landing Page** | GitHub Pages / Hosting | https://axiom-daos.github.io/tourmate-landing/ | [axiom-daos/tourmate-landing](https://github.com/axiom-daos/tourmate-landing) — https://github.com/axiom-daos/tourmate-landing | *Desplegado* |
+| **Frontend Web Application** | Firebase Hosting / Cloud | https://tourmate-e66ff.web.app/home | [axiom-daos/tourmate-web-application](https://github.com/axiom-daos/tourmate-web-application) — https://github.com/axiom-daos/tourmate-web-application | *Desplegado* |
+| **Backend RESTful API & Swagger UI** | Render Cloud Services | https://tourmate-platform.onrender.com/swagger-ui/index.html# | [axiom-daos/tourmate-platform](https://github.com/axiom-daos/tourmate-platform) — https://github.com/axiom-daos/tourmate-platform | *Desplegado* |
+
+##### Credenciales de Acceso para Evaluación (Cuentas Demo)
+
+A continuación, se proporcionan las cuentas de demostración configuradas para la evaluación de los diferentes roles del sistema, tanto en el consumo directo de la API RESTful (a través de Swagger UI) como en la interacción de las interfaces de usuario:
+
+| Rol de Usuario | Entorno de Aplicación | Usuario / Correo Electrónico | Contraseña de Prueba | Alcance y Flujo de Evaluación |
+| :--- | :--- | :--- | :--- | :--- |
+| **Administrador del Sistema (`ROLE_ADMIN`)** | Frontend Web & Backend API | `demo.admin@tourmate.pe` | `SecurePass123!` | Acceso a métricas globales, catálogos y auditoría transversal del sistema. |
+| **Dueño de Agencia (`ROLE_AGENCY_OWNER`)** | Frontend Web & Backend API | `demo.agency@tourmate.pe` | `SecurePass123!` | Gestión completa de suscripciones, planes comerciales y catálogo de tours. |
+| **Guía de Expedición (`ROLE_TOUR_GUIDE`)** | Frontend Web & Backend API | `demo.guide@tourmate.pe` | `SecurePass123!` | Monitoreo en tiempo real de expediciones, telemetría y alertas de incidentes. |
+| **Turista / Cliente (`ROLE_USER`)** | Frontend Web & Backend API | `demo.tourist@tourmate.pe` | `SecurePass123!` | Exploración paramétrica de tours, checkout simulado y registro de reseñas. |
+
+##### Detalle de Despliegue por Componente:
+
+#### 1. Landing Page (GitHub Pages)
+Nuestra Landing Page ya se encontraba configurada y desplegada en GitHub Pages desde el primer sprint. Para esta cuarta iteración, los trabajos se centraron en aplicar las mejoras recomendadas por el docente y en la integración de los videos promocionales y explicativos: *"About the Product"* y *"About the Team"*.
+
+**Proceso de Despliegue:**
+Dado que la integración continua (CI/CD) ya estaba configurada nativamente con el repositorio, no fue necesario realizar configuraciones adicionales en la nube. El despliegue de esta nueva versión fue completamente automático:
+1.  Se integraron los cambios y nuevos recursos multimedia en la rama de desarrollo.
+2.  Se realizó el *Merge* hacia la rama `main`.
+3.  GitHub Actions detectó los cambios y disparó automáticamente el *build* y despliegue del sitio estático.
+
+![Despliegue de Landing Page con GitHub Actions](../assets/images/landing-deploy-3.png)
+*Figura 5.22. Flujo de despliegue automatizado de la Landing Page mediante GitHub Actions.*
+
+![Sección About the Product en Landing Page](../assets/images/landing-ap.png)
+*Figura 5.23. Sección integrada About the Product en la Landing Page con reproductor de video.*
+
+![Sección About the Team en Landing Page](../assets/images/landing-at.png)
+*Figura 5.24. Sección integrada About the Team en la Landing Page con perfil del equipo.*
+
+URL: [https://axiom-daos.github.io/tourmate-landing/](https://axiom-daos.github.io/tourmate-landing/)
+
+#### 2. Web Application - Frontend (Firebase Hosting)
+La aplicación web interactiva (Frontend desarrollado en Angular) ya contaba con su infraestructura configurada en Firebase Hosting desde el Sprint 2. En este ciclo, se implementó la lógica de negocio restante y se aplicaron mejoras de usabilidad (UI/UX) basadas en el feedback del docente.
+
+**Proceso de Despliegue:**
+Al tratarse de una actualización sobre un servicio ya aprovisionado, el despliegue consistió en la compilación local optimizada y la subida de los nuevos artefactos mediante la interfaz de línea de comandos (CLI) de Firebase:
+1.  **Build:** Se compiló el proyecto para producción ejecutando `ng build`, generando los archivos estáticos optimizados en la carpeta `dist`.
+2.  **Deploy:** Se ejecutó el comando `firebase deploy --only hosting` para subir la nueva versión a los servidores de Google.
+
+![Compilación de Producción en Angular CLI](../assets/images/web-build-3.png)
+*Figura 5.25. Compilación y optimización de producción de la Web Application mediante Angular CLI.*
+
+![Despliegue en Firebase Hosting](../assets/images/web-deploy-3.png)
+*Figura 5.26. Despliegue exitoso del frontend distribuido en los servidores de Firebase Hosting.*
+
+![Interfaz de Web Application Desplegada](../assets/images/web-sprint3.png)
+*Figura 5.27. Interfaz funcional de la Web Application desplegada en producción sobre Firebase Hosting.*
+
+URL: [https://tourmate-e66ff.web.app/home](https://tourmate-e66ff.web.app/home)
+
+
+#### 3. Web Services y Base de Datos (Render)
+Para el despliegue del backend real y la base de datos relacional de TourMate se utilizó la plataforma en la nube **Render**, aprovisionando tanto la instancia de PostgreSQL como el servicio web RESTful desarrollado en Spring Boot 3 con Java 21.
+
+**Paso 1: Despliegue de la Base de Datos (PostgreSQL)**
+1. En el dashboard de Render se creó un nuevo servicio seleccionando **New > PostgreSQL** dentro del proyecto TourMate.
+2. Se asignó como nombre de base de datos `tour_mate` y un usuario administrador, seleccionando la región de Oregon con PostgreSQL versión 16.
+3. Una vez aprovisionada la instancia, Render generó la cadena de conexión interna (`Internal Database URL`) con soporte SSL activo (`sslmode=require`), utilizada para enlazar el backend de forma segura y sin exponer credenciales en la red pública.
+
+![Instancia de Base de Datos PostgreSQL en Render](../assets/images/tourmate-db-render.png)
+*Figura 5.28. Aprovisionamiento e instancia de base de datos PostgreSQL `tour_mate` en Render.*
+
+**Paso 2: Despliegue del Web Service (Backend Spring Boot)**
+1. Se seleccionó **New > Web Service** y se vinculó directamente el repositorio de GitHub `axiom-daos/tourmate-platform`.
+2. Se configuraron los comandos de construcción y arranque de la aplicación:
+   * **Build Command:** `mvn clean package -DskipTests` (compila el proyecto y empaqueta el artefacto `.jar`).
+   * **Start Command:** `java -jar target/tourmate-platform-0.0.1-SNAPSHOT.jar` (inicia el servicio web en el puerto configurado).
+3. **Variables de Entorno (Environment Variables):** Se inyectaron en el panel de Render las variables necesarias para la conexión y seguridad:
+   * `DATABASE_URL`: Cadena de conexión JDBC hacia la instancia PostgreSQL aprovisionada en el Paso 1.
+   * `DATABASE_USER` y `DATABASE_PASSWORD`: Credenciales de acceso a la base de datos.
+   * `PORT`: Puerto de escucha del servicio (`8092`), mapeado automáticamente al dominio HTTPS de Render.
+   * `JWT_SECRET`: Clave secreta para la firma y validación de tokens de autenticación.
+4. Render ejecutó el despliegue continuo mediante build automático, asignando el dominio seguro con certificado SSL: `https://tourmate-platform.onrender.com`.
+
+![Configuración de Variables de Entorno en Render](../assets/images/render-enviroment.png)
+*Figura 5.29. Variables de entorno configuradas para la conexión a base de datos y puertos en Render.*
+
+![Despliegue y Build Exitoso del Web Service](../assets/images/render-deploy-2.png)
+*Figura 5.30. Log de construcción y despliegue exitoso del servicio backend en Render.*
+
+![Verificación de Swagger UI en Producción](../assets/images/web-services-swagger-2.png)
+*Figura 5.31. Verificación de la disponibilidad de la API y Swagger UI en el dominio de producción.*
+
+URL: [https://tourmate-platform.onrender.com/swagger-ui/index.html#](https://tourmate-platform.onrender.com/swagger-ui/index.html#)
+
+---
 #### *5.2.4.8. Team Collaboration Insights during Sprint.*
+
+Durante el Sprint 4, el equipo mantuvo una participación activa y coordinada a través de la organización de GitHub `axiom-daos`. A continuación, se presenta el análisis de las métricas de colaboración y contribución por cada repositorio del proyecto:
+
+##### 1. Repositorio Landing Page (`tourmate-landing`)
+La actividad en la página de aterrizaje se concentró en la integración de los videos institucionales (*About-the-Team* y *About-the-Product*), la adaptación responsiva para dispositivos móviles y la actualización de los textos de la propuesta de valor. La gráfica refleja commits organizados y revisiones puntuales que permitieron desplegar las mejoras de forma continua vía GitHub Pages.
+
+![Métricas de Colaboración - Landing Page Sprint 3](../assets/images/landing-sprint3.png)
+*Figura 5.32. Registro de actividad y frecuencia de commits en el repositorio de la Landing Page.*
+
+##### 2. Repositorio Frontend (`tourmate-web-application`)
+El desarrollo de la aplicación web en Angular reflejó un ritmo constante de trabajo para culminar la lógica de negocio pendiente. Las gráficas de *Pulse* y *Contributors* evidencian una distribución equilibrada de tareas entre los desarrolladores para los módulos de suscripciones, monitoreo de expediciones, reporte de incidentes y reseñas, integrando las ramas de características mediante Pull Requests hacia la rama `develop`.
+
+![Métricas de Actividad - Web Application Sprint 3](../assets/images/web-sprint4-1.png)
+*Figura 5.33. Frecuencia y ritmo de contribuciones en la aplicación web durante el Sprint 3.*
+
+![Contribuciones por Desarrollador - Web Application](../assets/images/web-sprint4-2.png)
+*Figura 5.34. Distribución de commits y aportes de código por integrante en el frontend.*
+
+##### 3. Repositorio Backend (`tourmate-platform`)
+El repositorio del Web Service en Spring Boot registró la mayor densidad de actividad técnica del sprint. Los picos de contribución corresponden a la estructuración de la arquitectura DDD por capas (controladores REST, servicios de aplicación, agregados del dominio y adaptadores de persistencia JPA). Las métricas confirman la participación colaborativa de los integrantes en la implementación de sus respectivos Bounded Contexts y la preparación del despliegue en Render.
+
+![Métricas de Actividad - Web Service Sprint 3](../assets/images/back-sprint4-1.png)
+*Figura 5.35. Frecuencia de commits y picos de desarrollo en la API RESTful durante el Sprint 3.*
+
+![Contribuciones por Desarrollador - Web Service](../assets/images/back-sprint4-2.png)
+*Figura 5.36. Registro de aportes y líneas de código por desarrollador en el backend.*
