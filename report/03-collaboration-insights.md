@@ -67,7 +67,24 @@ Para el avance del Final Project Report correspondiente a la entrega TB2 / AV2, 
 
 </div>
 
-*Report Insights TB2 / AV2*
-![Team Insights Sprint 2](../assets/images/commits2.png)
+*Report Insights AV2*
+![Team Insights Sprint 3](../assets/images/commits2.png)
+
+<div align=center>
+
+| Integrante | Tareas Asignadas |
+| :--- | :--- |
+| Verastigue Martinez, Giancarlo Jose | Actualización del Bounded Context Active Tours & Profiles (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+| Quispe Palomino, Tony Jhunior       | Actualización del Bounded Context Feedback & Reviews (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+| Huingo Tello, Frank Anthony         | Actualización del Bounded Context Subscriptions & Payments (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+| Molina Vasquez, Manuel Alejandro    | Actualización del Bounded Context Safety & Incidents (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+| Carrillo Acho, Matias Renato        | Mejora de Landing Page, actualización del Bounded Context Tour Management (backend y frontend) con lógica de negocio, mejora de conclusiones y validation interviews |
+
+</div>
+
+
+*Report Insights TB2*
+![Team Insights Sprint 4](../assets/images/tb2.png)
 
 ---
+
